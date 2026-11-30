@@ -152,7 +152,8 @@
     "favoritesInfo": "Como funcionam os favoritos",
     "favoritesInfoItems": [
       "Salvar o atual abre o favorito com o andamento, os tempos e a divisão de agora; dê um nome se quiser e salve.",
-      "Tocar num favorito carrega ele no metrônomo. Mexer no metrônomo depois não muda o favorito.",
+      "Tocar num favorito carrega ele, e a estrela fica verde. Mexer no metrônomo não muda o favorito: para gravar a mudança, use Salvar edições, ao lado da estrela (no celular, Salvar).",
+      "Tocar de novo no favorito em uso sai dele; com edições não salvas, volta ao que estava salvo.",
       "O lápis edita nome, tempos, andamento e divisão; a lixeira exclui.",
       "Reordenar deixa arrastar os favoritos na ordem que quiser.",
       "Os favoritos ficam neste navegador. Entrando na conta, vão junto pros outros aparelhos e pro app."
@@ -184,7 +185,10 @@
     "save": "Salvar",
     "beatsWheel": "Tempos por compasso",
     "subWheel": "Divisão do tempo",
-    "favoritesEmpty": "Nenhum favorito ainda. Salve o que está tocando para voltar a ele com um toque."
+    "favoritesEmpty": "Nenhum favorito ainda. Salve o que está tocando para voltar a ele com um toque.",
+    "favoritesIn": "Favoritos (em {name})",
+    "saveEdits": "Salvar edições",
+    "saveEditsIn": "Salvar edições em {name}"
   },
   "afinador": {
     "title": "Afinador",

@@ -75,11 +75,11 @@ export function BpmWheel({ value, min, max, onChange, label, unit, className, sc
   };
 
   /** Move o tambor; a cada número inteiro novo avisa e dá um toque de vibração, como o app. */
-  const moveTo = (px: number, buzz: boolean) => {
+  const moveTo = (px: number, buzz: boolean, notify = true) => {
     const s = st.current;
     s.offset = clamp(px, min * ITEM, max * ITEM);
     const v = Math.round(s.offset / ITEM);
-    if (v !== s.shown) {
+    if (notify && v !== s.shown) {
       s.shown = v;
       if (buzz) navigator.vibrate?.(4);
       change.current(v);
@@ -90,17 +90,25 @@ export function BpmWheel({ value, min, max, onChange, label, unit, className, sc
 
   const stop = () => { cancelAnimationFrame(st.current.raf); st.current.raf = 0; };
 
+  /** Assenta em [to]: o valor vale já (quem salvar no meio da animação salva o certo); o desenho chega depois. */
   const settle = (to: number) => {
     stop();
     const from = st.current.offset;
-    const target = clamp(to, min, max) * ITEM;
+    const end = clamp(to, min, max);
+    const target = end * ITEM;
     const t0 = performance.now();
     const step = (now: number) => {
       const k = Math.min(1, (now - t0) / SETTLE_MS);
-      moveTo(from + (target - from) * (1 - (1 - k) ** 3), true);
+      moveTo(from + (target - from) * (1 - (1 - k) ** 3), false, false);
       st.current.raf = k < 1 ? requestAnimationFrame(step) : 0;
     };
     st.current.raf = requestAnimationFrame(step);
+    if (end !== st.current.shown) {
+      st.current.shown = end;
+      navigator.vibrate?.(4);
+      change.current(end);
+      canvas.current?.setAttribute("aria-valuenow", String(end));
+    }
   };
 
   const fling = (velocity: number) => {

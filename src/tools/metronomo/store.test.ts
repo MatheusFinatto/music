@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { ACCENT, BEAT, MAX_BEATS } from "@/core/rhythm";
-import { MAX_TIMER, NONE, addFavorite, clock, favoriteOf, moveFavorite, removeFavorite, savedFrom, timerFrom, updateFavorite, type Favorites } from "./store";
+import { MAX_TIMER, NONE, addFavorite, clock, deleteFavorite, favoriteOf, favorites, leaveFavorite, loadFavorite, loaded, loadedIndex, moveFavorite, removeFavorite, savedFrom, saveEdits, saveFromEditor, store, timerFrom, updateFavorite, type Favorites } from "./store";
 
 const accents = Array.from({ length: MAX_BEATS }, (_, i) => (i === 0 ? ACCENT : BEAT));
 const at = (bpm: number) => ({ bpm, beatsPerBar: 4, subdivision: 1, accents: [...accents] });
@@ -38,6 +38,46 @@ describe("favoritos", () => {
     expect(names(moveFavorite(f, 2, 0))).toEqual(["A", "C", "B"]);
     expect(moveFavorite(f, 0, 3)).toBe(f);
     expect(moveFavorite(f, 1, 1)).toBe(f);
+  });
+});
+
+describe("favorito em uso", () => {
+  // Gravar avisa a página; aqui não há página nem armazenamento (fica só em memória).
+  beforeAll(() => { vi.stubGlobal("window", { dispatchEvent: () => true }); });
+  afterAll(() => { vi.unstubAllGlobals(); });
+  const start = () => { favorites.set(add(add(empty, 80, "A"), 90, "B")); loadFavorite(1); }; // B, A; em uso: A
+  const bpm = (n: number) => store.set({ ...store.get(), bpm: n });
+  const index = () => loadedIndex(favorites.get(), loaded.get().fav);
+  const bpms = () => favorites.get().items.map((x) => x.bpm);
+
+  it("mexer não grava nem sai do favorito; Salvar edições grava só nele", () => {
+    start(); bpm(84);
+    expect([index(), bpms()]).toEqual([1, [90, 80]]);
+    saveEdits();
+    expect([index(), bpms()]).toEqual([1, [90, 84]]);
+  });
+
+  it("segue o favorito ao reordenar; mudado por outro aparelho, deixa de estar em uso e nada é gravado", () => {
+    start();
+    favorites.set(moveFavorite(favorites.get(), 1, 0));
+    expect(index()).toBe(0);
+    favorites.set(updateFavorite(favorites.get(), 0, favoriteOf(at(200), "A")));
+    bpm(84); saveEdits();
+    expect([index(), bpms()]).toEqual([NONE, [200, 90]]);
+  });
+
+  it("sair e excluir deixam sem favorito em uso", () => {
+    start(); leaveFavorite(); bpm(84); saveEdits();
+    expect([index(), bpms()]).toEqual([NONE, [90, 80]]);
+    start(); deleteFavorite(1);
+    expect([index(), loaded.get().fav]).toEqual([NONE, null]);
+  });
+
+  it("o modal leva o metrônomo junto, mas não por cima de edições não salvas", () => {
+    start(); saveFromEditor(1, favoriteOf(at(100), "A"));
+    expect([index(), store.get().bpm]).toEqual([1, 100]);
+    bpm(84); saveFromEditor(1, favoriteOf(at(110), "A"));
+    expect([index(), store.get().bpm, bpms()[1]]).toEqual([1, 84, 110]);
   });
 });
 

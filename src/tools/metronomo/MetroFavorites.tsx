@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { MAX_BEATS, MAX_BPM, MIN_BPM, SUBDIVISIONS } from "@/core/rhythm";
 import { BpmWheel } from "./BpmWheel";
 import {
-  addFavorite, favoriteOf, favorites, loadFavorite, moveFavorite, removeFavorite, store, updateFavorite, type Favorite,
+  NONE, deleteFavorite, favoriteOf, favorites, leaveFavorite, loadFavorite, loaded, loadedIndex, moveFavorite, sameSettings,
+  saveEdits, saveFromEditor, store, type Favorite,
 } from "./store";
 
 const STAR = "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z";
@@ -20,7 +21,9 @@ type Draft = { i: number | null; name: string; bpm: number; beats: number; sub: 
 /**
  * Os favoritos do metrônomo, no topo da página ao lado do "?": andamento, tempos, divisão e acentos, com um nome
  * opcional. Ficam neste navegador, como o resto. Mesmo modelo dos favoritos do app (MetronomeActivity).
- * A estrela abre a lista. Tocar num favorito só carrega ele; mexer no metrônomo depois não muda nenhum. O lápis abre o
+ * A estrela abre a lista. Tocar num favorito carrega ele: a estrela fica cheia e verde. Mexer no metrônomo não muda o
+ * favorito nem sai dele; aparece "Salvar edições" ao lado da estrela, que grava. Tocar de novo no favorito em uso sai dele
+ * (ou, com edições por salvar, volta ao que estava salvo). O lápis abre o
  * modal de edição (nome, e tempos, andamento e divisão em rodas; Cancelar/Salvar), que também cria o novo a partir do
  * que está tocando ("Salvar o atual"). A lixeira exclui. "Reordenar" deixa arrastar as linhas (ou usar as setas).
  * [variant] "pill": a estrela grande da linha de cima do celular, como no app; a do topo da página some lá.
@@ -31,7 +34,12 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
   const editId = useId();
   const ajudaId = useId();
   const favs = useSyncExternalStore(favorites.subscribe, favorites.get, favorites.getInitial);
+  const settings = useSyncExternalStore(store.subscribe, store.get, store.getInitial);
+  const inUse = useSyncExternalStore(loaded.subscribe, loaded.get, loaded.getInitial);
   const list = favs.items;
+  const active = loadedIndex(favs, inUse.fav);
+  const current = active === NONE ? undefined : list[active];
+  const dirty = current !== undefined && !sameSettings(current, settings);
   const dialog = useRef<HTMLDialogElement>(null);
   const editor = useRef<HTMLDialogElement>(null);
   const ajuda = useRef<HTMLDialogElement>(null);
@@ -47,10 +55,10 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
   const subIndex = (id: number) => Math.max(0, SUBDIVISIONS.findIndex((s) => s.id === id));
 
   const load = (i: number) => {
-    loadFavorite(i);
+    if (i === active && !dirty) leaveFavorite(); else loadFavorite(i);
     dialog.current?.close();
   };
-  const remove = (i: number) => favorites.set(removeFavorite(favorites.get(), i));
+  const remove = (i: number) => deleteFavorite(i);
   const openEditor = (i: number | null) => {
     const f: Favorite = i === null ? { ...store.get(), name: "" } : list[i]!;
     setDraft({ i, name: f.name, bpm: f.bpm, beats: f.beatsPerBar, sub: subIndex(f.subdivision), accents: [...f.accents] });
@@ -62,8 +70,7 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
       { bpm: draft.bpm, beatsPerBar: draft.beats, subdivision: SUBDIVISIONS[draft.sub]!.id, accents: draft.accents },
       draft.name,
     );
-    const f = favorites.get();
-    favorites.set(draft.i === null ? addFavorite(f, fav) : updateFavorite(f, draft.i, fav));
+    saveFromEditor(draft.i, fav);
     editor.current?.close();
   };
   const move = (from: number, to: number) => favorites.set(moveFavorite(favorites.get(), from, to));
@@ -99,15 +106,27 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
 
   return (
     <>
+      {dirty && (
+        <button
+          type="button"
+          className={variant === "pill" ? "metro-pill metro-fav-edits" : "metro-fav-edits"}
+          onClick={saveEdits}
+          aria-label={t("saveEditsIn", { name: label(current) })}
+          title={t("saveEditsIn", { name: label(current) })}
+        >
+          {variant === "pill" ? t("save") : t("saveEdits")}
+        </button>
+      )}
       <button
         type="button"
-        className={variant === "pill" ? "metro-pill metro-pill-star" : "metro-info"}
+        className={[variant === "pill" ? "metro-pill metro-pill-star" : "metro-info", current ? "metro-fav-on" : ""].join(" ")}
         onClick={() => dialog.current?.showModal()}
-        aria-label={t("favorites")}
-        title={t("favorites")}
+        aria-label={current ? t("favoritesIn", { name: label(current) }) : t("favorites")}
+        title={current ? label(current) : t("favorites")}
         aria-haspopup="dialog"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>
+        {variant === "icon" && current?.name && <span className="metro-fav-name">{current.name}</span>}
       </button>
       <dialog
         ref={dialog}
@@ -137,7 +156,7 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
                 className={dragging?.i === i ? "dragging" : undefined}
                 style={dragging?.i === i ? { transform: `translateY(${dragging.dy}px)` } : undefined}
               >
-                <button type="button" className="metro-fav-load" onClick={() => load(i)} disabled={reordering}>
+                <button type="button" className="metro-fav-load" aria-pressed={i === active} onClick={() => load(i)} disabled={reordering}>
                   <span>{label(f)}</span>
                   {f.name && <small>{describe(f)}</small>}
                 </button>
