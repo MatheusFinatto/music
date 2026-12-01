@@ -73,6 +73,8 @@
     <string name="fav_subdivision">Divisão</string>
     <string name="cancel">Cancelar</string>
     <string name="save">Salvar</string>
+    <string name="favorites_in">Favoritos (em %s)</string>
+    <string name="save_edits_in">Salvar edições em %s</string>
     <string name="close">Fechar</string>
     <string name="dots_hint">Toque numa bolinha: normal, forte ou mudo</string>
 </resources>

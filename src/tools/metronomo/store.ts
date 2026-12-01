@@ -58,8 +58,8 @@ export const store = createStore<Saved>("metronomo", DEFAULTS, savedFrom);
 
 /** Um favorito: as configurações do compasso e um nome opcional ("" = mostrado pelas configurações). */
 export type Favorite = MetronomeSettings & { name: string };
-/** [active] fica sempre -1: não existe mais "estar dentro" de um favorito (escolher só carrega). O campo continua no
- *  formato para os apps e a nuvem que ainda o leem. */
+/** [active] fica sempre -1: a lista sincroniza entre aparelhos, e o favorito em uso é de cada um (ver [loaded]). O campo
+ *  continua no formato para os apps e a nuvem que ainda o leem. */
 export type Favorites = { version: 1; items: Favorite[]; active: number };
 export const MAX_FAVORITES = 30;
 export const NONE = -1;
@@ -103,8 +103,62 @@ export function moveFavorite(f: Favorites, from: number, to: number): Favorites 
   return { version: 1, items, active: NONE };
 }
 
-/** Carrega o favorito i no metrônomo. Só isso: mexer depois não muda o favorito. */
+/** Mesmo andamento, tempos, divisão e acentos. */
+export const sameSettings = (a: MetronomeSettings, b: MetronomeSettings) =>
+  a.bpm === b.bpm && a.beatsPerBar === b.beatsPerBar && a.subdivision === b.subdivision && a.accents.join() === b.accents.join();
+
+/** O favorito em uso neste aparelho, como estava ao ser carregado ou salvo; null = nenhum. Não sincroniza. Guarda o favorito e
+ *  não o índice: se outro aparelho reordenar ou mudar a lista, nunca aponta para o favorito errado. */
+export type Loaded = { version: 1; fav: Favorite | null };
+export const loaded = createStore<Loaded>("metronomo-favorito-em-uso", { version: 1, fav: null }, (saved) => {
+  const f = (saved as Partial<Loaded> | null)?.fav;
+  return { version: 1, fav: f && typeof f === "object" ? favoriteOf(f, typeof f.name === "string" ? f.name : "") : null };
+});
+const setLoaded = (fav: Favorite | null) => loaded.set({ version: 1, fav });
+
+/** Onde o favorito em uso está na lista; NONE se não há, ou se ele sumiu ou mudou (por outro aparelho). */
+export const loadedIndex = (f: Favorites, fav: Favorite | null): number =>
+  fav ? f.items.findIndex((x) => x.name === fav.name && sameSettings(x, fav)) : NONE;
+
+/** Carrega o favorito i no metrônomo; ele passa a ser o em uso. Mexer depois não muda o favorito até [saveEdits]. */
 export function loadFavorite(i: number) {
   const fav = favorites.get().items[i];
-  if (fav) store.set({ ...store.get(), ...settingsOf(fav) });
+  if (!fav) return;
+  store.set({ ...store.get(), ...settingsOf(fav) });
+  setLoaded(fav);
+}
+
+export const leaveFavorite = () => setLoaded(null);
+
+/** "Salvar edições": o favorito em uso passa a ser o que está no metrônomo (o nome fica). */
+export function saveEdits() {
+  const f = favorites.get();
+  const i = loadedIndex(f, loaded.get().fav);
+  if (i === NONE) return;
+  const fav = favoriteOf(store.get(), f.items[i]!.name);
+  favorites.set(updateFavorite(f, i, fav));
+  setLoaded(fav);
+}
+
+/** O modal salvou: null = novo. O novo igual ao metrônomo vira o em uso. Editar o em uso leva o metrônomo junto, a não ser
+ *  que haja edições por salvar nele. */
+export function saveFromEditor(i: number | null, fav: Favorite) {
+  const f = favorites.get();
+  if (i === null) {
+    favorites.set(addFavorite(f, fav));
+    if (sameSettings(fav, store.get())) setLoaded(fav);
+    return;
+  }
+  const old = f.items[i];
+  const inUse = old !== undefined && i === loadedIndex(f, loaded.get().fav);
+  favorites.set(updateFavorite(f, i, fav));
+  if (!inUse) return;
+  if (sameSettings(old, store.get())) store.set({ ...store.get(), ...settingsOf(fav) });
+  setLoaded(fav);
+}
+
+export function deleteFavorite(i: number) {
+  const f = favorites.get();
+  if (i === loadedIndex(f, loaded.get().fav)) setLoaded(null);
+  favorites.set(removeFavorite(f, i));
 }

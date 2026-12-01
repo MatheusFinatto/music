@@ -63,10 +63,14 @@ class BpmWheel(
         updateDescription()
     }
 
-    val value: Int get() = shown
+    /** Where it is settling, while the animation runs: already the value for whoever saves in the middle of it. */
+    private var settlingTo: Int? = null
+
+    val value: Int get() = settlingTo ?: shown
 
     /** Jumps to [bpm] without animation and without calling [onChange]. */
     fun set(bpm: Int) {
+        settlingTo = null
         scroller.forceFinished(true)
         offset = bpm.coerceIn(min, max) * itemHeight
         shown = bpm.coerceIn(min, max)
@@ -87,6 +91,7 @@ class BpmWheel(
     }
 
     private fun settle(to: Int) {
+        settlingTo = to.coerceIn(min, max)
         scroller.forceFinished(true)
         scroller.startScroll(0, offset.roundToInt(), 0, (to.coerceIn(min, max) * itemHeight - offset).roundToInt(), 220)
         postInvalidateOnAnimation()
@@ -98,6 +103,7 @@ class BpmWheel(
         if (scroller.isFinished) {
             // A fling ends wherever it ends; snap to the nearest whole number.
             val snapped = (offset / itemHeight).roundToInt() * itemHeight
+            settlingTo = null
             if (abs(snapped - offset) > 0.5f) settle((offset / itemHeight).roundToInt())
         } else postInvalidateOnAnimation()
     }
@@ -107,6 +113,7 @@ class BpmWheel(
         velocity!!.addMovement(e)
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                settlingTo = null
                 scroller.forceFinished(true)
                 parent?.requestDisallowInterceptTouchEvent(true)
                 downY = e.y; lastY = e.y; dragging = false

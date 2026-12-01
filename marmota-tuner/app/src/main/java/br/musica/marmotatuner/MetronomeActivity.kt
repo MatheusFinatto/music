@@ -75,6 +75,8 @@ class MetronomeActivity : Activity() {
     private val dots = ArrayList<View>()
     private var lit = -1
     private lateinit var starButton: ImageView
+    /** "Salvar" beside the star: shown while the metronome differs from the favorite in use. */
+    private lateinit var saveEditsButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -178,12 +180,20 @@ class MetronomeActivity : Activity() {
         beatsButton = pill("").apply { setOnClickListener { pickBeats() } }
         top.addView(beatsButton, LinearLayout.LayoutParams(-2, dp(52)).apply { marginStart = dp(8) })
         top.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
+        saveEditsButton = pill(getString(R.string.save), filled = true).apply {
+            textSize = 15f
+            minWidth = 0
+            minimumWidth = 0
+            maxLines = 1
+            setPadding(dp(12), 0, dp(12), 0)
+            visibility = View.GONE
+            setOnClickListener { saveEdits() }
+        }
+        top.addView(saveEditsButton, LinearLayout.LayoutParams(-2, dp(52)).apply { marginEnd = dp(8) })
         starButton = ImageView(this).apply {
             scaleType = ImageView.ScaleType.CENTER
             background = pillBackground(false)
             foreground = ripple()
-            setImageDrawable(StarDrawable(Paleta.ink, dpf(1.8f)))
-            contentDescription = getString(R.string.favorites)
             setOnClickListener { showFavorites() }
         }
         top.addView(starButton, LinearLayout.LayoutParams(dp(52), dp(52)))
@@ -204,7 +214,7 @@ class MetronomeActivity : Activity() {
         root.addView(dotsHint, LinearLayout.LayoutParams(-1, -2))
 
         wheel = BpmWheel(this, Metronome.MIN_BPM.toInt(), Metronome.MAX_BPM.toInt()).apply {
-            onChange = { metronome.bpm = it.toDouble() }
+            onChange = { metronome.bpm = it.toDouble(); refreshStar() }
         }
         root.addView(wheel, LinearLayout.LayoutParams(-1, 0, 1f))
         root.addView(TextView(this).apply {
@@ -276,6 +286,7 @@ class MetronomeActivity : Activity() {
     private fun setBpm(v: Int) {
         metronome.bpm = v.toDouble()
         wheel.set(metronome.bpm.roundToInt())
+        refreshStar()
     }
 
     // ---- Beats: the dots, one per beat; tapping one cycles its accent.
@@ -297,6 +308,7 @@ class MetronomeActivity : Activity() {
                 isClickable = true
                 setOnClickListener {
                     metronome.cycleAccent(i)
+                    refreshStar()
                     paintDot(i)
                     if (dotsHint.visibility == View.VISIBLE) {
                         dotsHint.visibility = View.GONE
@@ -354,6 +366,7 @@ class MetronomeActivity : Activity() {
         val buttons = LinearLayout(this).apply { setPadding(0, dp(12), 0, 0) }
         fun change(d: Int) {
             metronome.beatsPerBar += d
+            refreshStar()
             count.text = metronome.beatsPerBar.toString()
             refreshBeats()
         }
@@ -403,6 +416,7 @@ class MetronomeActivity : Activity() {
                 contentDescription = subdivisionName(sub.id)
                 setOnClickListener {
                     metronome.subdivision = sub.id
+                    refreshStar()
                     refreshFigure()
                     dialog.dismiss()
                 }
@@ -592,7 +606,9 @@ class MetronomeActivity : Activity() {
 
     /** [name] is optional ("" = shown as its settings). It is URL-encoded, so commas and semicolons in it are safe. */
     private class Favorite(val bpm: Int, val beats: Int, val sub: Int, val accents: IntArray, val name: String = "") {
-        fun settings() = "$bpm,$beats,$sub,${accents.joinToString(".")}"
+        /** Always the 12 accents, as the list keeps them, so a live one compares equal to a saved one. */
+        fun settings() = "$bpm,$beats,$sub," +
+            (0 until Metronome.MAX_BEATS).joinToString(".") { i -> accents.getOrElse(i) { if (i == 0) Tick.ACCENT else Tick.BEAT }.toString() }
         fun encode() = if (name.isEmpty()) settings() else "${settings()},${java.net.URLEncoder.encode(name, "UTF-8")}"
         companion object {
             fun decode(s: String): Favorite? {
@@ -632,7 +648,7 @@ class MetronomeActivity : Activity() {
         return json
     }
 
-    /** "active" stays -1: there is no "being in" a favorite any more (picking one only loads it). Kept for the readers of the format. */
+    /** "active" stays -1: the list syncs between devices and the favorite in use is each one's own ([inUse]). Kept for the format's readers. */
     private fun favoritesJson(list: List<Favorite>): String {
         val items = org.json.JSONArray()
         list.forEach { f ->
@@ -656,13 +672,58 @@ class MetronomeActivity : Activity() {
         subdivisionName(f.sub),
     )
 
-    /** Loads favorite [f] into the metronome. Only that: changing the metronome afterwards doesn't change the favorite. */
+    /** The favorite in use on this phone, as it was when loaded or saved (not an index: a list changed by another device never
+     *  points it at the wrong one). Not synced. Same as the website's "loaded". */
+    private var inUse: Favorite?
+        get() = getPreferences(MODE_PRIVATE).getString("favoriteInUse", null)?.let { Favorite.decode(it) }
+        set(f) { getPreferences(MODE_PRIVATE).edit().putString("favoriteInUse", f?.encode()).apply(); refreshStar() }
+
+    /** Where the favorite in use is in [list], or -1: none, or it was changed or deleted elsewhere. */
+    private fun inUseIndex(list: List<Favorite>): Int {
+        val key = inUse?.encode() ?: return -1
+        return list.indexOfFirst { it.encode() == key }
+    }
+
+    private fun isDirty(f: Favorite) = f.settings() != current().settings()
+
+    /** The star: filled and green with a favorite in use; "Salvar" beside it while the metronome differs from it. */
+    private fun refreshStar() {
+        if (!::starButton.isInitialized) return
+        val f = readFavorites().let { it.getOrNull(inUseIndex(it)) }
+        starButton.setImageDrawable(StarDrawable(if (f != null) Paleta.selected else Paleta.ink, dpf(1.8f), filled = f != null))
+        val label = f?.let { it.name.ifEmpty { describe(it) } }
+        starButton.contentDescription = if (label != null) getString(R.string.favorites_in, label) else getString(R.string.favorites)
+        val dirty = f != null && isDirty(f)
+        saveEditsButton.visibility = if (dirty) View.VISIBLE else View.GONE
+        if (label != null) saveEditsButton.contentDescription = getString(R.string.save_edits_in, label)
+        // Narrow phones: the other pills give "Salvar" room.
+        val tight = dirty && resources.configuration.screenWidthDp < 400
+        figureButton.layoutParams = figureButton.layoutParams.apply { width = dp(if (tight) 64 else 84) }
+        beatsButton.textSize = if (tight) 15f else 17f
+        beatsButton.minWidth = 0
+        beatsButton.minimumWidth = 0
+        beatsButton.maxLines = 1
+        dp(if (tight) 9 else 18).let { beatsButton.setPadding(it, 0, it, 0) }
+    }
+
+    /** The favorite in use takes what is in the metronome and keeps its name. */
+    private fun saveEdits() {
+        val list = readFavorites()
+        val i = inUseIndex(list)
+        if (i < 0) return refreshStar()
+        list[i] = current(list[i].name)
+        saveFavorites(list)
+        inUse = list[i]
+    }
+
+    /** Loads favorite [f] into the metronome, now the one in use. Changing the metronome doesn't change it until [saveEdits]. */
     private fun loadFavorite(f: Favorite) {
         metronome.beatsPerBar = f.beats
         metronome.subdivision = f.sub
         metronome.restoreAccents(f.accents)
         setBpm(f.bpm)
         refreshBeats(); refreshFigure()
+        inUse = f
     }
 
     private fun iconButton(icon: Drawable, description: String, onClick: () -> Unit) = ImageView(this).apply {
@@ -675,7 +736,7 @@ class MetronomeActivity : Activity() {
     }
 
     /**
-     * The favorites list (the website's MetroFavorites): tapping one loads it; the pencil opens the editor, the bin deletes.
+     * The favorites list (the website's MetroFavorites): tapping one loads it (the one in use: leaves it, or drops its unsaved edits); the pencil edits, the bin deletes.
      * "Reordenar" on top swaps the pencil and the bin for a grip: drag the rows into any order. "Salvar o atual" at the end
      * opens the editor with what is playing now.
      */
@@ -694,6 +755,7 @@ class MetronomeActivity : Activity() {
         fun fill() {
             body.removeAllViews()
             val list = readFavorites()
+            val on = inUseIndex(list)
             reorder.visibility = if (list.size > 1) View.VISIBLE else View.GONE
             if (list.size < 2) reordering = false
             reorder.text = getString(if (reordering) R.string.reorder_done else R.string.reorder)
@@ -711,7 +773,7 @@ class MetronomeActivity : Activity() {
                 val label = f.name.ifEmpty { describe(f) }
                 val row = LinearLayout(this).apply {
                     gravity = Gravity.CENTER_VERTICAL
-                    background = GradientDrawable().apply { cornerRadius = dpf(14f); setColor(Paleta.soft) }
+                    background = GradientDrawable().apply { cornerRadius = dpf(14f); setColor(Paleta.soft); if (i == on) setStroke(dp(2), Paleta.selected) }
                 }
                 // With a name: the name, and the settings smaller below it. Without: the settings.
                 val item = LinearLayout(this).apply {
@@ -719,18 +781,22 @@ class MetronomeActivity : Activity() {
                     gravity = Gravity.CENTER_VERTICAL
                     minimumHeight = dp(52)
                     setPadding(dp(12), dp(6), dp(12), dp(6))
+                    isSelected = i == on
                     contentDescription = if (f.name.isEmpty()) describe(f) else "${f.name}, ${describe(f)}"
                     if (!reordering) {
                         foreground = ripple()
                         isClickable = true
-                        setOnClickListener { loadFavorite(f); dialog.dismiss() }
+                        setOnClickListener {
+                            if (i == on && !isDirty(f)) inUse = null else loadFavorite(f)
+                            dialog.dismiss()
+                        }
                     }
                 }
                 item.addView(TextView(this).apply {
                     text = label
                     textSize = 16f
                     typeface = Typeface.DEFAULT_BOLD
-                    setTextColor(Paleta.ink)
+                    setTextColor(if (i == on) Paleta.selected else Paleta.ink)
                 })
                 if (f.name.isNotEmpty()) item.addView(TextView(this).apply {
                     text = describe(f)
@@ -754,6 +820,7 @@ class MetronomeActivity : Activity() {
                     }, LinearLayout.LayoutParams(dp(48), dp(48)))
                     row.addView(iconButton(TrashDrawable(Paleta.muted, dpf(1.8f), dpf(18f)), getString(R.string.delete_favorite, label)) {
                         saveFavorites(readFavorites().also { it.removeAt(i) })
+                        if (i == on) inUse = null
                         fill()
                     }, LinearLayout.LayoutParams(dp(48), dp(48)))
                 }
@@ -864,8 +931,18 @@ class MetronomeActivity : Activity() {
             setOnClickListener {
                 val fav = Favorite(bpm.value, beats.value, subs[sub.value].id, f.accents, name.text.toString().trim().take(40))
                 val list = readFavorites()
-                if (index == null) list.add(0, fav) else if (index in list.indices) list[index] = fav
-                saveFavorites(list)
+                if (index == null) {
+                    list.add(0, fav)
+                    saveFavorites(list)
+                    if (!isDirty(fav)) inUse = fav
+                } else if (index in list.indices) {
+                    // Editing the one in use takes the metronome along, unless it has unsaved edits.
+                    val using = index == inUseIndex(list)
+                    val clean = !isDirty(list[index])
+                    list[index] = fav
+                    saveFavorites(list)
+                    if (using && clean) loadFavorite(fav) else if (using) inUse = fav
+                }
                 done()
                 dialog.dismiss()
             }

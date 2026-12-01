@@ -10,6 +10,17 @@
 .metro-info:hover { border-color: var(--muted); color: var(--ink); }
 .metro-info svg { width: 22px; height: 22px; }
 
+/* Com um favorito em uso: a estrela cheia, em verde, e o nome ao lado (o botão vira pílula). */
+:is(.metro-info, .metro-pill).metro-fav-on { color: var(--ok); }
+:is(.metro, body) .metro-fav-on svg { fill: currentColor; }
+.metro-info:has(.metro-fav-name) { width: auto; max-width: 220px; gap: 6px; padding: 0 14px 0 10px; display: inline-flex; align-items: center; }
+.metro-fav-edits + .metro-info:has(.metro-fav-name) { max-width: 110px; }
+.metro-info:has(.metro-fav-name) svg { flex: none; }
+.metro-fav-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-size: var(--text-sm); font-weight: 600; }
+/* "Salvar edições", ao lado da estrela, quando o metrônomo já não é o do favorito em uso. */
+.metro-fav-edits:not(.metro-pill) { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--bg); font: inherit; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.metro-fav-edits:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 /* Os tempos: cada bolinha é um botão que troca normal → forte → mudo. */
 .metro-hint { margin: -14px 0 0; text-align: center; color: var(--muted); font-size: var(--text-sm); }
 .metro-beats { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 52px; }
@@ -113,6 +124,8 @@
 .metro-fav-grip { touch-action: none; cursor: grab; color: var(--ink); }
 .metro-fav-grip:active { cursor: grabbing; }
 .metro-fav-load { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; padding: 8px 12px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); font: inherit; font-size: var(--text-md); text-align: left; cursor: pointer; transition: background-color 0.15s; }
+.metro-fav-load[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ok); }
+.metro-fav-load[aria-pressed="true"] span { color: var(--ok); }
 .metro-fav-load:hover:not(:disabled) { background: var(--soft); }
 .metro-fav-load:disabled { cursor: default; }
 .metro-fav-load span { font-weight: 600; overflow-wrap: anywhere; }
@@ -200,7 +213,14 @@
   .metro-top { display: flex; align-items: center; gap: 8px; }
   .metro-pill-figure { width: 84px; padding: 0; }
   .metro-pill-figure .metro-figure { height: 37px; width: auto; }
-  .metro-pill-star { width: 52px; padding: 0; margin-left: auto; }
+  .metro-pill-star { flex: none; width: 52px; padding: 0; margin-left: auto; }
+  .metro-fav-edits.metro-pill { margin-left: auto; padding: 0 12px; border-color: var(--ink); background: var(--ink); color: var(--bg); font-size: 15px; }
+  .metro-fav-edits + .metro-pill-star { margin-left: 0; }
+  @media (max-width: 400px) {
+    .metro-top:has(.metro-fav-edits) { gap: 5px; }
+    .metro-top:has(.metro-fav-edits) .metro-pill:not(.metro-pill-figure, .metro-pill-star) { padding: 0 9px; font-size: 15px; white-space: nowrap; }
+    .metro-top:has(.metro-fav-edits) .metro-pill-figure { width: 64px; }
+  }
   .metro .metro-pill-star svg { width: 31px; height: 31px; stroke-width: 1.4; }
 
   /* Bolinhas do app: 26px normal, 34px forte, 20px mudo; a que soa fica azul, sem halo. */
