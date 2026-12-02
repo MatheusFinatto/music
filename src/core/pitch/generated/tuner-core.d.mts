@@ -545,6 +545,7 @@ export declare namespace PianoNote.$metadata$ {
     const constructor: abstract new () => PianoNote;
 }
 export declare function mulberry32(seed: number): () => number;
+export declare const SECOES_DO_DIARIO: { get(): Array<string>; };
 export declare class Dia {
     constructor(data: string, secao: string, respostas: number, acertos: number, segundos: number);
     get data(): string;
@@ -560,6 +561,9 @@ export declare namespace Dia.$metadata$ {
 export declare const DIAS_GUARDADOS: { get(): number; };
 export declare const TETO_RESPOSTA_S: { get(): number; };
 export declare function registrarDia(dias: Array<Dia>, data: string, secao: string, certo: boolean, segundos: number): Array<Dia>;
+export declare function registrarTempo(dias: Array<Dia>, data: string, secao: string, segundos: number): Array<Dia>;
+export declare const MINIMO_SEM_RESPOSTAS_S: { get(): number; };
+export declare function contaComoTreino(d: Dia): boolean;
 export declare class ResumoDiario {
     constructor(respostasHoje: number, acertosHoje: number, minutosHoje: number, semana: Int32Array, sequencia: number);
     get respostasHoje(): number;
@@ -574,25 +578,14 @@ export declare namespace ResumoDiario.$metadata$ {
 }
 export declare function resumoDiario(dias: Array<Dia>, hoje: string, secao: string): ResumoDiario;
 export declare function numeroDoDia(data: string): number;
-export declare class TotalDaSecao {
-    constructor(secao: string, minutos: number, respostas: number, acertos: number, dias: number);
-    get secao(): string;
-    get minutos(): number;
-    get respostas(): number;
-    get acertos(): number;
-    get dias(): number;
-}
-/** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-export declare namespace TotalDaSecao.$metadata$ {
-    const constructor: abstract new () => TotalDaSecao;
-}
 export declare class Estatisticas {
-    constructor(minutos: number, diasPraticados: number, sequencia: number, melhorSequencia: number, secoes: Array<TotalDaSecao>, inicioGrade: number, grade: Int32Array);
+    constructor(minutos: number, diasPraticados: number, sequencia: number, melhorSequencia: number, respostas: number, acertos: number, inicioGrade: number, grade: Int32Array);
     get minutos(): number;
     get diasPraticados(): number;
     get sequencia(): number;
     get melhorSequencia(): number;
-    get secoes(): Array<TotalDaSecao>;
+    get respostas(): number;
+    get acertos(): number;
     get inicioGrade(): number;
     get grade(): Int32Array;
 }
@@ -602,7 +595,7 @@ export declare namespace Estatisticas.$metadata$ {
 }
 export declare const SEMANAS_DA_GRADE: { get(): number; };
 export declare function diaDaSemana(n: number): number;
-export declare function estatisticas(dias: Array<Dia>, hoje: string): Estatisticas;
+export declare function estatisticas(dias: Array<Dia>, hoje: string, secao: string): Estatisticas;
 export declare const EXERCICIOS: { get(): Array<string>; };
 export declare const TAMANHOS_ECO: { get(): Array<string>; };
 export declare const HARMONIA: { get(): Array<string>; };

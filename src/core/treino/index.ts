@@ -123,6 +123,12 @@ export type ResumoDiario = { respostasHoje: number; acertosHoje: number; minutos
 const diasK = (d: readonly Dia[]): K.Dia[] => d.map((x) => new K.Dia(x.data, x.secao, x.respostas, x.acertos, x.segundos));
 export const registrarDia = (dias: readonly Dia[], data: string, secao: string, certo: boolean, segundos: number): Dia[] =>
   arr(K.registrarDia(diasK(dias), data, secao, certo, segundos)).map((x) => ({ data: x.data, secao: x.secao, respostas: x.respostas, acertos: x.acertos, segundos: x.segundos }));
+/** O registro com mais [segundos] de [secao] em [data], sem respostas e sem teto (o metrônomo). */
+export const registrarTempo = (dias: readonly Dia[], data: string, secao: string, segundos: number): Dia[] =>
+  arr(K.registrarTempo(diasK(dias), data, secao, segundos)).map((x) => ({ data: x.data, secao: x.secao, respostas: x.respostas, acertos: x.acertos, segundos: x.segundos }));
+/** As seções do registro, na ordem das abas das estatísticas. */
+export const SECOES_DO_DIARIO = ["metronomo", "ouvido", "voz"] as const;
+export type SecaoDoDiario = (typeof SECOES_DO_DIARIO)[number];
 export const resumoDiario = (dias: readonly Dia[], hoje: string, secao: string): ResumoDiario => {
   const r = K.resumoDiario(diasK(dias), hoje, secao);
   return { respostasHoje: r.respostasHoje, acertosHoje: r.acertosHoje, minutosHoje: r.minutosHoje, semana: Array.from(r.semana), sequencia: r.sequencia };
@@ -132,17 +138,17 @@ export const somarDiarios = (listas: readonly (readonly Dia[])[]): Dia[] =>
   arr(K.somarDiarios(listas.map(diasK))).map((x) => ({ data: x.data, secao: x.secao, respostas: x.respostas, acertos: x.acertos, segundos: x.segundos }));
 export type Estatisticas = {
   minutos: number; diasPraticados: number; sequencia: number; melhorSequencia: number;
-  secoes: { secao: string; minutos: number; respostas: number; acertos: number; dias: number }[];
-  /** Os minutos de cada dia, de `inicioGrade` (uma segunda-feira, em número de dia) até hoje, as duas seções juntas. */
+  /** Respostas e acertos (o metrônomo não tem). */
+  respostas: number; acertos: number;
+  /** Os minutos de cada dia, de `inicioGrade` (uma segunda-feira, em número de dia) até hoje. */
   inicioGrade: number; grade: number[];
 };
-/** A página de estatísticas: totais dos dias guardados, sequência atual e melhor, e a grade de semanas do calendário. */
-export const estatisticas = (dias: readonly Dia[], hoje: string): Estatisticas => {
-  const e = K.estatisticas(diasK(dias), hoje);
+/** As estatísticas de uma seção ("" = todas): totais dos dias guardados, sequência atual e melhor, e a grade do calendário. */
+export const estatisticas = (dias: readonly Dia[], hoje: string, secao: SecaoDoDiario | ""): Estatisticas => {
+  const e = K.estatisticas(diasK(dias), hoje, secao);
   return {
     minutos: e.minutos, diasPraticados: e.diasPraticados, sequencia: e.sequencia, melhorSequencia: e.melhorSequencia,
-    secoes: arr(e.secoes).map((x) => ({ secao: x.secao, minutos: x.minutos, respostas: x.respostas, acertos: x.acertos, dias: x.dias })),
-    inicioGrade: e.inicioGrade, grade: Array.from(e.grade),
+    respostas: e.respostas, acertos: e.acertos, inicioGrade: e.inicioGrade, grade: Array.from(e.grade),
   };
 };
 /** Semanas na grade do calendário. */

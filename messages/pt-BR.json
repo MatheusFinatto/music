@@ -658,32 +658,41 @@
   },
   "estatisticas": {
     "title": "Estatísticas",
-    "description": "Quanto você treinou o ouvido e a voz: os dias num calendário, o tempo, as sequências e o acerto de cada treino.",
+    "description": "Quanto você treinou com o metrônomo, o ouvido e a voz: os dias num calendário, o tempo, as sequências e o acerto.",
     "info": "Sobre as estatísticas",
     "infoTravado": "Clique fora para fechar",
     "fechar": "Fechar",
-    "infoO": "Entram o treino de ouvido e o de voz dos últimos 120 dias. Afinador e metrônomo não contam tempo.",
+    "infoO": "Entram os últimos 120 dias do metrônomo (o tempo tocando; um dia conta a partir de 1 minuto), do treino de ouvido e do de voz. O afinador não conta.",
     "infoConta": "Com a conta, soma o que você treinou em todos os aparelhos (site e apps). Sem ela, só o deste aparelho.",
-    "infoTempo": "Cada resposta conta no máximo 90 segundos, para a tela esquecida aberta não virar treino.",
-    "vazio": "Nenhum treino registrado ainda.",
-    "irOuvido": "Treinar o ouvido",
-    "irVoz": "Treinar a voz",
+    "infoTempo": "No ouvido e na voz, cada resposta conta no máximo 90 segundos, para a tela esquecida aberta não virar treino. O metrônomo conta tudo o que tocou.",
+    "abas": "Qual treino",
+    "aba": {
+      "tudo": "Tudo",
+      "metronomo": "Metrônomo",
+      "ouvido": "Ouvido",
+      "voz": "Voz"
+    },
+    "vazio": {
+      "tudo": "Nenhum treino registrado ainda.",
+      "metronomo": "Nenhum tempo de metrônomo ainda.",
+      "ouvido": "Nenhum treino de ouvido ainda.",
+      "voz": "Nenhum treino de voz ainda."
+    },
+    "ir": {
+      "metronomo": "Abrir o metrônomo",
+      "ouvido": "Treinar o ouvido",
+      "voz": "Treinar a voz"
+    },
     "calendario": "Últimas {semanas} semanas",
     "calendarioRotulo": "Calendário: {dias, plural, one {# dia} other {# dias}} com treino nas últimas {semanas} semanas",
     "semTreino": "sem treino",
     "minutos": "{n, plural, one {# min} other {# min}}",
-    "dias": "{n, plural, one {# dia} other {# dias}}",
+    "dias": "{n, plural, =0 {0 dias} one {# dia} other {# dias}}",
     "tempo": "Tempo",
     "diasPraticados": "Dias com treino",
     "sequencia": "Sequência atual",
     "melhor": "Melhor sequência",
-    "porTreino": "Por treino",
-    "treino": "Treino",
     "respostas": "Respostas",
-    "acerto": "Acerto",
-    "secoes": {
-      "ouvido": "Ouvido",
-      "voz": "Voz"
-    }
+    "acerto": "Acerto"
   }
 }

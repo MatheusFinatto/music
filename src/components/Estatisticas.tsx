@@ -1,10 +1,12 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { estatisticas, hojeLocal } from "@/core/treino";
+import { useSearchParams } from "next/navigation";
+import { estatisticas, hojeLocal, SECOES_DO_DIARIO, type SecaoDoDiario } from "@/core/treino";
 import { diario } from "@/core/treino/diario";
 import { comOutros, diariosOutros } from "@/core/conta";
 import { Link } from "@/i18n/navigation";
+import { onRadioKeyDown } from "@/core/ui/radioGroup";
 import { Info } from "./Info";
 
 const DIA_MS = 86_400_000;
@@ -14,8 +16,18 @@ const vazio = () => () => {};
 const sempre = () => true;
 const nunca = () => false;
 
+/** As abas: tudo junto e cada seção do registro. "" = tudo (o padrão, sem nada na URL). */
+type Aba = SecaoDoDiario | "";
+const ABAS: readonly Aba[] = ["", ...SECOES_DO_DIARIO];
+const abaDe = (v: string | null): Aba => ABAS.find((a) => a === v) ?? "";
+/** Onde se treina cada seção (o link do vazio). */
+const ONDE: Record<SecaoDoDiario, "/metronomo" | "/treino-de-ouvido" | "/treino-de-voz"> = {
+  metronomo: "/metronomo", ouvido: "/treino-de-ouvido", voz: "/treino-de-voz",
+};
+
 /**
- * Estatísticas do treino (ouvido e voz): os dias guardados num calendário de semanas em pixel, os totais e cada seção.
+ * Estatísticas do treino, em abas (Tudo, Metrônomo, Ouvido, Voz): os dias guardados num calendário de semanas em pixel e os
+ * totais; no ouvido e na voz, também o acerto. A aba fica na URL (`?aba=ouvido`), para o cartão "Hoje" abrir na dele.
  * Lê o registro diário deste aparelho e, com a conta, soma o dos outros (site e apps). Os dados são locais, então quem não
  * entrou também chega aqui: pelo cartão "Hoje" dos treinos e pelo modal da conta.
  */
@@ -26,21 +38,39 @@ export function Estatisticas() {
   const outros = useSyncExternalStore(diariosOutros.subscribe, diariosOutros.get, diariosOutros.getInitial);
   // O registro está no navegador: no servidor (e na hidratação) a página mostra só a casca, sem um "nada ainda" que pisca.
   const noNavegador = useSyncExternalStore(vazio, sempre, nunca);
+  const aba = abaDe(useSearchParams().get("aba"));
   if (!noNavegador) return <div className="stats" aria-busy="true" />;
   const hoje = hojeLocal();
-  const e = estatisticas(comOutros(d.dias, outros), hoje);
+  const e = estatisticas(comOutros(d.dias, outros), hoje, aba);
   const info = <Info label={t("info")} title={t("info")} close={t("fechar")} travado={t("infoTravado")} items={[t("infoO"), t("infoConta"), t("infoTempo")]} />;
+  // Trocar de aba só troca a URL (sem nova entrada no histórico): recarregar ou mandar o link abre na mesma.
+  const irPara = (a: Aba) => {
+    const q = new URLSearchParams(window.location.search);
+    if (a) q.set("aba", a); else q.delete("aba");
+    const busca = q.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${busca ? `?${busca}` : ""}`);
+  };
+  const abas = (
+    <div className="stats-seg" role="radiogroup" aria-label={t("abas")} onKeyDown={onRadioKeyDown}>
+      {ABAS.map((a) => (
+        <button key={a || "tudo"} type="button" role="radio" aria-checked={aba === a} tabIndex={aba === a ? 0 : -1} onClick={() => irPara(a)}>
+          {t(`aba.${a || "tudo"}` as "aba.tudo")}
+        </button>
+      ))}
+    </div>
+  );
 
   if (e.diasPraticados === 0) {
+    const onde = aba ? [aba] : SECOES_DO_DIARIO;
     return (
       <div className="stats">
+        {abas}
         <div className="stats-vazio">
-          <p>{t("vazio")}</p>
+          <p>{t(`vazio.${aba || "tudo"}` as "vazio.tudo")}</p>
           {info}
         </div>
         <div className="stats-ir">
-          <Link className="stats-btn" href="/treino-de-ouvido">{t("irOuvido")}</Link>
-          <Link className="stats-btn" href="/treino-de-voz">{t("irVoz")}</Link>
+          {onde.map((s) => <Link key={s} className="stats-btn" href={ONDE[s]}>{t(`ir.${s}` as "ir.ouvido")}</Link>)}
         </div>
       </div>
     );
@@ -62,6 +92,7 @@ export function Estatisticas() {
 
   return (
     <div className="stats">
+      {abas}
       <section className="stats-bloco" aria-labelledby="stats-cal">
         <div className="stats-cab">
           <h2 id="stats-cal">{t("calendario", { semanas })}</h2>
@@ -82,34 +113,20 @@ export function Estatisticas() {
         <div><dt>{t("diasPraticados")}</dt><dd>{e.diasPraticados}</dd></div>
         <div><dt>{t("sequencia")}</dt><dd>{t("dias", { n: e.sequencia })}</dd></div>
         <div><dt>{t("melhor")}</dt><dd>{t("dias", { n: e.melhorSequencia })}</dd></div>
+        {/* Acerto só numa seção com respostas: no "Tudo" misturaria ouvido e voz, e o metrônomo não tem. */}
+        {aba && e.respostas > 0 && (
+          <>
+            <div><dt>{t("respostas")}</dt><dd>{e.respostas}</dd></div>
+            <div>
+              <dt>{t("acerto")}</dt>
+              <dd className="stats-taxa">
+                {f.number(e.acertos / e.respostas, { style: "percent" })}
+                <span className="stats-barra" aria-hidden="true"><i style={{ width: `${Math.round((e.acertos / e.respostas) * 100)}%` }} /></span>
+              </dd>
+            </div>
+          </>
+        )}
       </dl>
-
-      <section className="stats-bloco" aria-labelledby="stats-sec">
-        <h2 id="stats-sec">{t("porTreino")}</h2>
-        <table className="stats-tabela">
-          <thead>
-            <tr><th scope="col">{t("treino")}</th><th scope="col">{t("tempo")}</th><th scope="col" className="stats-resp">{t("respostas")}</th><th scope="col">{t("acerto")}</th></tr>
-          </thead>
-          <tbody>
-            {e.secoes.map((s) => {
-              const taxa = s.respostas ? s.acertos / s.respostas : 0;
-              return (
-                <tr key={s.secao}>
-                  <th scope="row"><Link href={s.secao === "voz" ? "/treino-de-voz" : "/treino-de-ouvido"}>{t(`secoes.${s.secao}` as "secoes.ouvido")}</Link></th>
-                  <td>{t("minutos", { n: s.minutos })}</td>
-                  <td className="stats-resp">{s.respostas}</td>
-                  <td>
-                    <span className="stats-taxa">
-                      {f.number(taxa, { style: "percent" })}
-                      <span className="stats-barra" aria-hidden="true"><i style={{ width: `${Math.round(taxa * 100)}%` }} /></span>
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </section>
     </div>
   );
 }

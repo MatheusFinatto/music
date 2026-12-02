@@ -17,14 +17,21 @@ class EstatisticasTest {
             dia("2026-12-02", "ouvido", 3, 3, 40.0),
             dia("2025-01-01", "ouvido", 99, 99, 9999.0), // older than the kept days: ignored
         )
-        val e = estatisticas(dias, hoje)
+        val e = estatisticas(dias, hoje, "")
         assertEquals(5, e.diasPraticados)
         assertEquals(2, e.sequencia)
         assertEquals(3, e.melhorSequencia)
         assertEquals(13, e.minutos) // 770 s
-        assertEquals(listOf("ouvido", "voz"), e.secoes.map { it.secao })
-        assertEquals(24, e.secoes[0].respostas)
-        assertEquals(19, e.secoes[0].acertos)
+        assertEquals(30, e.respostas)
+        assertEquals(22, e.acertos)
+        val ouvido = estatisticas(dias, hoje, "ouvido")
+        assertEquals(4, ouvido.diasPraticados)
+        assertEquals(24, ouvido.respostas)
+        assertEquals(19, ouvido.acertos)
+        assertEquals(2, ouvido.sequencia)
+        val voz = estatisticas(dias, hoje, "voz")
+        assertEquals(1, voz.sequencia) // only today
+        assertEquals(2, voz.diasPraticados)
         // The grid starts on a Monday and ends today.
         assertEquals(0, diaDaSemana(e.inicioGrade))
         assertEquals(numeroDoDia(hoje), e.inicioGrade + e.grade.size - 1)
@@ -33,9 +40,35 @@ class EstatisticasTest {
     }
 
     @Test fun semNadaDaZeros() {
-        val e = estatisticas(emptyArray(), "2026-12-02")
+        val e = estatisticas(emptyArray(), "2026-12-02", "")
         assertEquals(0, e.minutos)
         assertEquals(0, e.sequencia)
-        assertEquals(0, e.secoes.size)
+        assertEquals(0, e.diasPraticados)
+    }
+
+    @Test fun metronomoContaTempoSemRespostas() {
+        val hoje = "2026-12-02"
+        var d = emptyArray<Dia>()
+        d = registrarTempo(d, "2026-11-30", "metronomo", 30.0) // under a minute: not a day of practice
+        d = registrarTempo(d, "2026-12-01", "metronomo", 2 * 3600.0) // no ceiling
+        d = registrarTempo(d, hoje, "metronomo", 40.0)
+        d = registrarTempo(d, hoje, "metronomo", 40.0) // the same day adds up
+        d = registrarDia(d, hoje, "ouvido", true, 10.0)
+        val m = estatisticas(d, hoje, "metronomo")
+        assertEquals(2, m.diasPraticados)
+        assertEquals(2, m.sequencia)
+        assertEquals(121, m.minutos) // 7280 s
+        assertEquals(0, m.respostas)
+        assertEquals(1, m.grade.last()) // 80 s today
+        assertEquals(0, m.grade[m.grade.size - 3])
+        // All together: the metronome day of 30 s still does not count; today counts once.
+        assertEquals(2, estatisticas(d, hoje, "").diasPraticados)
+        assertEquals(1, estatisticas(d, hoje, "ouvido").diasPraticados)
+    }
+
+    @Test fun registrarTempoIgnoraZeroENegativo() {
+        val d = registrarTempo(emptyArray(), "2026-12-02", "metronomo", -5.0)
+        assertEquals(0, d.size)
+        assertEquals(0, registrarTempo(d, "2026-12-02", "metronomo", Double.NaN).size)
     }
 }

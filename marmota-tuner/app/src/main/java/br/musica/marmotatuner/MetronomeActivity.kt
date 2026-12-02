@@ -60,6 +60,11 @@ class MetronomeActivity : Activity() {
     private var timerDone = false
     /** With a timer, the play button pauses: what was left (ms) waits here until it plays again. 0 = not paused. */
     private var pausedLeft = 0L
+    /**
+     * Since when (elapsedRealtime) the time playing has not gone to the practice log yet; 0 = stopped. A monotonic clock: changing
+     * the phone's time does not inflate it. No ceiling: a metronome left playing is heard (the website does the same).
+     */
+    private var logSince = 0L
 
     private lateinit var wheel: BpmWheel
     private lateinit var playButton: ImageView
@@ -99,8 +104,9 @@ class MetronomeActivity : Activity() {
     }
 
     override fun onPause() {
-        br.musica.marmota.common.Conta.aoSair(this)
+        // Stop first: it writes the last stretch of playing to the practice log, which aoSair then sends.
         stop()
+        br.musica.marmota.common.Conta.aoSair(this)
         getPreferences(MODE_PRIVATE).edit()
             .putInt("bpm", metronome.bpm.roundToInt())
             .putInt("beats", metronome.beatsPerBar)
@@ -433,6 +439,23 @@ class MetronomeActivity : Activity() {
         body.addView(step, LinearLayout.LayoutParams(-1, -2))
         change(0)
         dialog = sheet(getString(R.string.subdivision_title), ScrollView(this).apply { addView(body) })
+    }
+
+    // ---- Practice log: the time playing goes to the statistics (Metrônomo tab) every 30 s and when it stops.
+
+    private fun logPlaying(keepGoing: Boolean) {
+        if (logSince == 0L) return
+        val now = SystemClock.elapsedRealtime()
+        br.musica.marmota.common.DiarioLocal.anotarTempo(this, "metronomo", (now - logSince) / 1000.0)
+        logSince = if (keepGoing) now else 0L
+    }
+
+    private val logTick = object : Runnable {
+        override fun run() {
+            if (!playing) return
+            logPlaying(true)
+            main.postDelayed(this, LOG_EVERY_MS)
+        }
     }
 
     // ---- Timer: stops the metronome by itself, with a chime.
@@ -1109,6 +1132,8 @@ class MetronomeActivity : Activity() {
         pausedLeft = 0L
         deadline = if (ms > 0) SystemClock.elapsedRealtime() + ms else 0L
         if (deadline > 0) main.post(timerTick)
+        logSince = SystemClock.elapsedRealtime()
+        main.postDelayed(logTick, LOG_EVERY_MS)
         refreshTransport()
         audioThread = Thread(::audioLoop, "metronome").apply { priority = Thread.MAX_PRIORITY; start() }
     }
@@ -1130,6 +1155,7 @@ class MetronomeActivity : Activity() {
     }
 
     private fun silence() {
+        logPlaying(false)
         playing = false
         audioThread?.join(500)
         audioThread = null
@@ -1193,6 +1219,8 @@ class MetronomeActivity : Activity() {
         /** The "edited" notice closes by itself after DONE_MS; held, its bar goes back in REWIND_MS. Same as the site. */
         const val DONE_MS = 5000L
         const val REWIND_MS = 1000L
+        /** How often the time playing goes to the practice log (closing the app midway loses at most this). Same as the site. */
+        const val LOG_EVERY_MS = 30_000L
     }
 }
 

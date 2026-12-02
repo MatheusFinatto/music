@@ -29,11 +29,16 @@
     <string name="stats_diasPraticados">Dias com treino</string>
     <string name="stats_sequencia">Sequência atual</string>
     <string name="stats_melhor">Melhor sequência</string>
-    <string name="stats_porTreino">Por treino</string>
+    <string name="stats_tudo">Tudo</string>
+    <string name="stats_metronomo">Metrônomo</string>
     <string name="stats_ouvido">Ouvido</string>
     <string name="stats_voz">Voz</string>
-    <string name="stats_acerto">%1$d%% de acerto</string>
-    <string name="stats_info">Entram o treino de ouvido e o de voz dos últimos 120 dias. Afinador e metrônomo não contam tempo. Com a conta, soma o que você treinou em todos os aparelhos (site e apps).</string>
+    <string name="stats_vazioMetronomo">Nenhum tempo de metrônomo ainda.</string>
+    <string name="stats_vazioOuvido">Nenhum treino de ouvido ainda.</string>
+    <string name="stats_vazioVoz">Nenhum treino de voz ainda.</string>
+    <string name="stats_respostas">Respostas</string>
+    <string name="stats_acertoRotulo">Acerto</string>
+    <string name="stats_info">Entram os últimos 120 dias do metrônomo (o tempo tocando; um dia conta a partir de 1 minuto), do treino de ouvido e do de voz. O afinador não conta. Com a conta, soma o que você treinou em todos os aparelhos (site e apps).</string>
     <string-array name="conta_itens">
         <item>Seu e-mail e uma cópia do que você salva aqui: os favoritos do metrônomo e o progresso do treino de ouvido e de voz.</item>
         <item>Sair só para de sincronizar; o que está no aparelho continua aqui. \"Apagar meus dados\" apaga a cópia e a conta.</item>
