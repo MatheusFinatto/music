@@ -136,6 +136,14 @@ object ContaUi {
                 corpo.addView(texto(act, act.getString(R.string.conta_dentroTexto)))
             }
             erro?.let { corpo.addView(texto(act, act.getString(it), BAD)) }
+            // "Ver estatísticas": the practice log is on the device (signed in, every device's), so it is there for everyone.
+            corpo.addView(View(act).apply { setBackgroundColor(LINE) }, LinearLayout.LayoutParams(-1, dp(act, 1)).apply { topMargin = dp(act, 14) })
+            corpo.addView(TextView(act).apply {
+                text = act.getString(R.string.conta_estatisticas); textSize = 15f; typeface = Typeface.DEFAULT_BOLD; setTextColor(INK)
+                gravity = Gravity.CENTER_VERTICAL; minHeight = dp(act, 48); setPadding(dp(act, 4), 0, 0, 0)
+                isClickable = true
+                setOnClickListener { d.dismiss(); EstatisticasUi.abrir(act) }
+            })
             // Below, for whoever wants to read: what is kept.
             corpo.addView(View(act).apply { setBackgroundColor(LINE) }, LinearLayout.LayoutParams(-1, dp(act, 1)).apply { topMargin = dp(act, 18); bottomMargin = dp(act, 14) })
             corpo.addView(TextView(act).apply { text = act.getString(R.string.conta_guardado); textSize = 14f; typeface = Typeface.DEFAULT_BOLD; setTextColor(INK) })

@@ -13,9 +13,11 @@ import android.widget.LinearLayout
 import br.musica.marmotatuner.treino.ConfigClassica
 import br.musica.marmotatuner.treino.DIRECOES
 import br.musica.marmotatuner.treino.HARMONIA
+import br.musica.marmotatuner.treino.INICIO_DA_NOTA
 import br.musica.marmotatuner.treino.INTERVALOS
 import br.musica.marmotatuner.treino.MARGENS
 import br.musica.marmotatuner.treino.PLACAR_ZERO
+import br.musica.marmotatuner.treino.passosDaCadencia
 import br.musica.marmotatuner.treino.PerguntaClassica
 import br.musica.marmotatuner.treino.PianoNote
 import br.musica.marmotatuner.treino.RESPOSTAS_AFINACAO
@@ -81,6 +83,7 @@ class OuvidoView(ctx: Context, private val dados: Dados, private val bloco: Bloc
     private val ouvir = BotaoOuvir(context) { aoOuvir() }
     private val titulo = context.texto("", Papel.TITLE_LARGE).cabecalho()
     private val dica = context.texto("", Papel.BODY_SMALL, C.apagado)
+    private val cadenciaVista = CadenciaView(context)
     private val respostas = Grade(context)
     private val rotuloIntervalo = context.rotulo(T("afinacaoIntervalo"))
     private val intervalos = Grade(context)
@@ -104,6 +107,7 @@ class OuvidoView(ctx: Context, private val dados: Dados, private val bloco: Bloc
             addView(ouvir, LayoutParams(dp(72), dp(72)))
             addView(context.coluna(4).apply { addView(titulo); addView(dica) }, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
         }, lp().margens(b = dp(20)))
+        palco.addView(cadenciaVista, lp().margens(b = dp(20)))
         // Loading or error of the piano: next to the play button it disables, not under the instrument behind the bar.
         palco.addView(estado, lp().margens(t = dp(-8), b = dp(16)))
         palco.addView(rotuloIntervalo, lp())
@@ -149,6 +153,7 @@ class OuvidoView(ctx: Context, private val dados: Dados, private val bloco: Bloc
         val id = ++geracaoSom
         tocando = true
         ouvir.tocando = true
+        if (cadenciaVista.visibility == VISIBLE) cadenciaVista.acender(id, Piano.FOLGA_S) { it == geracaoSom }
         main.postDelayed({ if (id == geracaoSom) { tocando = false; ouvir.tocando = false } }, (dur * 1000).toLong())
     }
 
@@ -157,6 +162,7 @@ class OuvidoView(ctx: Context, private val dados: Dados, private val bloco: Bloc
         geracaoSom++
         tocando = false
         ouvir.tocando = false
+        cadenciaVista.apagar()
     }
 
     private fun notasDaPergunta() = q?.notas ?: emptyArray()
@@ -355,6 +361,9 @@ class OuvidoView(ctx: Context, private val dados: Dados, private val bloco: Bloc
         // A frase do exercício só aparece parada, antes de tocar a primeira pergunta: durante as perguntas o palco fica enxuto.
         dica.text = textoDica()
         dica.visibility = if (p == null) VISIBLE else GONE
+        val tonicaQ = p?.tonica
+        cadenciaVista.visibility = if (exercicio == "campo" && s.cadencia && tonicaQ != null) VISIBLE else GONE
+        if (tonicaQ != null && exercicio == "campo") cadenciaVista.mostrar(tonicaQ, if (escolha != null) p.resposta else null, { g: String -> nome("campo", g) }, T("tomMaior", "nota" to nomeTom(tonicaQ)))
 
         // Answers: tuning answers flat/in tune/sharp; "achar" answers on the instrument.
         val grupoChips = exercicio
@@ -466,6 +475,7 @@ class OuvidoView(ctx: Context, private val dados: Dados, private val bloco: Bloc
         if (exercicio == "intervalos" || afinacao) grupo(T("direcao"), DIRECOES.map { it to T("direcoes.$it") }, s.direcao) { s.direcao = it; dados.salvar(s); ajustesMudaram() }
         if (afinacao) grupo(T("margem"), MARGENS.map { "$it" to "${T("margens.$it")} · ${T("margemCents", "n" to it)}" }, "${s.margem}") { s.margem = it.toInt(); dados.salvar(s); ajustesMudaram() }
         grupo(T("instrumento"), listOf("teclado" to T("instrumentos.teclado"), "violao" to T("instrumentos.violao")), dados.instrumento) { dados.instrumento = it; aoMudarInstrumento() }
+        if (exercicio == "campo") c.addView(context.interruptor(T("mostrarCadencia"), s.cadencia) { s.cadencia = it; dados.salvar(s); render() })
         c.addView(context.interruptor(T("reforco"), s.reforco) { s.reforco = it; dados.salvar(s) })
         // Items: always at least one stays on.
         val ex = exercicio
@@ -632,3 +642,73 @@ class GradeRitmoView(ctx: Context, id: String, private val cor: Int? = null) : V
     }
 }
 
+
+/**
+ * Field degrees: the cadence that sets the key, written out (degree and chord name), each chord lit blue while it sounds and a
+ * "?" for the question's chord; after the answer the "?" becomes the degree, in orange. The same as the site's CadenciaVisivel.tsx.
+ */
+@SuppressLint("ViewConstructor")
+private class CadenciaView(ctx: Context) : LinearLayout(ctx) {
+    private val tom = context.texto("", Papel.LABEL, C.apagado)
+    private val linha = context.linha(6)
+    private val celulas = ArrayList<android.widget.TextView>()
+    private var revelada = false
+    private val main = Handler(Looper.getMainLooper())
+
+    init {
+        orientation = VERTICAL
+        addView(tom, lp().margens(b = dp(6)))
+        addView(linha)
+        repeat(passosDaCadencia().size + 1) {
+            val c = context.texto("", Papel.LABEL).apply { gravity = Gravity.CENTER; setPadding(dp(6), dp(4), dp(6), dp(4)); minWidth = dp(48); minHeight = dp(48) }
+            celulas += c
+            linha.addView(c)
+        }
+        contentDescription = T("cadenciaRotulo")
+    }
+
+    fun mostrar(tonica: Int, resposta: String?, nomeGrau: (String) -> String, rotuloTom: String) {
+        tom.text = rotuloTom
+        revelada = resposta != null
+        val passos = passosDaCadencia().map { it.grau } + (resposta ?: "?")
+        passos.forEachIndexed { k, g ->
+            val cifra = if (g == "?") "" else "\n${nomeAcorde(tonica, g)}"
+            celulas[k].text = (if (g == "?") "?" else nomeGrau(g)) + cifra
+        }
+        pintar(null)
+    }
+
+    private fun pintar(aceso: Int?) {
+        val raio = dp(4).toFloat()
+        celulas.forEachIndexed { k, c ->
+            val ultima = k == celulas.size - 1
+            val (fundo, borda, tinta) = when {
+                k == aceso && ultima && revelada -> Triple(C.laranja, C.laranja, C.sobreClaro)
+                k == aceso -> Triple(C.azul, C.azul, C.azulTinta)
+                ultima && revelada -> Triple(C.laranjaSuave, C.laranja, C.laranja)
+                ultima -> Triple(Color.TRANSPARENT, C.linha, C.apagado)
+                else -> Triple(Color.TRANSPARENT, C.linha, C.tinta)
+            }
+            c.background = forma(fundo, raio, dp(1), borda)
+            c.setTextColor(tinta)
+        }
+    }
+
+    /** Lights each chord as it sounds; [vale] says whether this playback ([id]) is still the current one. */
+    fun acender(id: Int, folga: Double, vale: (Int) -> Boolean) {
+        main.removeCallbacksAndMessages(null)
+        val passos = passosDaCadencia()
+        fun em(s: Double, f: () -> Unit) = main.postDelayed({ if (vale(id)) f() }, ((s + folga) * 1000).toLong())
+        passos.forEachIndexed { k, p ->
+            em(p.at) { pintar(k) }
+            em(p.at + 0.85) { pintar(null) }
+        }
+        em(INICIO_DA_NOTA) { pintar(passos.size) }
+        em(INICIO_DA_NOTA + 2.0) { pintar(null) }
+    }
+
+    fun apagar() {
+        main.removeCallbacksAndMessages(null)
+        pintar(null)
+    }
+}

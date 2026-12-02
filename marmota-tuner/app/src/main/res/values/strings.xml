@@ -79,5 +79,21 @@
     <string name="undo">Desfazer</string>
     <string name="ok">OK</string>
     <string name="close">Fechar</string>
-    <string name="dots_hint">Toque numa bolinha: normal, forte ou mudo</string>
+    <!-- The "?" texts: the same as the site's (messages/pt-BR.json, metronomo.infoItems and favoritesInfoItems), for the app. -->
+    <string name="metro_info_title">Como usar</string>
+    <string-array name="metro_info_items">
+        <item>Toque numa bolinha para trocar aquele tempo entre normal, forte e mudo. Mudo não toca nada, mas a bolinha continua acendendo.</item>
+        <item>Tap: toque no ritmo da música e o andamento se ajusta.</item>
+        <item>Divisão: quantos cliques cabem em cada tempo, e onde. No mesmo lugar ficam os tempos por compasso.</item>
+        <item>Timer: escolha um dos tempos ou monte o seu com minutos e segundos (até 99:59) e confirme no ✓. Com timer, o botão pausa e continua de onde parou; Parar zera. O metrônomo para sozinho quando o tempo acaba.</item>
+    </string-array>
+    <string name="favorites_info_title">Como funcionam os favoritos</string>
+    <string-array name="favorites_info_items">
+        <item>Salvar o atual abre o favorito com o andamento, os tempos e a divisão de agora; dê um nome se quiser e salve.</item>
+        <item>Tocar num favorito carrega ele, e a estrela fica verde. Mexer no metrônomo não muda o favorito: para gravar a mudança, toque no disquete, ao lado da estrela.</item>
+        <item>Tocar de novo no favorito em uso sai dele; com edições não salvas, volta ao que estava salvo.</item>
+        <item>O lápis edita nome, tempos, andamento e divisão; a lixeira exclui.</item>
+        <item>Reordenar deixa arrastar os favoritos na ordem que quiser.</item>
+        <item>Os favoritos ficam neste aparelho. Entrando na conta, vão junto pros outros aparelhos e pro site.</item>
+    </string-array>
 </resources>

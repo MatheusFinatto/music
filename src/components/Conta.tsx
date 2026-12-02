@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { apagarConta, conta, contaPronta, entrar, iniciarConta, prepararConta, sair } from "@/core/conta";
+import { Link } from "@/i18n/navigation";
 
 export type TextosConta = {
   entrarLabel: string; contaLabel: string; titulo: string; texto: string; guardado: string; entrar: string; carregando: string;
   dentro: string; dentroTexto: string; sair: string; apagar: string; apagarConfirma: string; apagarSim: string; cancelar: string;
-  erroEntrar: string; erroApagar: string; fechar: string; itens: string[];
+  erroEntrar: string; erroApagar: string; fechar: string; estatisticas: string; itens: string[];
 };
 
 /** O "G" do Google, nas cores da marca, sem mudar o desenho. */
@@ -88,6 +89,11 @@ export function Conta({ t, className }: { t: TextosConta; className?: string }) 
             <p className="conta-texto">{t.texto}</p>
           </>
         )}
+        {/* As estatísticas são do aparelho (com a conta, de todos): o atalho vale para quem entrou e para quem não. */}
+        <Link className="conta-stats" href="/estatisticas" onClick={fechar}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" /></svg>
+          {t.estatisticas}
+        </Link>
         {s.erro && <p className="conta-erro" role="alert">{s.erro === "entrar" ? t.erroEntrar : t.erroApagar}</p>}
         <h3 className="conta-sub">{t.guardado}</h3>
         <ul className="conta-itens">{t.itens.map((x) => <li key={x}>{x}</li>)}</ul>

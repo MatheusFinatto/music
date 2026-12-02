@@ -50,11 +50,11 @@ import {
   split2bvyvnrlcifjv as split,
   getOrNull1go7ef9ldk0df as getOrNull_0,
   toIntOrNull3w2d066r9pvwm as toIntOrNull,
+  sum2ku6kbgxq0lee as sum,
   charSequenceLength3278n89t01tmv as charSequenceLength,
   charSequenceGet1vxk1y5n17t1z as charSequenceGet,
   _Char___init__impl__6a9atx2js6krycynjoo as _Char___init__impl__6a9atx,
   takeLast2r8kr8e6g6hi7 as takeLast,
-  sum2ku6kbgxq0lee as sum,
   contains1tccixv8iwdcq as contains,
   NoSuchElementException_init_$Create$4w03vct39ryy as NoSuchElementException_init_$Create$,
   listOfvhqybd2zx248 as listOf_0,
@@ -140,12 +140,15 @@ initMetadataForClass(Musica, 'Musica');
 initMetadataForClass(PianoNote, 'PianoNote');
 initMetadataForClass(Dia, 'Dia');
 initMetadataForClass(ResumoDiario, 'ResumoDiario');
+initMetadataForClass(TotalDaSecao, 'TotalDaSecao');
+initMetadataForClass(Estatisticas, 'Estatisticas');
 initMetadataForClass(ConfigClassica, 'ConfigClassica');
 initMetadataForClass(ConfigFuncional, 'ConfigFuncional');
 initMetadataForClass(PerguntaClassica, 'PerguntaClassica');
 initMetadataForClass(PerguntaFuncional, 'PerguntaFuncional');
 initMetadataForClass(HistoricoItem, 'HistoricoItem');
 initMetadataForClass(PadraoRitmo, 'PadraoRitmo');
+initMetadataForClass(PassoDaCadencia, 'PassoDaCadencia');
 initMetadataForClass(Placar, 'Placar');
 initMetadataForClass(Bloco, 'Bloco');
 initMetadataForClass(BlocoPlano, 'BlocoPlano');
@@ -967,16 +970,16 @@ function Companion() {
   this.SUB = 2;
   this.MUTE = 3;
 }
-protoOf(Companion).a9 = function () {
+protoOf(Companion).c9 = function () {
   return this.ACCENT;
 };
-protoOf(Companion).b9 = function () {
+protoOf(Companion).d9 = function () {
   return this.BEAT;
 };
-protoOf(Companion).c9 = function () {
+protoOf(Companion).e9 = function () {
   return this.SUB;
 };
-protoOf(Companion).d9 = function () {
+protoOf(Companion).f9 = function () {
   return this.MUTE;
 };
 var Companion_instance;
@@ -989,16 +992,16 @@ function Tick(time, beat, sub, kind) {
   this.sub = sub;
   this.kind = kind;
 }
-protoOf(Tick).e9 = function () {
+protoOf(Tick).g9 = function () {
   return this.time;
 };
-protoOf(Tick).f9 = function () {
+protoOf(Tick).h9 = function () {
   return this.beat;
 };
-protoOf(Tick).g9 = function () {
+protoOf(Tick).i9 = function () {
   return this.sub;
 };
-protoOf(Tick).h9 = function () {
+protoOf(Tick).j9 = function () {
   return this.kind;
 };
 function Note(beams, dotted) {
@@ -1006,10 +1009,10 @@ function Note(beams, dotted) {
   this.beams = beams;
   this.dotted = dotted;
 }
-protoOf(Note).i9 = function () {
+protoOf(Note).k9 = function () {
   return this.beams;
 };
-protoOf(Note).j9 = function () {
+protoOf(Note).l9 = function () {
   return this.dotted;
 };
 function Subdivision(id, offsets, notes, tuplet) {
@@ -1019,94 +1022,94 @@ function Subdivision(id, offsets, notes, tuplet) {
   this.notes = notes;
   this.tuplet = tuplet;
 }
-protoOf(Subdivision).k9 = function () {
+protoOf(Subdivision).m9 = function () {
   return this.id;
 };
-protoOf(Subdivision).l9 = function () {
+protoOf(Subdivision).n9 = function () {
   return this.offsets;
 };
-protoOf(Subdivision).m9 = function () {
+protoOf(Subdivision).o9 = function () {
   return this.notes;
 };
-protoOf(Subdivision).n9 = function () {
+protoOf(Subdivision).p9 = function () {
   return this.tuplet;
 };
 function Subdivisions_0() {
   Subdivisions_instance = this;
-  this.o9_1 = new Note(0);
-  this.p9_1 = new Note(1);
-  this.q9_1 = new Note(2);
-  this.r9_1 = new Note(1, true);
+  this.q9_1 = new Note(0);
+  this.r9_1 = new Note(1);
+  this.s9_1 = new Note(2);
+  this.t9_1 = new Note(1, true);
   var tmp = this;
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_0 = new Float64Array([0.0]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$3 = [this.o9_1];
+  var tmp$ret$3 = [this.q9_1];
   var tmp_1 = new Subdivision(1, tmp_0, tmp$ret$3);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_2 = new Float64Array([0.0, 0.5]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$7 = [this.p9_1, this.p9_1];
+  var tmp$ret$7 = [this.r9_1, this.r9_1];
   var tmp_3 = new Subdivision(2, tmp_2, tmp$ret$7);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_4 = new Float64Array([0.0, 1.0 / 3, 2.0 / 3]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$11 = [this.p9_1, this.p9_1, this.p9_1];
+  var tmp$ret$11 = [this.r9_1, this.r9_1, this.r9_1];
   var tmp_5 = new Subdivision(3, tmp_4, tmp$ret$11, 3);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_6 = new Float64Array([0.0, 0.25, 0.5, 0.75]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$15 = [this.q9_1, this.q9_1, this.q9_1, this.q9_1];
+  var tmp$ret$15 = [this.s9_1, this.s9_1, this.s9_1, this.s9_1];
   var tmp_7 = new Subdivision(4, tmp_6, tmp$ret$15);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_8 = new Float64Array([0.0, 0.5, 0.75]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$19 = [this.p9_1, this.q9_1, this.q9_1];
+  var tmp$ret$19 = [this.r9_1, this.s9_1, this.s9_1];
   var tmp_9 = new Subdivision(5, tmp_8, tmp$ret$19);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_10 = new Float64Array([0.0, 0.25, 0.5]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$23 = [this.q9_1, this.q9_1, this.p9_1];
+  var tmp$ret$23 = [this.s9_1, this.s9_1, this.r9_1];
   var tmp_11 = new Subdivision(6, tmp_10, tmp$ret$23);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_12 = new Float64Array([0.0, 0.25, 0.75]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$27 = [this.q9_1, this.p9_1, this.q9_1];
+  var tmp$ret$27 = [this.s9_1, this.r9_1, this.s9_1];
   var tmp_13 = new Subdivision(7, tmp_12, tmp$ret$27);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_14 = new Float64Array([0.0, 0.75]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$31 = [this.r9_1, this.q9_1];
+  var tmp$ret$31 = [this.t9_1, this.s9_1];
   var tmp_15 = new Subdivision(8, tmp_14, tmp$ret$31);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_16 = new Float64Array([0.0, 0.25]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$35 = [this.q9_1, this.r9_1];
+  var tmp$ret$35 = [this.s9_1, this.t9_1];
   var tmp_17 = new Subdivision(9, tmp_16, tmp$ret$35);
   // Inline function 'kotlin.doubleArrayOf' call
   var tmp_18 = new Float64Array([0.0, 2.0 / 3]);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$39 = [this.o9_1, this.p9_1];
+  var tmp$ret$39 = [this.q9_1, this.r9_1];
   var tmp_19 = new Subdivision(10, tmp_18, tmp$ret$39, 3);
   var tmp_20 = 0;
   var tmp_21 = new Float64Array(6);
@@ -1119,7 +1122,7 @@ function Subdivisions_0() {
   // Inline function 'kotlin.arrayOfNulls' call
   var tmp_24 = Array(6);
   while (tmp_23 < 6) {
-    tmp_24[tmp_23] = Subdivisions_getInstance().q9_1;
+    tmp_24[tmp_23] = Subdivisions_getInstance().s9_1;
     tmp_23 = tmp_23 + 1 | 0;
   }
   // Inline function 'kotlin.arrayOf' call
@@ -1127,7 +1130,7 @@ function Subdivisions_0() {
   // Inline function 'kotlin.js.asDynamic' call
   tmp.all = [tmp_1, tmp_3, tmp_5, tmp_7, tmp_9, tmp_11, tmp_13, tmp_15, tmp_17, tmp_19, new Subdivision(11, tmp_21, tmp_24, 6)];
 }
-protoOf(Subdivisions_0).s9 = function () {
+protoOf(Subdivisions_0).u9 = function () {
   return this.all;
 };
 protoOf(Subdivisions_0).byId = function (id) {
@@ -1161,13 +1164,13 @@ function Companion_0() {
   this.MAX_BPM = 250.0;
   this.MAX_BEATS = 12;
 }
-protoOf(Companion_0).t9 = function () {
+protoOf(Companion_0).v9 = function () {
   return this.MIN_BPM;
 };
-protoOf(Companion_0).u9 = function () {
+protoOf(Companion_0).w9 = function () {
   return this.MAX_BPM;
 };
-protoOf(Companion_0).v9 = function () {
+protoOf(Companion_0).x9 = function () {
   return this.MAX_BEATS;
 };
 protoOf(Companion_0).clampBpm = function (bpm) {
@@ -1181,9 +1184,9 @@ function Metronome(bpm, beatsPerBar, subdivision) {
   bpm = bpm === VOID ? 90.0 : bpm;
   beatsPerBar = beatsPerBar === VOID ? 4 : beatsPerBar;
   subdivision = subdivision === VOID ? 1 : subdivision;
-  this.w9_1 = Companion_instance_0.clampBpm(bpm);
-  this.x9_1 = coerceIn_0(beatsPerBar, 1, 12);
-  this.y9_1 = Subdivisions_getInstance().byId(subdivision).id;
+  this.y9_1 = Companion_instance_0.clampBpm(bpm);
+  this.z9_1 = coerceIn_0(beatsPerBar, 1, 12);
+  this.aa_1 = Subdivisions_getInstance().byId(subdivision).id;
   var tmp = this;
   var tmp_0 = 0;
   var tmp_1 = new Int32Array(12);
@@ -1192,39 +1195,39 @@ function Metronome(bpm, beatsPerBar, subdivision) {
     tmp_1[tmp_2] = tmp_2 === 0 ? 0 : 1;
     tmp_0 = tmp_0 + 1 | 0;
   }
-  tmp.z9_1 = tmp_1;
+  tmp.ba_1 = tmp_1;
   this.nextTime = 0.0;
-  this.aa_1 = 0;
-  this.ba_1 = 0;
-  this.ca_1 = 0.0;
+  this.ca_1 = 0;
+  this.da_1 = 0;
+  this.ea_1 = 0.0;
 }
-protoOf(Metronome).da = function (value) {
-  this.w9_1 = Companion_instance_0.clampBpm(value);
-};
-protoOf(Metronome).ea = function () {
-  return this.w9_1;
-};
 protoOf(Metronome).fa = function (value) {
-  this.x9_1 = coerceIn_0(value, 1, 12);
+  this.y9_1 = Companion_instance_0.clampBpm(value);
 };
 protoOf(Metronome).ga = function () {
-  return this.x9_1;
-};
-protoOf(Metronome).ha = function (value) {
-  this.y9_1 = Subdivisions_getInstance().byId(value).id;
-};
-protoOf(Metronome).ia = function () {
   return this.y9_1;
 };
-protoOf(Metronome).ja = function () {
+protoOf(Metronome).ha = function (value) {
+  this.z9_1 = coerceIn_0(value, 1, 12);
+};
+protoOf(Metronome).ia = function () {
+  return this.z9_1;
+};
+protoOf(Metronome).ja = function (value) {
+  this.aa_1 = Subdivisions_getInstance().byId(value).id;
+};
+protoOf(Metronome).ka = function () {
+  return this.aa_1;
+};
+protoOf(Metronome).la = function () {
   return this.nextTime;
 };
 protoOf(Metronome).accent = function (beat) {
-  return this.z9_1[coerceIn_0(beat, 0, 11)];
+  return this.ba_1[coerceIn_0(beat, 0, 11)];
 };
 protoOf(Metronome).setAccent = function (beat, kind) {
   if ((0 <= beat ? beat < 12 : false) && (0 <= kind ? kind <= 3 : false) && !(kind === 2)) {
-    this.z9_1[beat] = kind;
+    this.ba_1[beat] = kind;
   }
 };
 protoOf(Metronome).cycleAccent = function (beat) {
@@ -1246,7 +1249,7 @@ protoOf(Metronome).cycleAccent = function (beat) {
 protoOf(Metronome).accentList = function () {
   // Inline function 'kotlin.collections.copyOf' call
   // Inline function 'kotlin.js.asDynamic' call
-  return this.z9_1.slice();
+  return this.ba_1.slice();
 };
 protoOf(Metronome).restoreAccents = function (saved) {
   // Inline function 'kotlin.collections.forEachIndexed' call
@@ -1263,37 +1266,37 @@ protoOf(Metronome).restoreAccents = function (saved) {
 };
 protoOf(Metronome).reset = function (start) {
   this.nextTime = start;
-  this.ca_1 = start;
-  this.aa_1 = 0;
-  this.ba_1 = 0;
+  this.ea_1 = start;
+  this.ca_1 = 0;
+  this.da_1 = 0;
 };
 protoOf(Metronome).next = function () {
-  var offsets = Subdivisions_getInstance().byId(this.y9_1).offsets;
-  if (this.ba_1 >= offsets.length) {
-    this.ba_1 = 0;
-    this.aa_1 = this.aa_1 + 1 | 0;
-    this.nextTime = this.ca_1 + 60.0 / this.w9_1;
+  var offsets = Subdivisions_getInstance().byId(this.aa_1).offsets;
+  if (this.da_1 >= offsets.length) {
+    this.da_1 = 0;
+    this.ca_1 = this.ca_1 + 1 | 0;
+    this.nextTime = this.ea_1 + 60.0 / this.y9_1;
   }
-  if (this.aa_1 >= this.x9_1)
-    this.aa_1 = 0;
-  if (this.ba_1 === 0)
-    this.ca_1 = this.nextTime;
-  var accent = this.z9_1[this.aa_1];
-  var kind = accent === 3 ? 3 : !(this.ba_1 === 0) ? 2 : accent;
-  var tick = new Tick(this.nextTime, this.aa_1, this.ba_1, kind);
-  var to = (this.ba_1 + 1 | 0) < offsets.length ? offsets[this.ba_1 + 1 | 0] : 1.0;
-  this.nextTime = this.nextTime + (to - offsets[this.ba_1]) * 60.0 / this.w9_1;
-  this.ba_1 = this.ba_1 + 1 | 0;
-  if (this.ba_1 >= offsets.length) {
-    this.ba_1 = 0;
-    this.aa_1 = (this.aa_1 + 1 | 0) % this.x9_1 | 0;
+  if (this.ca_1 >= this.z9_1)
+    this.ca_1 = 0;
+  if (this.da_1 === 0)
+    this.ea_1 = this.nextTime;
+  var accent = this.ba_1[this.ca_1];
+  var kind = accent === 3 ? 3 : !(this.da_1 === 0) ? 2 : accent;
+  var tick = new Tick(this.nextTime, this.ca_1, this.da_1, kind);
+  var to = (this.da_1 + 1 | 0) < offsets.length ? offsets[this.da_1 + 1 | 0] : 1.0;
+  this.nextTime = this.nextTime + (to - offsets[this.da_1]) * 60.0 / this.y9_1;
+  this.da_1 = this.da_1 + 1 | 0;
+  if (this.da_1 >= offsets.length) {
+    this.da_1 = 0;
+    this.ca_1 = (this.ca_1 + 1 | 0) % this.z9_1 | 0;
   }
   return tick;
 };
 function ClickSound_0() {
   this.DURATION = 0.04;
 }
-protoOf(ClickSound_0).ka = function () {
+protoOf(ClickSound_0).ma = function () {
   return this.DURATION;
 };
 protoOf(ClickSound_0).frequency = function (kind) {
@@ -1357,8 +1360,8 @@ protoOf(ClickSound_0).renderChime = function (sampleRate) {
     while (inductionVariable < last) {
       var _destruct__k2r9zo = tones[inductionVariable];
       inductionVariable = inductionVariable + 1 | 0;
-      var hz = _destruct__k2r9zo.o7();
-      var at = _destruct__k2r9zo.p7();
+      var hz = _destruct__k2r9zo.q7();
+      var at = _destruct__k2r9zo.r7();
       var u = t - at;
       if (u >= 0 && u < 0.65) {
         var tmp_2 = v;
@@ -1384,27 +1387,27 @@ function ClickSound_getInstance() {
 }
 function TapTempo(maxGap) {
   maxGap = maxGap === VOID ? 2.0 : maxGap;
-  this.la_1 = maxGap;
-  this.ma_1 = ArrayList_init_$Create$();
+  this.na_1 = maxGap;
+  this.oa_1 = ArrayList_init_$Create$();
 }
 protoOf(TapTempo).tap = function (time) {
   var tmp;
   // Inline function 'kotlin.collections.isNotEmpty' call
-  if (!this.ma_1.m()) {
-    tmp = time - last(this.ma_1) > this.la_1 || time <= last(this.ma_1);
+  if (!this.oa_1.m()) {
+    tmp = time - last(this.oa_1) > this.na_1 || time <= last(this.oa_1);
   } else {
     tmp = false;
   }
   if (tmp) {
-    this.ma_1.n3();
+    this.oa_1.n3();
   }
-  this.ma_1.h(time);
-  if (this.ma_1.o() > 6) {
-    this.ma_1.m3(0);
+  this.oa_1.h(time);
+  if (this.oa_1.o() > 6) {
+    this.oa_1.m3(0);
   }
-  if (this.ma_1.o() < 2)
+  if (this.oa_1.o() < 2)
     return null;
-  var tmp0 = this.ma_1;
+  var tmp0 = this.oa_1;
   var tmp$ret$1;
   $l$block: {
     // Inline function 'kotlin.collections.zipWithNext' call
@@ -1429,13 +1432,13 @@ protoOf(TapTempo).tap = function (time) {
   return Companion_instance_0.clampBpm(round(60.0 / median));
 };
 protoOf(TapTempo).reset = function () {
-  return this.ma_1.n3();
+  return this.oa_1.n3();
 };
 function Companion_1() {
-  this.na_1 = -1.0;
-  this.oa_1 = 16.0;
-  this.pa_1 = 100.0;
-  this.qa_1 = 0.05;
+  this.pa_1 = -1.0;
+  this.qa_1 = 16.0;
+  this.ra_1 = 100.0;
+  this.sa_1 = 0.05;
 }
 var Companion_instance_1;
 function Companion_getInstance_1() {
@@ -1443,35 +1446,35 @@ function Companion_getInstance_1() {
 }
 function NeedleAnimator(timeConstantMs) {
   timeConstantMs = timeConstantMs === VOID ? 90.0 : timeConstantMs;
-  this.ra_1 = timeConstantMs;
+  this.ta_1 = timeConstantMs;
   this.target = 0.0;
   this.position = 0.0;
-  this.sa_1 = -1.0;
+  this.ua_1 = -1.0;
 }
-protoOf(NeedleAnimator).ta = function (_set____db54di) {
+protoOf(NeedleAnimator).va = function (_set____db54di) {
   this.target = _set____db54di;
 };
-protoOf(NeedleAnimator).ua = function () {
+protoOf(NeedleAnimator).wa = function () {
   return this.target;
 };
-protoOf(NeedleAnimator).va = function () {
+protoOf(NeedleAnimator).xa = function () {
   return this.position;
 };
 protoOf(NeedleAnimator).step = function (nowMs) {
-  var elapsedMs = this.sa_1 === -1.0 ? 16.0 : coerceIn(nowMs - this.sa_1, 0.0, 100.0);
-  this.sa_1 = nowMs;
+  var elapsedMs = this.ua_1 === -1.0 ? 16.0 : coerceIn(nowMs - this.ua_1, 0.0, 100.0);
+  this.ua_1 = nowMs;
   var tmp = this;
   var tmp_0 = this.position;
   var tmp_1 = this.target - this.position;
   // Inline function 'kotlin.math.exp' call
-  var x = -elapsedMs / this.ra_1;
+  var x = -elapsedMs / this.ta_1;
   tmp.position = tmp_0 + tmp_1 * (1 - Math.exp(x));
   // Inline function 'kotlin.math.abs' call
   var x_0 = this.target - this.position;
   if (Math.abs(x_0) >= 0.05)
     return true;
   this.position = this.target;
-  this.sa_1 = -1.0;
+  this.ua_1 = -1.0;
   return false;
 };
 function Companion_2() {
@@ -1479,10 +1482,10 @@ function Companion_2() {
   this.NOTE_NAMES = listOf(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']);
   this.IN_TUNE_CENTS = 5.0;
 }
-protoOf(Companion_2).wa = function () {
+protoOf(Companion_2).ya = function () {
   return this.NOTE_NAMES;
 };
-protoOf(Companion_2).xa = function () {
+protoOf(Companion_2).za = function () {
   return this.IN_TUNE_CENTS;
 };
 var Companion_instance_2;
@@ -1498,39 +1501,39 @@ function NoteReading(pitchClass, octave, cents, frequencyHz) {
   this.cents = cents;
   this.frequencyHz = frequencyHz;
 }
-protoOf(NoteReading).ya = function () {
+protoOf(NoteReading).ab = function () {
   return this.pitchClass;
 };
-protoOf(NoteReading).za = function () {
+protoOf(NoteReading).bb = function () {
   return this.octave;
 };
-protoOf(NoteReading).ab = function () {
+protoOf(NoteReading).cb = function () {
   return this.cents;
 };
-protoOf(NoteReading).bb = function () {
+protoOf(NoteReading).db = function () {
   return this.frequencyHz;
 };
-protoOf(NoteReading).cb = function () {
+protoOf(NoteReading).eb = function () {
   return Companion_getInstance_2().NOTE_NAMES.n(this.pitchClass);
 };
-protoOf(NoteReading).db = function () {
+protoOf(NoteReading).fb = function () {
   // Inline function 'kotlin.math.abs' call
   var x = this.cents;
   return Math.abs(x) <= 5.0;
 };
-protoOf(NoteReading).o7 = function () {
+protoOf(NoteReading).q7 = function () {
   return this.pitchClass;
 };
-protoOf(NoteReading).p7 = function () {
+protoOf(NoteReading).r7 = function () {
   return this.octave;
 };
-protoOf(NoteReading).eb = function () {
+protoOf(NoteReading).gb = function () {
   return this.cents;
 };
-protoOf(NoteReading).fb = function () {
+protoOf(NoteReading).hb = function () {
   return this.frequencyHz;
 };
-protoOf(NoteReading).gb = function (pitchClass, octave, cents, frequencyHz) {
+protoOf(NoteReading).ib = function (pitchClass, octave, cents, frequencyHz) {
   return new NoteReading(pitchClass, octave, cents, frequencyHz);
 };
 protoOf(NoteReading).copy = function (pitchClass, octave, cents, frequencyHz, $super) {
@@ -1538,7 +1541,7 @@ protoOf(NoteReading).copy = function (pitchClass, octave, cents, frequencyHz, $s
   octave = octave === VOID ? this.octave : octave;
   cents = cents === VOID ? this.cents : cents;
   frequencyHz = frequencyHz === VOID ? this.frequencyHz : frequencyHz;
-  return $super === VOID ? this.gb(pitchClass, octave, cents, frequencyHz) : $super.gb.call(this, pitchClass, octave, cents, frequencyHz);
+  return $super === VOID ? this.ib(pitchClass, octave, cents, frequencyHz) : $super.ib.call(this, pitchClass, octave, cents, frequencyHz);
 };
 protoOf(NoteReading).toString = function () {
   return 'NoteReading(pitchClass=' + this.pitchClass + ', octave=' + this.octave + ', cents=' + this.cents + ', frequencyHz=' + this.frequencyHz + ')';
@@ -1568,9 +1571,9 @@ protoOf(NoteReading).equals = function (other) {
 };
 function NoteMapper_0() {
   this.A4_HZ = 440.0;
-  this.hb_1 = 69;
+  this.jb_1 = 69;
 }
-protoOf(NoteMapper_0).ib = function () {
+protoOf(NoteMapper_0).kb = function () {
   return this.A4_HZ;
 };
 protoOf(NoteMapper_0).midiFromFrequency = function (hz) {
@@ -1609,25 +1612,25 @@ function PitchSample(midi, level) {
   this.midi = midi;
   this.level = level;
 }
-protoOf(PitchSample).jb = function () {
+protoOf(PitchSample).lb = function () {
   return this.midi;
 };
-protoOf(PitchSample).kb = function () {
+protoOf(PitchSample).mb = function () {
   return this.level;
 };
-protoOf(PitchSample).o7 = function () {
+protoOf(PitchSample).q7 = function () {
   return this.midi;
 };
-protoOf(PitchSample).p7 = function () {
+protoOf(PitchSample).r7 = function () {
   return this.level;
 };
-protoOf(PitchSample).lb = function (midi, level) {
+protoOf(PitchSample).nb = function (midi, level) {
   return new PitchSample(midi, level);
 };
 protoOf(PitchSample).copy = function (midi, level, $super) {
   midi = midi === VOID ? this.midi : midi;
   level = level === VOID ? this.level : level;
-  return $super === VOID ? this.lb(midi, level) : $super.lb.call(this, midi, level);
+  return $super === VOID ? this.nb(midi, level) : $super.nb.call(this, midi, level);
 };
 protoOf(PitchSample).toString = function () {
   return 'PitchSample(midi=' + this.midi + ', level=' + this.level + ')';
@@ -1651,14 +1654,14 @@ protoOf(PitchSample).equals = function (other) {
 };
 function SampleWindow(size) {
   this.size = size;
-  this.mb_1 = new Float32Array(this.size);
-  this.nb_1 = 0;
+  this.ob_1 = new Float32Array(this.size);
+  this.pb_1 = 0;
 }
 protoOf(SampleWindow).o = function () {
   return this.size;
 };
-protoOf(SampleWindow).ob = function () {
-  return this.nb_1 >= this.size;
+protoOf(SampleWindow).qb = function () {
+  return this.pb_1 >= this.size;
 };
 protoOf(SampleWindow).append = function (chunk, count) {
   // Inline function 'kotlin.require' call
@@ -1669,8 +1672,8 @@ protoOf(SampleWindow).append = function (chunk, count) {
   // Inline function 'kotlin.comparisons.minOf' call
   var b = this.size;
   var incoming = Math.min(count, b);
-  var tmp0 = this.mb_1;
-  var tmp2 = this.mb_1;
+  var tmp0 = this.ob_1;
+  var tmp2 = this.ob_1;
   // Inline function 'kotlin.collections.copyInto' call
   var endIndex = this.size;
   // Inline function 'kotlin.js.unsafeCast' call
@@ -1679,7 +1682,7 @@ protoOf(SampleWindow).append = function (chunk, count) {
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
   arrayCopy(tmp, tmp2, 0, incoming, endIndex);
-  var tmp2_0 = this.mb_1;
+  var tmp2_0 = this.ob_1;
   var tmp4 = this.size - incoming | 0;
   // Inline function 'kotlin.collections.copyInto' call
   var startIndex = count - incoming | 0;
@@ -1692,23 +1695,23 @@ protoOf(SampleWindow).append = function (chunk, count) {
   var tmp_1 = this;
   var tmp0_0 = this.size;
   // Inline function 'kotlin.comparisons.minOf' call
-  var b_0 = this.nb_1 + count | 0;
-  tmp_1.nb_1 = Math.min(tmp0_0, b_0);
+  var b_0 = this.pb_1 + count | 0;
+  tmp_1.pb_1 = Math.min(tmp0_0, b_0);
 };
 protoOf(SampleWindow).samples = function () {
-  return this.mb_1;
+  return this.ob_1;
 };
 protoOf(SampleWindow).clear = function () {
-  this.nb_1 = 0;
+  this.pb_1 = 0;
 };
 function Companion_3() {
   this.CHUNK_SAMPLES = 1024;
   this.SILENCE_RMS = 0.003;
 }
-protoOf(Companion_3).pb = function () {
+protoOf(Companion_3).rb = function () {
   return this.CHUNK_SAMPLES;
 };
-protoOf(Companion_3).qb = function () {
+protoOf(Companion_3).sb = function () {
   return this.SILENCE_RMS;
 };
 protoOf(Companion_3).rootMeanSquare = function (chunk, count) {
@@ -1739,16 +1742,16 @@ function Companion_getInstance_3() {
   return Companion_instance_3;
 }
 function PitchPipeline(sampleRate) {
-  this.rb_1 = new YinPitchDetector(sampleRate);
-  this.sb_1 = new SampleWindow(this.rb_1.requiredSamples);
+  this.tb_1 = new YinPitchDetector(sampleRate);
+  this.ub_1 = new SampleWindow(this.tb_1.requiredSamples);
 }
 protoOf(PitchPipeline).process = function (chunk, count) {
-  this.sb_1.append(chunk, count);
+  this.ub_1.append(chunk, count);
   var rms = Companion_instance_3.rootMeanSquare(chunk, count);
   var level = Companion_instance_3.levelFromRms(rms);
-  if (!this.sb_1.isFull || rms < 0.003)
+  if (!this.ub_1.isFull || rms < 0.003)
     return new PitchSample(null, level);
-  var tmp0_elvis_lhs = this.rb_1.detect(this.sb_1.samples());
+  var tmp0_elvis_lhs = this.tb_1.detect(this.ub_1.samples());
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return new PitchSample(null, level);
@@ -1759,14 +1762,14 @@ protoOf(PitchPipeline).process = function (chunk, count) {
   return new PitchSample(NoteMapper_instance.midiFromFrequency(hz), level);
 };
 protoOf(PitchPipeline).reset = function () {
-  return this.sb_1.clear();
+  return this.ub_1.clear();
 };
 function onMissing($this) {
-  $this.ec_1 = $this.ec_1 + 1 | 0;
-  if ($this.ec_1 >= $this.bc_1) {
+  $this.gc_1 = $this.gc_1 + 1 | 0;
+  if ($this.gc_1 >= $this.dc_1) {
     $this.reset();
   }
-  return $this.dc_1;
+  return $this.fc_1;
 }
 function blend($this, previous, target) {
   var tmp;
@@ -1775,11 +1778,11 @@ function blend($this, previous, target) {
   } else {
     // Inline function 'kotlin.math.abs' call
     var x = target - previous;
-    tmp = Math.abs(x) >= $this.ac_1;
+    tmp = Math.abs(x) >= $this.cc_1;
   }
   if (tmp)
     return target;
-  return previous + $this.zb_1 * (target - previous);
+  return previous + $this.bc_1 * (target - previous);
 }
 function median($this, values) {
   var sorted_0 = sorted(values);
@@ -1787,7 +1790,7 @@ function median($this, values) {
   return (sorted_0.o() % 2 | 0) === 1 ? sorted_0.n(mid) : (sorted_0.n(mid - 1 | 0) + sorted_0.n(mid)) / 2;
 }
 function Companion_4() {
-  this.fc_1 = 3;
+  this.hc_1 = 3;
 }
 var Companion_instance_4;
 function Companion_getInstance_4() {
@@ -1797,28 +1800,28 @@ function PitchSmoother(easing, newNoteSemitones, silenceFrames) {
   easing = easing === VOID ? 0.3 : easing;
   newNoteSemitones = newNoteSemitones === VOID ? 0.8 : newNoteSemitones;
   silenceFrames = silenceFrames === VOID ? 15 : silenceFrames;
-  this.zb_1 = easing;
-  this.ac_1 = newNoteSemitones;
-  this.bc_1 = silenceFrames;
-  this.cc_1 = ArrayDeque_init_$Create$();
-  this.dc_1 = null;
-  this.ec_1 = 0;
+  this.bc_1 = easing;
+  this.cc_1 = newNoteSemitones;
+  this.dc_1 = silenceFrames;
+  this.ec_1 = ArrayDeque_init_$Create$();
+  this.fc_1 = null;
+  this.gc_1 = 0;
 }
 protoOf(PitchSmoother).push = function (midi) {
   if (midi == null)
     return onMissing(this);
-  this.ec_1 = 0;
-  this.cc_1.c7(midi);
-  if (this.cc_1.y6_1 > 3) {
-    this.cc_1.d7();
+  this.gc_1 = 0;
+  this.ec_1.e7(midi);
+  if (this.ec_1.a7_1 > 3) {
+    this.ec_1.f7();
   }
-  this.dc_1 = blend(this, this.dc_1, median(this, this.cc_1));
-  return this.dc_1;
+  this.fc_1 = blend(this, this.fc_1, median(this, this.ec_1));
+  return this.fc_1;
 };
 protoOf(PitchSmoother).reset = function () {
-  this.cc_1.n3();
-  this.dc_1 = null;
-  this.ec_1 = 0;
+  this.ec_1.n3();
+  this.fc_1 = null;
+  this.gc_1 = 0;
 };
 function Box(left, top, right, bottom) {
   this.left = left;
@@ -1826,40 +1829,40 @@ function Box(left, top, right, bottom) {
   this.right = right;
   this.bottom = bottom;
 }
-protoOf(Box).gc = function () {
-  return this.left;
-};
-protoOf(Box).hc = function () {
-  return this.top;
-};
 protoOf(Box).ic = function () {
-  return this.right;
+  return this.left;
 };
 protoOf(Box).jc = function () {
-  return this.bottom;
-};
-protoOf(Box).kc = function () {
-  return this.right - this.left;
-};
-protoOf(Box).lc = function () {
-  return this.bottom - this.top;
-};
-protoOf(Box).mc = function () {
-  return (this.left + this.right) / 2;
-};
-protoOf(Box).o7 = function () {
-  return this.left;
-};
-protoOf(Box).p7 = function () {
   return this.top;
 };
-protoOf(Box).eb = function () {
+protoOf(Box).kc = function () {
   return this.right;
 };
-protoOf(Box).fb = function () {
+protoOf(Box).lc = function () {
   return this.bottom;
 };
-protoOf(Box).nc = function (left, top, right, bottom) {
+protoOf(Box).mc = function () {
+  return this.right - this.left;
+};
+protoOf(Box).nc = function () {
+  return this.bottom - this.top;
+};
+protoOf(Box).oc = function () {
+  return (this.left + this.right) / 2;
+};
+protoOf(Box).q7 = function () {
+  return this.left;
+};
+protoOf(Box).r7 = function () {
+  return this.top;
+};
+protoOf(Box).gb = function () {
+  return this.right;
+};
+protoOf(Box).hb = function () {
+  return this.bottom;
+};
+protoOf(Box).pc = function (left, top, right, bottom) {
   return new Box(left, top, right, bottom);
 };
 protoOf(Box).copy = function (left, top, right, bottom, $super) {
@@ -1867,7 +1870,7 @@ protoOf(Box).copy = function (left, top, right, bottom, $super) {
   top = top === VOID ? this.top : top;
   right = right === VOID ? this.right : right;
   bottom = bottom === VOID ? this.bottom : bottom;
-  return $super === VOID ? this.nc(left, top, right, bottom) : $super.nc.call(this, left, top, right, bottom);
+  return $super === VOID ? this.pc(left, top, right, bottom) : $super.pc.call(this, left, top, right, bottom);
 };
 protoOf(Box).toString = function () {
   return 'Box(left=' + this.left + ', top=' + this.top + ', right=' + this.right + ', bottom=' + this.bottom + ')';
@@ -1908,10 +1911,10 @@ function swingThatFits($this, halfWidth, radius) {
 }
 function Companion_5() {
   this.MAX_CENTS = 50.0;
-  this.oc_1 = 1.08;
-  this.pc_1 = 60.0;
+  this.qc_1 = 1.08;
+  this.rc_1 = 60.0;
 }
-protoOf(Companion_5).qc = function () {
+protoOf(Companion_5).sc = function () {
   return this.MAX_CENTS;
 };
 protoOf(Companion_5).compute = function (box, dp) {
@@ -1941,70 +1944,70 @@ function TunerGeometry(dp, centerX, noteTextSize, noteBaseline, frequencyBaselin
   this.meterRight = meterRight;
   this.meterTop = meterTop;
 }
-protoOf(TunerGeometry).rc = function () {
+protoOf(TunerGeometry).tc = function () {
   return this.dp;
 };
-protoOf(TunerGeometry).mc = function () {
+protoOf(TunerGeometry).oc = function () {
   return this.centerX;
 };
-protoOf(TunerGeometry).sc = function () {
+protoOf(TunerGeometry).uc = function () {
   return this.noteTextSize;
 };
-protoOf(TunerGeometry).tc = function () {
+protoOf(TunerGeometry).vc = function () {
   return this.noteBaseline;
 };
-protoOf(TunerGeometry).uc = function () {
+protoOf(TunerGeometry).wc = function () {
   return this.frequencyBaseline;
 };
-protoOf(TunerGeometry).vc = function () {
+protoOf(TunerGeometry).xc = function () {
   return this.pivotY;
 };
-protoOf(TunerGeometry).wc = function () {
+protoOf(TunerGeometry).yc = function () {
   return this.radius;
 };
-protoOf(TunerGeometry).xc = function () {
+protoOf(TunerGeometry).zc = function () {
   return this.maxAngleDegrees;
 };
-protoOf(TunerGeometry).yc = function () {
+protoOf(TunerGeometry).ad = function () {
   return this.meterRight;
 };
-protoOf(TunerGeometry).zc = function () {
+protoOf(TunerGeometry).bd = function () {
   return this.meterTop;
 };
 protoOf(TunerGeometry).angleForCents = function (cents) {
   return coerceIn_1(cents / 50.0, -1.08, 1.08) * this.maxAngleDegrees;
 };
-protoOf(TunerGeometry).o7 = function () {
+protoOf(TunerGeometry).q7 = function () {
   return this.dp;
 };
-protoOf(TunerGeometry).p7 = function () {
+protoOf(TunerGeometry).r7 = function () {
   return this.centerX;
 };
-protoOf(TunerGeometry).eb = function () {
+protoOf(TunerGeometry).gb = function () {
   return this.noteTextSize;
 };
-protoOf(TunerGeometry).fb = function () {
+protoOf(TunerGeometry).hb = function () {
   return this.noteBaseline;
 };
-protoOf(TunerGeometry).ad = function () {
+protoOf(TunerGeometry).cd = function () {
   return this.frequencyBaseline;
 };
-protoOf(TunerGeometry).bd = function () {
+protoOf(TunerGeometry).dd = function () {
   return this.pivotY;
 };
-protoOf(TunerGeometry).cd = function () {
+protoOf(TunerGeometry).ed = function () {
   return this.radius;
 };
-protoOf(TunerGeometry).dd = function () {
+protoOf(TunerGeometry).fd = function () {
   return this.maxAngleDegrees;
 };
-protoOf(TunerGeometry).ed = function () {
+protoOf(TunerGeometry).gd = function () {
   return this.meterRight;
 };
-protoOf(TunerGeometry).fd = function () {
+protoOf(TunerGeometry).hd = function () {
   return this.meterTop;
 };
-protoOf(TunerGeometry).gd = function (dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop) {
+protoOf(TunerGeometry).jd = function (dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop) {
   return new TunerGeometry(dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop);
 };
 protoOf(TunerGeometry).copy = function (dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop, $super) {
@@ -2018,7 +2021,7 @@ protoOf(TunerGeometry).copy = function (dp, centerX, noteTextSize, noteBaseline,
   maxAngleDegrees = maxAngleDegrees === VOID ? this.maxAngleDegrees : maxAngleDegrees;
   meterRight = meterRight === VOID ? this.meterRight : meterRight;
   meterTop = meterTop === VOID ? this.meterTop : meterTop;
-  return $super === VOID ? this.gd(dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop) : $super.gd.call(this, dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop);
+  return $super === VOID ? this.jd(dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop) : $super.jd.call(this, dp, centerX, noteTextSize, noteBaseline, frequencyBaseline, pivotY, radius, maxAngleDegrees, meterRight, meterTop);
 };
 protoOf(TunerGeometry).toString = function () {
   return 'TunerGeometry(dp=' + this.dp + ', centerX=' + this.centerX + ', noteTextSize=' + this.noteTextSize + ', noteBaseline=' + this.noteBaseline + ', frequencyBaseline=' + this.frequencyBaseline + ', pivotY=' + this.pivotY + ', radius=' + this.radius + ', maxAngleDegrees=' + this.maxAngleDegrees + ', meterRight=' + this.meterRight + ', meterTop=' + this.meterTop + ')';
@@ -2071,46 +2074,46 @@ function TunerScene() {
   this.message = null;
   this.needleCents = 0.0;
 }
-protoOf(TunerScene).hd = function (_set____db54di) {
+protoOf(TunerScene).kd = function (_set____db54di) {
   this.reading = _set____db54di;
 };
-protoOf(TunerScene).jd = function () {
+protoOf(TunerScene).ld = function () {
   return this.reading;
 };
-protoOf(TunerScene).kd = function (_set____db54di) {
+protoOf(TunerScene).md = function (_set____db54di) {
   this.active = _set____db54di;
 };
-protoOf(TunerScene).ld = function () {
+protoOf(TunerScene).nd = function () {
   return this.active;
 };
-protoOf(TunerScene).md = function (_set____db54di) {
+protoOf(TunerScene).od = function (_set____db54di) {
   this.level = _set____db54di;
 };
-protoOf(TunerScene).kb = function () {
+protoOf(TunerScene).mb = function () {
   return this.level;
 };
-protoOf(TunerScene).nd = function (_set____db54di) {
+protoOf(TunerScene).pd = function (_set____db54di) {
   this.message = _set____db54di;
 };
 protoOf(TunerScene).p6 = function () {
   return this.message;
 };
-protoOf(TunerScene).od = function (_set____db54di) {
+protoOf(TunerScene).qd = function (_set____db54di) {
   this.needleCents = _set____db54di;
 };
-protoOf(TunerScene).pd = function () {
+protoOf(TunerScene).rd = function () {
   return this.needleCents;
 };
 function computeDifference($this, x) {
   var inductionVariable = 1;
-  var last = $this.xb_1 + 1 | 0;
+  var last = $this.zb_1 + 1 | 0;
   if (inductionVariable <= last)
     do {
       var tau = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var sum = 0.0;
       var inductionVariable_0 = 0;
-      var last_0 = $this.ub_1;
+      var last_0 = $this.wb_1;
       if (inductionVariable_0 < last_0)
         do {
           var j = inductionVariable_0;
@@ -2119,40 +2122,40 @@ function computeDifference($this, x) {
           sum = sum + delta * delta;
         }
          while (inductionVariable_0 < last_0);
-      $this.yb_1[tau] = sum;
+      $this.ac_1[tau] = sum;
     }
      while (!(tau === last));
 }
 function normalizeCumulativeMean($this) {
-  $this.yb_1[0] = 1.0;
+  $this.ac_1[0] = 1.0;
   var runningSum = 0.0;
   var inductionVariable = 1;
-  var last = $this.xb_1 + 1 | 0;
+  var last = $this.zb_1 + 1 | 0;
   if (inductionVariable <= last)
     do {
       var tau = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      runningSum = runningSum + $this.yb_1[tau];
-      $this.yb_1[tau] = runningSum === 0.0 ? 1.0 : $this.yb_1[tau] * tau / runningSum;
+      runningSum = runningSum + $this.ac_1[tau];
+      $this.ac_1[tau] = runningSum === 0.0 ? 1.0 : $this.ac_1[tau] * tau / runningSum;
     }
      while (!(tau === last));
 }
 function firstDipBelowThreshold($this) {
-  var tau = $this.wb_1;
-  while (tau <= $this.xb_1 && $this.yb_1[tau] >= $this.vb_1) {
+  var tau = $this.yb_1;
+  while (tau <= $this.zb_1 && $this.ac_1[tau] >= $this.xb_1) {
     tau = tau + 1 | 0;
   }
-  if (tau > $this.xb_1)
+  if (tau > $this.zb_1)
     return null;
-  while (tau < $this.xb_1 && $this.yb_1[tau + 1 | 0] < $this.yb_1[tau]) {
+  while (tau < $this.zb_1 && $this.ac_1[tau + 1 | 0] < $this.ac_1[tau]) {
     tau = tau + 1 | 0;
   }
   return tau;
 }
 function refineByParabola($this, tau) {
-  var before = $this.yb_1[tau - 1 | 0];
-  var at = $this.yb_1[tau];
-  var after = $this.yb_1[tau + 1 | 0];
+  var before = $this.ac_1[tau - 1 | 0];
+  var at = $this.ac_1[tau];
+  var after = $this.ac_1[tau + 1 | 0];
   var denominator = 2 * (2 * at - after - before);
   if (denominator === 0.0)
     return tau;
@@ -2163,23 +2166,23 @@ function YinPitchDetector(sampleRate, windowSize, minFrequencyHz, maxFrequencyHz
   minFrequencyHz = minFrequencyHz === VOID ? 38.0 : minFrequencyHz;
   maxFrequencyHz = maxFrequencyHz === VOID ? 1400.0 : maxFrequencyHz;
   threshold = threshold === VOID ? 0.15 : threshold;
-  this.tb_1 = sampleRate;
-  this.ub_1 = windowSize;
-  this.vb_1 = threshold;
+  this.vb_1 = sampleRate;
+  this.wb_1 = windowSize;
+  this.xb_1 = threshold;
   var tmp = this;
   // Inline function 'kotlin.math.floor' call
-  var x = this.tb_1 / maxFrequencyHz;
+  var x = this.vb_1 / maxFrequencyHz;
   var tmp$ret$0 = Math.floor(x);
-  tmp.wb_1 = coerceAtLeast(numberToInt(tmp$ret$0), 2);
+  tmp.yb_1 = coerceAtLeast(numberToInt(tmp$ret$0), 2);
   var tmp_0 = this;
   // Inline function 'kotlin.math.ceil' call
-  var x_0 = this.tb_1 / minFrequencyHz;
+  var x_0 = this.vb_1 / minFrequencyHz;
   var tmp$ret$1 = Math.ceil(x_0);
-  tmp_0.xb_1 = numberToInt(tmp$ret$1);
-  this.yb_1 = new Float64Array(this.xb_1 + 2 | 0);
-  this.requiredSamples = (this.ub_1 + this.xb_1 | 0) + 2 | 0;
+  tmp_0.zb_1 = numberToInt(tmp$ret$1);
+  this.ac_1 = new Float64Array(this.zb_1 + 2 | 0);
+  this.requiredSamples = (this.wb_1 + this.zb_1 | 0) + 2 | 0;
 }
-protoOf(YinPitchDetector).qd = function () {
+protoOf(YinPitchDetector).sd = function () {
   return this.requiredSamples;
 };
 protoOf(YinPitchDetector).detect = function (samples) {
@@ -2198,7 +2201,7 @@ protoOf(YinPitchDetector).detect = function (samples) {
     tmp = tmp0_elvis_lhs;
   }
   var tau = tmp;
-  return this.tb_1 / refineByParabola(this, tau);
+  return this.vb_1 / refineByParabola(this, tau);
 };
 function get_CHAVES_SINCRONIZADAS() {
   _init_properties_Sincronia_kt__hmhu5w();
@@ -2249,19 +2252,19 @@ function Favorito(bpm, tempos, divisao, acentos, nome) {
   this.acentos = acentos;
   this.nome = nome;
 }
-protoOf(Favorito).ea = function () {
+protoOf(Favorito).ga = function () {
   return this.bpm;
 };
-protoOf(Favorito).rd = function () {
+protoOf(Favorito).td = function () {
   return this.tempos;
 };
-protoOf(Favorito).sd = function () {
+protoOf(Favorito).ud = function () {
   return this.divisao;
 };
-protoOf(Favorito).td = function () {
+protoOf(Favorito).vd = function () {
   return this.acentos;
 };
-protoOf(Favorito).ud = function () {
+protoOf(Favorito).wd = function () {
   return this.nome;
 };
 protoOf(Favorito).mesmasConfiguracoes = function (o) {
@@ -2325,7 +2328,7 @@ function somarDiarios(listas) {
       soma.f3(k, value);
     }
   }
-  var tmp = soma.e3();
+  var tmp = soma.g1();
   var tmp_0 = somarDiarios$lambda;
   // Inline function 'kotlin.collections.toTypedArray' call
   var this_0 = sortedWith(tmp, compareBy([tmp_0, somarDiarios$lambda_0]));
@@ -2355,16 +2358,16 @@ function Janela(ini, fim, midi, sil) {
   this.midi = midi;
   this.sil = sil;
 }
-protoOf(Janela).vd = function () {
+protoOf(Janela).xd = function () {
   return this.ini;
 };
-protoOf(Janela).wd = function () {
+protoOf(Janela).yd = function () {
   return this.fim;
 };
-protoOf(Janela).jb = function () {
+protoOf(Janela).lb = function () {
   return this.midi;
 };
-protoOf(Janela).xd = function () {
+protoOf(Janela).zd = function () {
   return this.sil;
 };
 function get_CURTA_S() {
@@ -2482,10 +2485,10 @@ function Amostra(t, midi) {
   this.t = t;
   this.midi = midi;
 }
-protoOf(Amostra).yd = function () {
+protoOf(Amostra).ae = function () {
   return this.t;
 };
-protoOf(Amostra).jb = function () {
+protoOf(Amostra).lb = function () {
   return this.midi;
 };
 function get_GRACA_S() {
@@ -2509,13 +2512,13 @@ function Acerto(fracao, ok, ouvido) {
   this.ok = ok;
   this.ouvido = ouvido;
 }
-protoOf(Acerto).zd = function () {
+protoOf(Acerto).be = function () {
   return this.fracao;
 };
-protoOf(Acerto).ae = function () {
+protoOf(Acerto).ce = function () {
   return this.ok;
 };
-protoOf(Acerto).be = function () {
+protoOf(Acerto).de = function () {
   return this.ouvido;
 };
 function acertoDaNota(amostras, j, tolerancia, qualquerOitava, ate) {
@@ -2571,13 +2574,13 @@ function Resumo(acertadas, total, ok) {
   this.total = total;
   this.ok = ok;
 }
-protoOf(Resumo).ce = function () {
+protoOf(Resumo).ee = function () {
   return this.acertadas;
 };
-protoOf(Resumo).de = function () {
+protoOf(Resumo).fe = function () {
   return this.total;
 };
-protoOf(Resumo).ae = function () {
+protoOf(Resumo).ce = function () {
   return this.ok;
 };
 function resumir(js, acertos) {
@@ -2626,40 +2629,40 @@ function Intervalo(id, semitons) {
   this.id = id;
   this.semitons = semitons;
 }
-protoOf(Intervalo).k9 = function () {
+protoOf(Intervalo).m9 = function () {
   return this.id;
 };
-protoOf(Intervalo).ee = function () {
+protoOf(Intervalo).ge = function () {
   return this.semitons;
 };
 function Acorde(id, semitons) {
   this.id = id;
   this.semitons = semitons;
 }
-protoOf(Acorde).k9 = function () {
+protoOf(Acorde).m9 = function () {
   return this.id;
 };
-protoOf(Acorde).ee = function () {
+protoOf(Acorde).ge = function () {
   return this.semitons;
 };
 function Grau(id, semitons) {
   this.id = id;
   this.semitons = semitons;
 }
-protoOf(Grau).k9 = function () {
+protoOf(Grau).m9 = function () {
   return this.id;
 };
-protoOf(Grau).ee = function () {
+protoOf(Grau).ge = function () {
   return this.semitons;
 };
 function AcordeDaCadencia(grau, semitons) {
   this.grau = grau;
   this.semitons = semitons;
 }
-protoOf(AcordeDaCadencia).fe = function () {
+protoOf(AcordeDaCadencia).he = function () {
   return this.grau;
 };
-protoOf(AcordeDaCadencia).ee = function () {
+protoOf(AcordeDaCadencia).ge = function () {
   return this.semitons;
 };
 function GrauDoCampo(id, raiz, semitons) {
@@ -2667,43 +2670,43 @@ function GrauDoCampo(id, raiz, semitons) {
   this.raiz = raiz;
   this.semitons = semitons;
 }
-protoOf(GrauDoCampo).k9 = function () {
+protoOf(GrauDoCampo).m9 = function () {
   return this.id;
 };
-protoOf(GrauDoCampo).ge = function () {
+protoOf(GrauDoCampo).ie = function () {
   return this.raiz;
 };
-protoOf(GrauDoCampo).ee = function () {
+protoOf(GrauDoCampo).ge = function () {
   return this.semitons;
 };
 function Cadencia(id, variantes) {
   this.id = id;
   this.variantes = variantes;
 }
-protoOf(Cadencia).k9 = function () {
+protoOf(Cadencia).m9 = function () {
   return this.id;
 };
-protoOf(Cadencia).he = function () {
+protoOf(Cadencia).je = function () {
   return this.variantes;
 };
 function Progressao(id, acordes) {
   this.id = id;
   this.acordes = acordes;
 }
-protoOf(Progressao).k9 = function () {
+protoOf(Progressao).m9 = function () {
   return this.id;
 };
-protoOf(Progressao).ie = function () {
+protoOf(Progressao).ke = function () {
   return this.acordes;
 };
 function Padrao(id, semitons) {
   this.id = id;
   this.semitons = semitons;
 }
-protoOf(Padrao).k9 = function () {
+protoOf(Padrao).m9 = function () {
   return this.id;
 };
-protoOf(Padrao).ee = function () {
+protoOf(Padrao).ge = function () {
   return this.semitons;
 };
 function NotaMusica(st, dur, sil) {
@@ -2711,23 +2714,23 @@ function NotaMusica(st, dur, sil) {
   this.dur = dur;
   this.sil = sil;
 }
-protoOf(NotaMusica).je = function () {
+protoOf(NotaMusica).le = function () {
   return this.st;
 };
-protoOf(NotaMusica).ke = function () {
+protoOf(NotaMusica).me = function () {
   return this.dur;
 };
-protoOf(NotaMusica).xd = function () {
+protoOf(NotaMusica).zd = function () {
   return this.sil;
 };
 function Trecho(nome, notas) {
   this.nome = nome;
   this.notas = notas;
 }
-protoOf(Trecho).ud = function () {
+protoOf(Trecho).wd = function () {
   return this.nome;
 };
-protoOf(Trecho).le = function () {
+protoOf(Trecho).ne = function () {
   return this.notas;
 };
 function Musica(id, nome, compasso, bpm, confianca, trechos) {
@@ -2738,22 +2741,22 @@ function Musica(id, nome, compasso, bpm, confianca, trechos) {
   this.confianca = confianca;
   this.trechos = trechos;
 }
-protoOf(Musica).k9 = function () {
+protoOf(Musica).m9 = function () {
   return this.id;
 };
-protoOf(Musica).ud = function () {
+protoOf(Musica).wd = function () {
   return this.nome;
 };
-protoOf(Musica).me = function () {
+protoOf(Musica).oe = function () {
   return this.compasso;
 };
-protoOf(Musica).ea = function () {
+protoOf(Musica).ga = function () {
   return this.bpm;
 };
-protoOf(Musica).ne = function () {
+protoOf(Musica).pe = function () {
   return this.confianca;
 };
-protoOf(Musica).oe = function () {
+protoOf(Musica).qe = function () {
   return this.trechos;
 };
 function PianoNote(midi, at, dur, cents) {
@@ -2763,31 +2766,31 @@ function PianoNote(midi, at, dur, cents) {
   this.dur = dur;
   this.cents = cents;
 }
-protoOf(PianoNote).jb = function () {
+protoOf(PianoNote).lb = function () {
   return this.midi;
 };
-protoOf(PianoNote).pe = function () {
+protoOf(PianoNote).re = function () {
   return this.at;
 };
-protoOf(PianoNote).ke = function () {
+protoOf(PianoNote).me = function () {
   return this.dur;
 };
-protoOf(PianoNote).ab = function () {
+protoOf(PianoNote).cb = function () {
   return this.cents;
 };
-protoOf(PianoNote).o7 = function () {
+protoOf(PianoNote).q7 = function () {
   return this.midi;
 };
-protoOf(PianoNote).p7 = function () {
+protoOf(PianoNote).r7 = function () {
   return this.at;
 };
-protoOf(PianoNote).eb = function () {
+protoOf(PianoNote).gb = function () {
   return this.dur;
 };
-protoOf(PianoNote).fb = function () {
+protoOf(PianoNote).hb = function () {
   return this.cents;
 };
-protoOf(PianoNote).qe = function (midi, at, dur, cents) {
+protoOf(PianoNote).se = function (midi, at, dur, cents) {
   return new PianoNote(midi, at, dur, cents);
 };
 protoOf(PianoNote).copy = function (midi, at, dur, cents, $super) {
@@ -2795,7 +2798,7 @@ protoOf(PianoNote).copy = function (midi, at, dur, cents, $super) {
   at = at === VOID ? this.at : at;
   dur = dur === VOID ? this.dur : dur;
   cents = cents === VOID ? this.cents : cents;
-  return $super === VOID ? this.qe(midi, at, dur, cents) : $super.qe.call(this, midi, at, dur, cents);
+  return $super === VOID ? this.se(midi, at, dur, cents) : $super.se.call(this, midi, at, dur, cents);
 };
 protoOf(PianoNote).toString = function () {
   return 'PianoNote(midi=' + this.midi + ', at=' + this.at + ', dur=' + this.dur + ', cents=' + this.cents + ')';
@@ -2840,7 +2843,7 @@ function mulberry32$lambda($s) {
     $s._v = $s._v + 1831565813 | 0;
     var t = imul($s._v ^ ($s._v >>> 15 | 0), 1 | $s._v);
     t = (t + imul(t ^ (t >>> 7 | 0), 61 | t) | 0) ^ t;
-    return toLong(t ^ (t >>> 14 | 0)).s1(new Long(-1, 0)).u1() / 4.294967296E9;
+    return toLong(t ^ (t >>> 14 | 0)).t1(new Long(-1, 0)).v1() / 4.294967296E9;
   };
 }
 function Dia(data, secao, respostas, acertos, segundos) {
@@ -2850,19 +2853,19 @@ function Dia(data, secao, respostas, acertos, segundos) {
   this.acertos = acertos;
   this.segundos = segundos;
 }
-protoOf(Dia).re = function () {
+protoOf(Dia).te = function () {
   return this.data;
 };
-protoOf(Dia).se = function () {
+protoOf(Dia).ue = function () {
   return this.secao;
 };
-protoOf(Dia).te = function () {
+protoOf(Dia).ve = function () {
   return this.respostas;
 };
-protoOf(Dia).ue = function () {
+protoOf(Dia).we = function () {
   return this.acertos;
 };
-protoOf(Dia).ve = function () {
+protoOf(Dia).xe = function () {
   return this.segundos;
 };
 function get_DIAS_GUARDADOS() {
@@ -2937,19 +2940,19 @@ function ResumoDiario(respostasHoje, acertosHoje, minutosHoje, semana, sequencia
   this.semana = semana;
   this.sequencia = sequencia;
 }
-protoOf(ResumoDiario).we = function () {
+protoOf(ResumoDiario).ye = function () {
   return this.respostasHoje;
 };
-protoOf(ResumoDiario).xe = function () {
+protoOf(ResumoDiario).ze = function () {
   return this.acertosHoje;
 };
-protoOf(ResumoDiario).ye = function () {
+protoOf(ResumoDiario).af = function () {
   return this.minutosHoje;
 };
-protoOf(ResumoDiario).ze = function () {
+protoOf(ResumoDiario).bf = function () {
   return this.semana;
 };
-protoOf(ResumoDiario).af = function () {
+protoOf(ResumoDiario).cf = function () {
   return this.sequencia;
 };
 function resumoDiario(dias, hoje, secao) {
@@ -3038,8 +3041,262 @@ function numeroDoDia(data) {
   var doe = ((imul(yoe, 365) + (yoe / 4 | 0) | 0) - (yoe / 100 | 0) | 0) + doy | 0;
   return (imul(era, 146097) + doe | 0) - 719468 | 0;
 }
+function TotalDaSecao(secao, minutos, respostas, acertos, dias) {
+  this.secao = secao;
+  this.minutos = minutos;
+  this.respostas = respostas;
+  this.acertos = acertos;
+  this.dias = dias;
+}
+protoOf(TotalDaSecao).ue = function () {
+  return this.secao;
+};
+protoOf(TotalDaSecao).df = function () {
+  return this.minutos;
+};
+protoOf(TotalDaSecao).ve = function () {
+  return this.respostas;
+};
+protoOf(TotalDaSecao).we = function () {
+  return this.acertos;
+};
+protoOf(TotalDaSecao).ef = function () {
+  return this.dias;
+};
+function Estatisticas(minutos, diasPraticados, sequencia, melhorSequencia, secoes, inicioGrade, grade) {
+  this.minutos = minutos;
+  this.diasPraticados = diasPraticados;
+  this.sequencia = sequencia;
+  this.melhorSequencia = melhorSequencia;
+  this.secoes = secoes;
+  this.inicioGrade = inicioGrade;
+  this.grade = grade;
+}
+protoOf(Estatisticas).df = function () {
+  return this.minutos;
+};
+protoOf(Estatisticas).ff = function () {
+  return this.diasPraticados;
+};
+protoOf(Estatisticas).cf = function () {
+  return this.sequencia;
+};
+protoOf(Estatisticas).gf = function () {
+  return this.melhorSequencia;
+};
+protoOf(Estatisticas).hf = function () {
+  return this.secoes;
+};
+protoOf(Estatisticas).if = function () {
+  return this.inicioGrade;
+};
+protoOf(Estatisticas).jf = function () {
+  return this.grade;
+};
+function get_SEMANAS_DA_GRADE() {
+  return SEMANAS_DA_GRADE_0;
+}
+var SEMANAS_DA_GRADE_0;
+function diaDaSemana(n) {
+  return (((n + 3 | 0) % 7 | 0) + 7 | 0) % 7 | 0;
+}
+function estatisticas(dias, hoje) {
+  var n = numeroDoDia(hoje);
+  var limite = n - 120 | 0;
+  // Inline function 'kotlin.collections.filter' call
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList_init_$Create$();
+  var inductionVariable = 0;
+  var last = dias.length;
+  while (inductionVariable < last) {
+    var element = dias[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    var tmp;
+    var containsLower = limite + 1 | 0;
+    var containsArg = numeroDoDia(element.data);
+    if (containsLower <= containsArg ? containsArg <= n : false) {
+      tmp = element.respostas > 0;
+    } else {
+      tmp = false;
+    }
+    if (tmp) {
+      destination.h(element);
+    }
+  }
+  var validos = destination;
+  // Inline function 'kotlin.collections.groupBy' call
+  // Inline function 'kotlin.collections.groupByTo' call
+  var destination_0 = LinkedHashMap_init_$Create$();
+  var _iterator__ex2g4s = validos.j();
+  while (_iterator__ex2g4s.k()) {
+    var element_0 = _iterator__ex2g4s.l();
+    var key = numeroDoDia(element_0.data);
+    // Inline function 'kotlin.collections.getOrPut' call
+    var value = destination_0.e1(key);
+    var tmp_0;
+    if (value == null) {
+      var answer = ArrayList_init_$Create$();
+      destination_0.f3(key, answer);
+      tmp_0 = answer;
+    } else {
+      tmp_0 = value;
+    }
+    var list = tmp_0;
+    list.h(element_0);
+  }
+  // Inline function 'kotlin.collections.mapValues' call
+  // Inline function 'kotlin.collections.mapValuesTo' call
+  var destination_1 = LinkedHashMap_init_$Create$_0(mapCapacity(destination_0.o()));
+  // Inline function 'kotlin.collections.associateByTo' call
+  var _iterator__ex2g4s_0 = destination_0.h1().j();
+  while (_iterator__ex2g4s_0.k()) {
+    var element_1 = _iterator__ex2g4s_0.l();
+    var tmp_1 = element_1.a1();
+    // Inline function 'kotlin.collections.component2' call
+    var l = element_1.b1();
+    // Inline function 'kotlin.collections.sumOf' call
+    var sum_0 = 0;
+    var _iterator__ex2g4s_1 = l.j();
+    while (_iterator__ex2g4s_1.k()) {
+      var element_2 = _iterator__ex2g4s_1.l();
+      var tmp_2 = sum_0;
+      sum_0 = tmp_2 + element_2.segundos;
+    }
+    var tmp$ret$12 = sum_0;
+    destination_1.f3(tmp_1, tmp$ret$12);
+  }
+  var porDia = destination_1;
+  var minutosDe = estatisticas$lambda;
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = listOf(['ouvido', 'voz']);
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_2 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s_2 = this_0.j();
+  while (_iterator__ex2g4s_2.k()) {
+    var item = _iterator__ex2g4s_2.l();
+    // Inline function 'kotlin.collections.filter' call
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_3 = ArrayList_init_$Create$();
+    var _iterator__ex2g4s_3 = validos.j();
+    while (_iterator__ex2g4s_3.k()) {
+      var element_3 = _iterator__ex2g4s_3.l();
+      if (element_3.secao === item) {
+        destination_3.h(element_3);
+      }
+    }
+    var l_0 = destination_3;
+    // Inline function 'kotlin.collections.sumOf' call
+    var sum_1 = 0;
+    var _iterator__ex2g4s_4 = l_0.j();
+    while (_iterator__ex2g4s_4.k()) {
+      var element_4 = _iterator__ex2g4s_4.l();
+      var tmp_3 = sum_1;
+      sum_1 = tmp_3 + element_4.segundos;
+    }
+    var tmp_4 = minutosDe(sum_1);
+    var tmp_5;
+    // Inline function 'kotlin.collections.isNotEmpty' call
+    if (!l_0.m()) {
+      tmp_5 = 1;
+    } else {
+      tmp_5 = 0;
+    }
+    var tmp_6 = coerceAtLeast(tmp_4, tmp_5);
+    // Inline function 'kotlin.collections.sumOf' call
+    var sum_2 = 0;
+    var _iterator__ex2g4s_5 = l_0.j();
+    while (_iterator__ex2g4s_5.k()) {
+      var element_5 = _iterator__ex2g4s_5.l();
+      var tmp_7 = sum_2;
+      sum_2 = tmp_7 + element_5.respostas | 0;
+    }
+    var tmp_8 = sum_2;
+    // Inline function 'kotlin.collections.sumOf' call
+    var sum_3 = 0;
+    var _iterator__ex2g4s_6 = l_0.j();
+    while (_iterator__ex2g4s_6.k()) {
+      var element_6 = _iterator__ex2g4s_6.l();
+      var tmp_9 = sum_3;
+      sum_3 = tmp_9 + element_6.acertos | 0;
+    }
+    var tmp$ret$25 = sum_3;
+    var tmp$ret$26 = new TotalDaSecao(item, tmp_6, tmp_8, tmp$ret$25, l_0.o());
+    destination_2.h(tmp$ret$26);
+  }
+  // Inline function 'kotlin.collections.filter' call
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination_4 = ArrayList_init_$Create$();
+  var _iterator__ex2g4s_7 = destination_2.j();
+  while (_iterator__ex2g4s_7.k()) {
+    var element_7 = _iterator__ex2g4s_7.l();
+    if (element_7.respostas > 0) {
+      destination_4.h(element_7);
+    }
+  }
+  var secoes = destination_4;
+  var k = porDia.c1(n) ? n : n - 1 | 0;
+  var seq = 0;
+  while (porDia.c1(k)) {
+    seq = seq + 1 | 0;
+    k = k - 1 | 0;
+  }
+  var melhor = 0;
+  var corrida = 0;
+  var inductionVariable_0 = limite + 1 | 0;
+  if (inductionVariable_0 <= n)
+    do {
+      var d = inductionVariable_0;
+      inductionVariable_0 = inductionVariable_0 + 1 | 0;
+      if (porDia.c1(d)) {
+        corrida = corrida + 1 | 0;
+        var tmp0 = melhor;
+        // Inline function 'kotlin.math.max' call
+        var b = corrida;
+        melhor = Math.max(tmp0, b);
+      } else
+        corrida = 0;
+    }
+     while (!(d === n));
+  var inicio = (n - diaDaSemana(n) | 0) - 112 | 0;
+  var tmp_10 = 0;
+  var tmp_11 = (n - inicio | 0) + 1 | 0;
+  var tmp_12 = new Int32Array(tmp_11);
+  while (tmp_10 < tmp_11) {
+    var tmp_13 = tmp_10;
+    var tmp0_safe_receiver = porDia.e1(inicio + tmp_13 | 0);
+    var tmp_14;
+    if (tmp0_safe_receiver == null) {
+      tmp_14 = null;
+    } else {
+      // Inline function 'kotlin.let' call
+      tmp_14 = coerceAtLeast(minutosDe(tmp0_safe_receiver), 1);
+    }
+    var tmp1_elvis_lhs = tmp_14;
+    tmp_12[tmp_13] = tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
+    tmp_10 = tmp_10 + 1 | 0;
+  }
+  var grade = tmp_12;
+  var tmp_15 = minutosDe(sum(porDia.g1()));
+  var tmp_16;
+  // Inline function 'kotlin.collections.isNotEmpty' call
+  if (!porDia.m()) {
+    tmp_16 = 1;
+  } else {
+    tmp_16 = 0;
+  }
+  var tmp_17 = coerceAtLeast(tmp_15, tmp_16);
+  var tmp_18 = porDia.o();
+  var tmp_19 = seq;
+  var tmp_20 = melhor;
+  // Inline function 'kotlin.collections.toTypedArray' call
+  var tmp$ret$37 = copyToArray(secoes);
+  return new Estatisticas(tmp_17, tmp_18, tmp_19, tmp_20, tmp$ret$37, inicio, grade);
+}
 function resumoDiario$lambda(x) {
   return x == null ? 0 : coerceAtLeast(roundToInt(x.segundos / 60), x.respostas > 0 ? 1 : 0);
+}
+function estatisticas$lambda(s) {
+  return roundToInt(s / 60);
 }
 function get_EXERCICIOS() {
   _init_properties_Engine_kt__fnrbfm();
@@ -3108,29 +3365,29 @@ function ConfigClassica(exercicio, itens, direcao, margem, tonica) {
   this.margem = margem;
   this.tonica = tonica;
 }
-protoOf(ConfigClassica).bf = function () {
+protoOf(ConfigClassica).kf = function () {
   return this.exercicio;
 };
-protoOf(ConfigClassica).cf = function () {
+protoOf(ConfigClassica).lf = function () {
   return this.itens;
 };
-protoOf(ConfigClassica).df = function () {
+protoOf(ConfigClassica).mf = function () {
   return this.direcao;
 };
-protoOf(ConfigClassica).ef = function () {
+protoOf(ConfigClassica).nf = function () {
   return this.margem;
 };
-protoOf(ConfigClassica).ff = function () {
+protoOf(ConfigClassica).of = function () {
   return this.tonica;
 };
 function ConfigFuncional(tonica, graus) {
   this.tonica = tonica;
   this.graus = graus;
 }
-protoOf(ConfigFuncional).ff = function () {
+protoOf(ConfigFuncional).of = function () {
   return this.tonica;
 };
-protoOf(ConfigFuncional).gf = function () {
+protoOf(ConfigFuncional).pf = function () {
   return this.graus;
 };
 function PerguntaClassica(chave, resposta, notas, cents, tonica, acordes, reveal, dada, alvo, intervalo) {
@@ -3152,34 +3409,34 @@ function PerguntaClassica(chave, resposta, notas, cents, tonica, acordes, reveal
   this.alvo = alvo;
   this.intervalo = intervalo;
 }
-protoOf(PerguntaClassica).hf = function () {
+protoOf(PerguntaClassica).qf = function () {
   return this.chave;
 };
-protoOf(PerguntaClassica).if = function () {
+protoOf(PerguntaClassica).rf = function () {
   return this.resposta;
 };
-protoOf(PerguntaClassica).le = function () {
+protoOf(PerguntaClassica).ne = function () {
   return this.notas;
 };
-protoOf(PerguntaClassica).ab = function () {
+protoOf(PerguntaClassica).cb = function () {
   return this.cents;
 };
-protoOf(PerguntaClassica).ff = function () {
+protoOf(PerguntaClassica).of = function () {
   return this.tonica;
 };
-protoOf(PerguntaClassica).ie = function () {
+protoOf(PerguntaClassica).ke = function () {
   return this.acordes;
 };
-protoOf(PerguntaClassica).jf = function () {
+protoOf(PerguntaClassica).sf = function () {
   return this.reveal;
 };
-protoOf(PerguntaClassica).kf = function () {
+protoOf(PerguntaClassica).tf = function () {
   return this.dada;
 };
-protoOf(PerguntaClassica).lf = function () {
+protoOf(PerguntaClassica).uf = function () {
   return this.alvo;
 };
-protoOf(PerguntaClassica).mf = function () {
+protoOf(PerguntaClassica).vf = function () {
   return this.intervalo;
 };
 function PerguntaFuncional(chave, resposta, tonica, cadencia, nota, tudo) {
@@ -3190,22 +3447,22 @@ function PerguntaFuncional(chave, resposta, tonica, cadencia, nota, tudo) {
   this.nota = nota;
   this.tudo = tudo;
 }
-protoOf(PerguntaFuncional).hf = function () {
+protoOf(PerguntaFuncional).qf = function () {
   return this.chave;
 };
-protoOf(PerguntaFuncional).if = function () {
+protoOf(PerguntaFuncional).rf = function () {
   return this.resposta;
 };
-protoOf(PerguntaFuncional).ff = function () {
+protoOf(PerguntaFuncional).of = function () {
   return this.tonica;
 };
-protoOf(PerguntaFuncional).nf = function () {
+protoOf(PerguntaFuncional).wf = function () {
   return this.cadencia;
 };
-protoOf(PerguntaFuncional).of = function () {
+protoOf(PerguntaFuncional).xf = function () {
   return this.nota;
 };
-protoOf(PerguntaFuncional).pf = function () {
+protoOf(PerguntaFuncional).yf = function () {
   return this.tudo;
 };
 function HistoricoItem(chave, certo, total, recentes) {
@@ -3215,16 +3472,16 @@ function HistoricoItem(chave, certo, total, recentes) {
   this.total = total;
   this.recentes = recentes;
 }
-protoOf(HistoricoItem).hf = function () {
+protoOf(HistoricoItem).qf = function () {
   return this.chave;
 };
-protoOf(HistoricoItem).qf = function () {
+protoOf(HistoricoItem).zf = function () {
   return this.certo;
 };
-protoOf(HistoricoItem).de = function () {
+protoOf(HistoricoItem).fe = function () {
   return this.total;
 };
-protoOf(HistoricoItem).rf = function () {
+protoOf(HistoricoItem).ag = function () {
   return this.recentes;
 };
 function get_JANELA() {
@@ -3558,8 +3815,8 @@ function perguntaHarmonia(cfg, rng, historico) {
   var _iterator__ex2g4s = tmp0.j();
   while (_iterator__ex2g4s.k()) {
     var element = _iterator__ex2g4s.l();
-    var k = element.o7();
-    var g_0 = element.p7();
+    var k = element.q7();
+    var g_0 = element.r7();
     var list = acorde(tonica, g_0, 1.6 + k * 1.1, k === ultimo ? 1.8 : 1.0);
     addAll(destination_0, list);
   }
@@ -3687,10 +3944,10 @@ function PadraoRitmo(id, inicios) {
   this.id = id;
   this.inicios = inicios;
 }
-protoOf(PadraoRitmo).k9 = function () {
+protoOf(PadraoRitmo).m9 = function () {
   return this.id;
 };
-protoOf(PadraoRitmo).sf = function () {
+protoOf(PadraoRitmo).bg = function () {
   return this.inicios;
 };
 function get_COLCHEIA_RITMO_S() {
@@ -3707,8 +3964,8 @@ function perguntaRitmo(cfg, rng, historico) {
   var this_0 = until(0, 4);
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
-  var inductionVariable = this_0.h8_1;
-  var last = this_0.i8_1;
+  var inductionVariable = this_0.j8_1;
+  var last = this_0.k8_1;
   if (inductionVariable <= last)
     do {
       var item = inductionVariable;
@@ -3808,6 +4065,10 @@ function perguntaClassica(cfg, rng, historico) {
   var notas = tmp_4;
   return new PerguntaClassica('intervalos:' + i.id, i.id, notas);
 }
+function get_PASSO_DA_CADENCIA() {
+  return PASSO_DA_CADENCIA_0;
+}
+var PASSO_DA_CADENCIA_0;
 function cadencia(tonica) {
   _init_properties_Engine_kt__fnrbfm();
   // Inline function 'kotlin.collections.flatMap' call
@@ -3817,9 +4078,10 @@ function cadencia(tonica) {
   var _iterator__ex2g4s = tmp0.j();
   while (_iterator__ex2g4s.k()) {
     var element = _iterator__ex2g4s.l();
-    var k = element.o7();
-    var c = element.p7();
-    var tmp = listOf_0(new PianoNote((tonica + c.grau | 0) - 12 | 0, k * 0.95, 0.85));
+    var k = element.q7();
+    var c = element.r7();
+    var at = k * 0.95;
+    var tmp = listOf_0(new PianoNote((tonica + c.grau | 0) - 12 | 0, at, 0.85));
     // Inline function 'kotlin.collections.map' call
     var this_0 = c.semitons;
     // Inline function 'kotlin.collections.mapTo' call
@@ -3829,7 +4091,7 @@ function cadencia(tonica) {
     while (inductionVariable < last) {
       var item = this_0[inductionVariable];
       inductionVariable = inductionVariable + 1 | 0;
-      var tmp$ret$0 = new PianoNote(tonica + item | 0, k * 0.95, 0.85);
+      var tmp$ret$0 = new PianoNote(tonica + item | 0, at, 0.85);
       destination_0.h(tmp$ret$0);
     }
     var list = plus(tmp, destination_0);
@@ -3838,6 +4100,53 @@ function cadencia(tonica) {
   // Inline function 'kotlin.collections.toTypedArray' call
   return copyToArray(destination);
 }
+function PassoDaCadencia(grau, at) {
+  this.grau = grau;
+  this.at = at;
+}
+protoOf(PassoDaCadencia).he = function () {
+  return this.grau;
+};
+protoOf(PassoDaCadencia).re = function () {
+  return this.at;
+};
+function passosDaCadencia() {
+  _init_properties_Engine_kt__fnrbfm();
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = withIndex(get_CADENCIA());
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.j();
+  while (_iterator__ex2g4s.k()) {
+    var item = _iterator__ex2g4s.l();
+    var k = item.q7();
+    var c = item.r7();
+    var tmp0 = get_CAMPO();
+    var tmp$ret$1;
+    $l$block: {
+      // Inline function 'kotlin.collections.first' call
+      var inductionVariable = 0;
+      var last = tmp0.length;
+      while (inductionVariable < last) {
+        var element = tmp0[inductionVariable];
+        inductionVariable = inductionVariable + 1 | 0;
+        if (element.raiz === c.grau) {
+          tmp$ret$1 = element;
+          break $l$block;
+        }
+      }
+      throw NoSuchElementException_init_$Create$('Array contains no element matching the predicate.');
+    }
+    var tmp$ret$2 = new PassoDaCadencia(tmp$ret$1.id, k * 0.95);
+    destination.h(tmp$ret$2);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination);
+}
+function get_INICIO_DA_NOTA() {
+  return INICIO_DA_NOTA_0;
+}
+var INICIO_DA_NOTA_0;
 function perguntaFuncional(cfg, rng, historico) {
   _init_properties_Engine_kt__fnrbfm();
   var tmp = get_GRAUS();
@@ -3866,16 +4175,16 @@ function Placar(acertos, total, sequencia, melhor) {
   this.sequencia = sequencia;
   this.melhor = melhor;
 }
-protoOf(Placar).ue = function () {
+protoOf(Placar).we = function () {
   return this.acertos;
 };
-protoOf(Placar).de = function () {
+protoOf(Placar).fe = function () {
   return this.total;
 };
-protoOf(Placar).af = function () {
+protoOf(Placar).cf = function () {
   return this.sequencia;
 };
-protoOf(Placar).tf = function () {
+protoOf(Placar).cg = function () {
   return this.melhor;
 };
 function somar(p, certo) {
@@ -4193,20 +4502,20 @@ function Bloco(exercicio, segundos) {
   this.exercicio = exercicio;
   this.segundos = segundos;
 }
-protoOf(Bloco).bf = function () {
+protoOf(Bloco).kf = function () {
   return this.exercicio;
 };
-protoOf(Bloco).ve = function () {
+protoOf(Bloco).xe = function () {
   return this.segundos;
 };
 function BlocoPlano(exercicio, perguntas) {
   this.exercicio = exercicio;
   this.perguntas = perguntas;
 }
-protoOf(BlocoPlano).bf = function () {
+protoOf(BlocoPlano).kf = function () {
   return this.exercicio;
 };
-protoOf(BlocoPlano).uf = function () {
+protoOf(BlocoPlano).dg = function () {
   return this.perguntas;
 };
 function tabela(linhas) {
@@ -4219,8 +4528,8 @@ function tabela(linhas) {
   var _iterator__ex2g4s = this_0.j();
   while (_iterator__ex2g4s.k()) {
     var element = _iterator__ex2g4s.l();
-    var k = element.o7();
-    var m = element.p7();
+    var k = element.q7();
+    var m = element.r7();
     // Inline function 'kotlin.collections.filter' call
     // Inline function 'kotlin.collections.filterTo' call
     var destination_0 = ArrayList_init_$Create$();
@@ -4229,7 +4538,7 @@ function tabela(linhas) {
     while (inductionVariable < last) {
       var element_0 = linhas[inductionVariable];
       inductionVariable = inductionVariable + 1 | 0;
-      if (element_0.v7_1.n(k) > 0) {
+      if (element_0.x7_1.n(k) > 0) {
         destination_0.h(element_0);
       }
     }
@@ -4239,12 +4548,12 @@ function tabela(linhas) {
     var _iterator__ex2g4s_0 = destination_0.j();
     while (_iterator__ex2g4s_0.k()) {
       var item = _iterator__ex2g4s_0.l();
-      var tmp$ret$3 = new Bloco(item.u7_1, item.v7_1.n(k));
+      var tmp$ret$3 = new Bloco(item.w7_1, item.x7_1.n(k));
       destination_1.h(tmp$ret$3);
     }
     // Inline function 'kotlin.collections.plusAssign' call
     var pair = to(m, destination_1);
-    destination.f3(pair.u7_1, pair.v7_1);
+    destination.f3(pair.w7_1, pair.x7_1);
   }
   return destination;
 }
@@ -4288,10 +4597,10 @@ function Duracao(exercicio, valores) {
   this.exercicio = exercicio;
   this.valores = valores;
 }
-protoOf(Duracao).bf = function () {
+protoOf(Duracao).kf = function () {
   return this.exercicio;
 };
-protoOf(Duracao).vf = function () {
+protoOf(Duracao).eg = function () {
   return this.valores;
 };
 function mediana(valores) {
@@ -4476,16 +4785,16 @@ function Pos(corda, casa, midi, raiz) {
   this.midi = midi;
   this.raiz = raiz;
 }
-protoOf(Pos).wf = function () {
+protoOf(Pos).fg = function () {
   return this.corda;
 };
-protoOf(Pos).xf = function () {
+protoOf(Pos).gg = function () {
   return this.casa;
 };
-protoOf(Pos).jb = function () {
+protoOf(Pos).lb = function () {
   return this.midi;
 };
-protoOf(Pos).ge = function () {
+protoOf(Pos).ie = function () {
   return this.raiz;
 };
 function posicoesDe(midi) {
@@ -4498,8 +4807,8 @@ function posicoesDe(midi) {
   var _iterator__ex2g4s = tmp0.j();
   while (_iterator__ex2g4s.k()) {
     var element = _iterator__ex2g4s.l();
-    var corda = element.o7();
-    var solta = element.p7();
+    var corda = element.q7();
+    var solta = element.r7();
     // Inline function 'kotlin.takeIf' call
     var this_0 = midi - solta | 0;
     var tmp;
@@ -4613,13 +4922,13 @@ function Forma(posicoes, de, ate) {
   this.de = de;
   this.ate = ate;
 }
-protoOf(Forma).yf = function () {
+protoOf(Forma).hg = function () {
   return this.posicoes;
 };
-protoOf(Forma).zf = function () {
+protoOf(Forma).ig = function () {
   return this.de;
 };
-protoOf(Forma).ag = function () {
+protoOf(Forma).jg = function () {
   return this.ate;
 };
 function formaDoArpejo(midis) {
@@ -4727,23 +5036,23 @@ function formaDoArpejo(midis) {
   return null;
 }
 function sam$kotlin_Comparator$0(function_0) {
-  this.bg_1 = function_0;
+  this.kg_1 = function_0;
 }
 protoOf(sam$kotlin_Comparator$0).s6 = function (a, b) {
-  return this.bg_1(a, b);
+  return this.kg_1(a, b);
 };
 protoOf(sam$kotlin_Comparator$0).compare = function (a, b) {
   return this.s6(a, b);
 };
-protoOf(sam$kotlin_Comparator$0).v1 = function () {
-  return this.bg_1;
+protoOf(sam$kotlin_Comparator$0).w1 = function () {
+  return this.kg_1;
 };
 protoOf(sam$kotlin_Comparator$0).equals = function (other) {
   var tmp;
   if (!(other == null) ? isInterface(other, Comparator) : false) {
     var tmp_0;
     if (!(other == null) ? isInterface(other, FunctionAdapter) : false) {
-      tmp_0 = equals(this.v1(), other.v1());
+      tmp_0 = equals(this.w1(), other.w1());
     } else {
       tmp_0 = false;
     }
@@ -4754,7 +5063,7 @@ protoOf(sam$kotlin_Comparator$0).equals = function (other) {
   return tmp;
 };
 protoOf(sam$kotlin_Comparator$0).hashCode = function () {
-  return hashCode(this.v1());
+  return hashCode(this.w1());
 };
 function formaDoAcorde$escolhe(notas, custoMelhor, melhor, opcoes, i, atual) {
   if (i === notas.o()) {
@@ -4866,10 +5175,10 @@ function Faixa(min, max) {
   this.min = min;
   this.max = max;
 }
-protoOf(Faixa).cg = function () {
+protoOf(Faixa).lg = function () {
   return this.min;
 };
-protoOf(Faixa).dg = function () {
+protoOf(Faixa).mg = function () {
   return this.max;
 };
 function TipoDeVoz(id, min, max) {
@@ -4877,13 +5186,13 @@ function TipoDeVoz(id, min, max) {
   this.min = min;
   this.max = max;
 }
-protoOf(TipoDeVoz).k9 = function () {
+protoOf(TipoDeVoz).m9 = function () {
   return this.id;
 };
-protoOf(TipoDeVoz).cg = function () {
+protoOf(TipoDeVoz).lg = function () {
   return this.min;
 };
-protoOf(TipoDeVoz).dg = function () {
+protoOf(TipoDeVoz).mg = function () {
   return this.max;
 };
 function sortearAlvoDeVoz(rng, faixa) {
@@ -4941,19 +5250,19 @@ function Segurando(desde, visto, soma, soma2, n) {
   this.soma2 = soma2;
   this.n = n;
 }
-protoOf(Segurando).eg = function () {
+protoOf(Segurando).ng = function () {
   return this.desde;
 };
-protoOf(Segurando).fg = function () {
+protoOf(Segurando).og = function () {
   return this.visto;
 };
-protoOf(Segurando).gg = function () {
+protoOf(Segurando).pg = function () {
   return this.soma;
 };
-protoOf(Segurando).hg = function () {
+protoOf(Segurando).qg = function () {
   return this.soma2;
 };
-protoOf(Segurando).ig = function () {
+protoOf(Segurando).rg = function () {
   return this.n;
 };
 function Passo(estado, cents, ok, media, oscilacao) {
@@ -4963,19 +5272,19 @@ function Passo(estado, cents, ok, media, oscilacao) {
   this.media = media;
   this.oscilacao = oscilacao;
 }
-protoOf(Passo).jg = function () {
+protoOf(Passo).sg = function () {
   return this.estado;
 };
-protoOf(Passo).ab = function () {
+protoOf(Passo).cb = function () {
   return this.cents;
 };
-protoOf(Passo).ae = function () {
+protoOf(Passo).ce = function () {
   return this.ok;
 };
-protoOf(Passo).kg = function () {
+protoOf(Passo).tg = function () {
   return this.media;
 };
-protoOf(Passo).lg = function () {
+protoOf(Passo).ug = function () {
   return this.oscilacao;
 };
 function atualizar(s, midi, t, alvo, tolerancia, qualquerOitava, segurarMs) {
@@ -5021,19 +5330,19 @@ function Alcance(min, max, candidato, desde, visto) {
   this.desde = desde;
   this.visto = visto;
 }
-protoOf(Alcance).cg = function () {
+protoOf(Alcance).lg = function () {
   return this.min;
 };
-protoOf(Alcance).dg = function () {
+protoOf(Alcance).mg = function () {
   return this.max;
 };
-protoOf(Alcance).mg = function () {
+protoOf(Alcance).vg = function () {
   return this.candidato;
 };
-protoOf(Alcance).eg = function () {
+protoOf(Alcance).ng = function () {
   return this.desde;
 };
-protoOf(Alcance).fg = function () {
+protoOf(Alcance).og = function () {
   return this.visto;
 };
 function get_PARADO_MS() {
@@ -5092,10 +5401,10 @@ function Extensao(oitavas, semitons) {
   this.oitavas = oitavas;
   this.semitons = semitons;
 }
-protoOf(Extensao).ng = function () {
+protoOf(Extensao).wg = function () {
   return this.oitavas;
 };
-protoOf(Extensao).ee = function () {
+protoOf(Extensao).ge = function () {
   return this.semitons;
 };
 function extensao(semitons) {
@@ -5178,15 +5487,15 @@ function _init_properties_Voz_kt__voj4up() {
   }
 }
 //region block: post-declaration
-defineProp(protoOf(Metronome), 'bpm', protoOf(Metronome).ea, protoOf(Metronome).da);
-defineProp(protoOf(Metronome), 'beatsPerBar', protoOf(Metronome).ga, protoOf(Metronome).fa);
-defineProp(protoOf(Metronome), 'subdivision', protoOf(Metronome).ia, protoOf(Metronome).ha);
-defineProp(protoOf(NoteReading), 'name', protoOf(NoteReading).cb);
-defineProp(protoOf(NoteReading), 'isInTune', protoOf(NoteReading).db);
-defineProp(protoOf(SampleWindow), 'isFull', protoOf(SampleWindow).ob);
-defineProp(protoOf(Box), 'width', protoOf(Box).kc);
-defineProp(protoOf(Box), 'height', protoOf(Box).lc);
-defineProp(protoOf(Box), 'centerX', protoOf(Box).mc);
+defineProp(protoOf(Metronome), 'bpm', protoOf(Metronome).ga, protoOf(Metronome).fa);
+defineProp(protoOf(Metronome), 'beatsPerBar', protoOf(Metronome).ia, protoOf(Metronome).ha);
+defineProp(protoOf(Metronome), 'subdivision', protoOf(Metronome).ka, protoOf(Metronome).ja);
+defineProp(protoOf(NoteReading), 'name', protoOf(NoteReading).eb);
+defineProp(protoOf(NoteReading), 'isInTune', protoOf(NoteReading).fb);
+defineProp(protoOf(SampleWindow), 'isFull', protoOf(SampleWindow).qb);
+defineProp(protoOf(Box), 'width', protoOf(Box).mc);
+defineProp(protoOf(Box), 'height', protoOf(Box).nc);
+defineProp(protoOf(Box), 'centerX', protoOf(Box).oc);
 //endregion
 //region block: init
 Companion_instance = new Companion();
@@ -5210,8 +5519,11 @@ LIMIAR_0 = 0.45;
 LATENCIA_S_0 = 0.15;
 DIAS_GUARDADOS_0 = 120;
 TETO_RESPOSTA_S_0 = 90.0;
+SEMANAS_DA_GRADE_0 = 17;
 JANELA_0 = 20;
 COLCHEIA_RITMO_S_0 = 0.3333333333333333;
+PASSO_DA_CADENCIA_0 = 0.95;
+INICIO_DA_NOTA_0 = 4.5;
 PIANO_PEAK_0 = 0.9;
 PIANO_ATTACK_S_0 = 0.008;
 PIANO_RELEASE_S_0 = 0.35;
@@ -5259,6 +5571,7 @@ var LIMIAR = {get: get_LIMIAR};
 var LATENCIA_S = {get: get_LATENCIA_S};
 var DIAS_GUARDADOS = {get: get_DIAS_GUARDADOS};
 var TETO_RESPOSTA_S = {get: get_TETO_RESPOSTA_S};
+var SEMANAS_DA_GRADE = {get: get_SEMANAS_DA_GRADE};
 var EXERCICIOS = {get: get_EXERCICIOS};
 var TAMANHOS_ECO = {get: get_TAMANHOS_ECO};
 var HARMONIA = {get: get_HARMONIA};
@@ -5269,6 +5582,8 @@ var RITMOS = {get: get_RITMOS};
 var PLACAR_ZERO = {get: get_PLACAR_ZERO};
 var JANELA = {get: get_JANELA};
 var COLCHEIA_RITMO_S = {get: get_COLCHEIA_RITMO_S};
+var PASSO_DA_CADENCIA = {get: get_PASSO_DA_CADENCIA};
+var INICIO_DA_NOTA = {get: get_INICIO_DA_NOTA};
 var PIANO_SAMPLES = {get: get_PIANO_SAMPLES};
 var PIANO_PEAK = {get: get_PIANO_PEAK};
 var PIANO_ATTACK_S = {get: get_PIANO_ATTACK_S};
@@ -5370,6 +5685,11 @@ export {
   ResumoDiario as ResumoDiario,
   resumoDiario as resumoDiario,
   numeroDoDia as numeroDoDia,
+  TotalDaSecao as TotalDaSecao,
+  Estatisticas as Estatisticas,
+  SEMANAS_DA_GRADE as SEMANAS_DA_GRADE,
+  diaDaSemana as diaDaSemana,
+  estatisticas as estatisticas,
   EXERCICIOS as EXERCICIOS,
   TAMANHOS_ECO as TAMANHOS_ECO,
   HARMONIA as HARMONIA,
@@ -5398,7 +5718,11 @@ export {
   COLCHEIA_RITMO_S as COLCHEIA_RITMO_S,
   perguntaRitmo as perguntaRitmo,
   perguntaClassica as perguntaClassica,
+  PASSO_DA_CADENCIA as PASSO_DA_CADENCIA,
   cadencia as cadencia,
+  PassoDaCadencia as PassoDaCadencia,
+  passosDaCadencia as passosDaCadencia,
+  INICIO_DA_NOTA as INICIO_DA_NOTA,
   perguntaFuncional as perguntaFuncional,
   Placar as Placar,
   somar as somar,

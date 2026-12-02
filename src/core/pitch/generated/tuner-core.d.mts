@@ -574,6 +574,35 @@ export declare namespace ResumoDiario.$metadata$ {
 }
 export declare function resumoDiario(dias: Array<Dia>, hoje: string, secao: string): ResumoDiario;
 export declare function numeroDoDia(data: string): number;
+export declare class TotalDaSecao {
+    constructor(secao: string, minutos: number, respostas: number, acertos: number, dias: number);
+    get secao(): string;
+    get minutos(): number;
+    get respostas(): number;
+    get acertos(): number;
+    get dias(): number;
+}
+/** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+export declare namespace TotalDaSecao.$metadata$ {
+    const constructor: abstract new () => TotalDaSecao;
+}
+export declare class Estatisticas {
+    constructor(minutos: number, diasPraticados: number, sequencia: number, melhorSequencia: number, secoes: Array<TotalDaSecao>, inicioGrade: number, grade: Int32Array);
+    get minutos(): number;
+    get diasPraticados(): number;
+    get sequencia(): number;
+    get melhorSequencia(): number;
+    get secoes(): Array<TotalDaSecao>;
+    get inicioGrade(): number;
+    get grade(): Int32Array;
+}
+/** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+export declare namespace Estatisticas.$metadata$ {
+    const constructor: abstract new () => Estatisticas;
+}
+export declare const SEMANAS_DA_GRADE: { get(): number; };
+export declare function diaDaSemana(n: number): number;
+export declare function estatisticas(dias: Array<Dia>, hoje: string): Estatisticas;
 export declare const EXERCICIOS: { get(): Array<string>; };
 export declare const TAMANHOS_ECO: { get(): Array<string>; };
 export declare const HARMONIA: { get(): Array<string>; };
@@ -667,7 +696,19 @@ export declare namespace PadraoRitmo.$metadata$ {
 export declare const COLCHEIA_RITMO_S: { get(): number; };
 export declare function perguntaRitmo(cfg: ConfigClassica, rng: () => number, historico: Nullable<Array<HistoricoItem>>): PerguntaClassica;
 export declare function perguntaClassica(cfg: ConfigClassica, rng: () => number, historico: Nullable<Array<HistoricoItem>>): PerguntaClassica;
+export declare const PASSO_DA_CADENCIA: { get(): number; };
 export declare function cadencia(tonica: number): Array<PianoNote>;
+export declare class PassoDaCadencia {
+    constructor(grau: string, at: number);
+    get grau(): string;
+    get at(): number;
+}
+/** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+export declare namespace PassoDaCadencia.$metadata$ {
+    const constructor: abstract new () => PassoDaCadencia;
+}
+export declare function passosDaCadencia(): Array<PassoDaCadencia>;
+export declare const INICIO_DA_NOTA: { get(): number; };
 export declare function perguntaFuncional(cfg: ConfigFuncional, rng: () => number, historico: Nullable<Array<HistoricoItem>>): PerguntaFuncional;
 export declare class Placar {
     constructor(acertos: number, total: number, sequencia: number, melhor: number);

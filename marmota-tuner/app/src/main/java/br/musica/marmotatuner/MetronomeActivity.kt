@@ -70,7 +70,6 @@ class MetronomeActivity : Activity() {
     private lateinit var timerNote: TextView
     private lateinit var figureButton: FrameLayout
     private lateinit var dotsRow: LinearLayout
-    private lateinit var dotsHint: TextView
     private val dots = ArrayList<View>()
     private var lit = -1
     private lateinit var starButton: ImageView
@@ -176,6 +175,9 @@ class MetronomeActivity : Activity() {
             setOnClickListener { pickSubdivision() }
         }
         top.addView(figureButton, LinearLayout.LayoutParams(dp(84), dp(52)))
+        // The "?" (the site's): how the dots, tap, subdivision and timer work. The dots' hint lives here, not on the screen.
+        top.addView(helpButton(R.string.metro_info_title, R.array.metro_info_items).apply { background = pillBackground(false); foreground = ripple() },
+            LinearLayout.LayoutParams(dp(52), dp(52)).apply { marginStart = dp(8) })
         top.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         // The floppy in the star's square (the row doesn't move when it shows), filled ivory: the one pending action.
         saveEditsButton = ImageView(this).apply {
@@ -199,17 +201,6 @@ class MetronomeActivity : Activity() {
 
         dotsRow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(0, dp(20), 0, 0) }
         root.addView(dotsRow, LinearLayout.LayoutParams(-1, -2))
-        // Shown until the first time someone taps a dot: nothing else on the screen says they can.
-        dotsHint = TextView(this).apply {
-            text = getString(R.string.dots_hint)
-            textSize = 14f
-            setTextColor(Paleta.muted)
-            gravity = Gravity.CENTER
-            setPadding(0, dp(4), 0, 0)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            visibility = if (getPreferences(MODE_PRIVATE).getBoolean("dotsHintSeen", false)) View.GONE else View.VISIBLE
-        }
-        root.addView(dotsHint, LinearLayout.LayoutParams(-1, -2))
 
         wheel = BpmWheel(this, Metronome.MIN_BPM.toInt(), Metronome.MAX_BPM.toInt()).apply {
             onChange = { metronome.bpm = it.toDouble(); refreshStar() }
@@ -306,10 +297,6 @@ class MetronomeActivity : Activity() {
                     metronome.cycleAccent(i)
                     refreshStar()
                     paintDot(i)
-                    if (dotsHint.visibility == View.VISIBLE) {
-                        dotsHint.visibility = View.GONE
-                        getPreferences(MODE_PRIVATE).edit().putBoolean("dotsHintSeen", true).apply()
-                    }
                 }
             }
             dots.add(v)
@@ -926,7 +913,7 @@ class MetronomeActivity : Activity() {
         }
         reorder.setOnClickListener { reordering = !reordering; fill() }
         fill()
-        dialog = sheet(getString(R.string.favorites), body, reorder)
+        dialog = sheet(getString(R.string.favorites), body, reorder, helpButton(R.string.favorites_info_title, R.array.favorites_info_items))
     }
 
     /**
@@ -1048,7 +1035,32 @@ class MetronomeActivity : Activity() {
     // ---- A dialog in the app's look: dark rounded card, title, content, close.
 
     /** [action]: an optional control in the header, before the close (the favorites' "Reordenar"). */
-    private fun sheet(title: String, content: View, action: View? = null): Dialog {
+    /** A "?" that opens a sheet with [items] as a short list: the explanation stays behind it, never as text on the screen. */
+    private fun helpButton(title: Int, items: Int) = TextView(this).apply {
+        text = "?"
+        textSize = 20f
+        typeface = Typeface.DEFAULT_BOLD
+        setTextColor(Paleta.ink)
+        gravity = Gravity.CENTER
+        contentDescription = getString(title)
+        background = ripple()
+        isClickable = true
+        setOnClickListener {
+            val list = LinearLayout(this@MetronomeActivity).apply { orientation = LinearLayout.VERTICAL }
+            resources.getStringArray(items).forEach { item ->
+                list.addView(TextView(this@MetronomeActivity).apply {
+                    text = "•  $item"
+                    textSize = 15f
+                    setTextColor(Paleta.muted)
+                    setLineSpacing(0f, 1.25f)
+                    setPadding(0, dp(6), 0, dp(6))
+                })
+            }
+            sheet(getString(title), ScrollView(this@MetronomeActivity).apply { addView(list) })
+        }
+    }
+
+    private fun sheet(title: String, content: View, action: View? = null, help: View? = null): Dialog {
         val d = Dialog(this)
         d.requestWindowFeature(Window.FEATURE_NO_TITLE)
         val box = LinearLayout(this).apply {
@@ -1065,6 +1077,7 @@ class MetronomeActivity : Activity() {
             isFocusable = true
         }, LinearLayout.LayoutParams(0, -2, 1f))
         action?.let { head.addView(it, LinearLayout.LayoutParams(-2, dp(36)).apply { marginEnd = dp(4) }) }
+        help?.let { head.addView(it, LinearLayout.LayoutParams(dp(48), dp(48))) }
         head.addView(closeButton(getString(R.string.close)) { d.dismiss() }, LinearLayout.LayoutParams(dp(48), dp(48)))
         box.addView(head)
         box.addView(content, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })

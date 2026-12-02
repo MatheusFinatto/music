@@ -361,8 +361,57 @@
   .conta-acoes .conta-link { padding: 0 8px; border: 0; background: transparent; color: var(--muted); font-weight: 500; }
   .conta-acoes .conta-link:hover { color: var(--bad); }
   .conta-perigo { border: 0; background: var(--bad); color: var(--on-bright); }
+  /* "Ver estatísticas": uma linha inteira entre o texto e o que fica guardado, com o ícone de barras. */
+  .conta-stats { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 14px; padding: 0 4px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .conta-stats svg { width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+  .conta-stats:hover svg { stroke: var(--ink); }
   .conta-erro { margin-top: 12px; color: var(--bad); font-size: var(--text-sm); }
   .conta-dialog :is(button, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Estatísticas do treino (Estatisticas.tsx): o calendário de semanas em pixel (um dia = 3×3 pixels da arte, 1 pixel de vão),
+     os totais e a tabela por treino. Os degraus do calendário são de marfim: verde, azul e laranja têm outro significado. */
+  .stats { display: flex; flex-direction: column; gap: 40px; min-height: 240px; }
+  .stats-bloco { display: flex; flex-direction: column; gap: 14px; }
+  .stats-bloco h2 { font-size: var(--text-lg); font-weight: 650; letter-spacing: -0.015em; }
+  .stats-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .stats-cal { --cel: calc(3 * var(--px)); --vao: var(--px); display: flex; flex-direction: column; gap: 6px; width: max-content; max-width: 100%; }
+  .stats-meses { display: grid; grid-template-columns: repeat(var(--semanas), var(--cel)); column-gap: var(--vao); height: 1.2em; color: var(--muted); font-size: var(--text-xs); line-height: 1.2; }
+  .stats-meses span { white-space: nowrap; overflow: visible; }
+  .stats-grade { display: grid; grid-template-rows: repeat(7, var(--cel)); grid-auto-flow: column; grid-auto-columns: var(--cel); gap: var(--vao); margin: 0; padding: 0; list-style: none; }
+  .stats-grade li { background: var(--soft); }
+  .stats-grade li[data-n="1"] { background: var(--fur-2); }
+  .stats-grade li[data-n="2"] { background: var(--fur); }
+  .stats-grade li[data-n="3"] { background: var(--muted); }
+  .stats-grade li[data-n="4"] { background: var(--ink); }
+  /* Hoje: um contorno de 1 pixel, por dentro, para achar o fim da grade. */
+  .stats-grade li.hoje { box-shadow: inset 0 0 0 2px var(--ink); }
+  .stats-grade li.hoje[data-n="4"] { box-shadow: inset 0 0 0 2px var(--bg); outline: 2px solid var(--ink); }
+  @media (min-width: 561px) { .stats-cal { --cel: calc(5 * var(--px)); } }
+  @media (min-width: 720px) { .stats-cal { --cel: calc(8 * var(--px)); } }
+  .stats-totais { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; margin: 0; padding: 20px 0; border-block: 1px solid var(--line); }
+  .stats-totais > div { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .stats-totais dt { color: var(--muted); font-size: var(--text-sm); }
+  .stats-totais dd { margin: 0; font-size: var(--text-xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .stats-totais { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .stats-tabela :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; white-space: nowrap; }
+  @media (max-width: 560px) { .stats-tabela :is(th, td) { padding-inline: 4px; } .stats-tabela thead th { font-size: var(--text-xs); } }
+  /* No celular estreito as respostas saem da tabela: tempo e acerto dizem o principal. */
+  @media (max-width: 400px) { .stats-resp { display: none; } }
+  .stats-tabela :is(th, td):first-child { padding-left: 0; text-align: left; }
+  .stats-tabela :is(th, td):last-child { padding-right: 0; }
+  .stats-tabela thead th { padding-top: 0; color: var(--muted); font-size: var(--text-sm); }
+  .stats-tabela tbody th a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .stats-tabela tbody th a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .stats-taxa { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .stats-barra { display: block; width: calc(16 * var(--px)); height: var(--px); background: var(--soft); }
+  .stats-barra i { display: block; height: 100%; background: var(--ink); }
+  .stats-vazio { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .stats-vazio p { font-size: var(--text-lg); font-weight: 600; }
+  .stats-ir { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stats-btn { display: inline-grid; place-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .stats-btn:hover { background: var(--soft); border-color: var(--muted); }
+  .stats :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
   /* rodapé */
   .site-footer { margin-top: auto; padding-top: 16px; padding-bottom: env(safe-area-inset-bottom); }

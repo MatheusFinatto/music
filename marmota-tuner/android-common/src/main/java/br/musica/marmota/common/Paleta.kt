@@ -15,6 +15,8 @@ object Paleta {
     val line = 0xFF3A403D.toInt() // --line: outlines of pills and dots
     val ink = 0xFFDBDCD6.toInt() // --ink: text and the primary action
     val muted = 0xFF9C958E.toInt() // --muted: secondary text and icons
+    val fur = 0xFF6B625A.toInt() // --fur: the taupe of the fur (statistics calendar)
+    val fur2 = 0xFF51524C.toInt() // --fur-2: the gray of the fur (statistics calendar)
     val now = 0xFF8CC0EE.toInt() // --accent: sounding now
     val nowInk = 0xFF0B1520.toInt() // --accent-ink: text on blue
     val nowSoft = 0xFF1C2A37.toInt() // --accent-soft

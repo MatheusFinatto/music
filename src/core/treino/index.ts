@@ -130,6 +130,25 @@ export const resumoDiario = (dias: readonly Dia[], hoje: string, secao: string):
 /** O registro de vários aparelhos junto (a conta opcional traz o dos outros): mesmo dia e seção somam. */
 export const somarDiarios = (listas: readonly (readonly Dia[])[]): Dia[] =>
   arr(K.somarDiarios(listas.map(diasK))).map((x) => ({ data: x.data, secao: x.secao, respostas: x.respostas, acertos: x.acertos, segundos: x.segundos }));
+export type Estatisticas = {
+  minutos: number; diasPraticados: number; sequencia: number; melhorSequencia: number;
+  secoes: { secao: string; minutos: number; respostas: number; acertos: number; dias: number }[];
+  /** Os minutos de cada dia, de `inicioGrade` (uma segunda-feira, em número de dia) até hoje, as duas seções juntas. */
+  inicioGrade: number; grade: number[];
+};
+/** A página de estatísticas: totais dos dias guardados, sequência atual e melhor, e a grade de semanas do calendário. */
+export const estatisticas = (dias: readonly Dia[], hoje: string): Estatisticas => {
+  const e = K.estatisticas(diasK(dias), hoje);
+  return {
+    minutos: e.minutos, diasPraticados: e.diasPraticados, sequencia: e.sequencia, melhorSequencia: e.melhorSequencia,
+    secoes: arr(e.secoes).map((x) => ({ secao: x.secao, minutos: x.minutos, respostas: x.respostas, acertos: x.acertos, dias: x.dias })),
+    inicioGrade: e.inicioGrade, grade: Array.from(e.grade),
+  };
+};
+/** Semanas na grade do calendário. */
+export const SEMANAS_DA_GRADE: number = val(K.SEMANAS_DA_GRADE);
+/** Número do dia (dias desde 1970-01-01) de uma data "AAAA-MM-DD". */
+export const numeroDoDia = (data: string): number => K.numeroDoDia(data);
 /** O dia de hoje no calendário local, "AAAA-MM-DD". */
 export const hojeLocal = (agora = new Date()): string => `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
 
@@ -172,8 +191,12 @@ export const perguntaFuncional = (cfg: ConfigFuncional, rng: Rng = Math.random, 
 
 /** Para comparar: as notas como estavam e, em seguida, as mesmas afinadas, uma pausa depois. */
 export const compararAfinacao = (notas: readonly PianoNote[]): PianoNote[] => notasDe(K.compararAfinacao(notas.map(notaK)));
-/** Cadência I-IV-V-I com o baixo uma oitava abaixo da fundamental de cada acorde; 0,95 s por acorde. */
+/** Cadência I-IV-V-I com o baixo uma oitava abaixo da fundamental de cada acorde; PASSOS_DA_CADENCIA diz quando cada um começa. */
 export const cadencia = (tonica: number): PianoNote[] => notasDe(K.cadencia(tonica));
+/** A cadência que fixa o tom, para mostrar enquanto toca: o grau de cada acorde ("IV") e quando ele começa, em segundos. */
+export const PASSOS_DA_CADENCIA: readonly { grau: string; at: number }[] = arr(K.passosDaCadencia()).map((p) => ({ grau: p.grau, at: p.at }));
+/** Quando o acorde (ou a nota) da pergunta começa, depois da cadência. */
+export const INICIO_DA_NOTA: number = val(K.INICIO_DA_NOTA);
 /** Nome da tônica em letra: bemóis nas tonalidades que usam bemol (Db, Eb, F, Ab, Bb), sustenidos nas outras. */
 export const nomeTom = (tonica: number): string => K.nomeTom(tonica);
 /** Cifra do acorde de um grau do campo na tonalidade: I em Dó é C, vi é Am, vii° é Bdim. */

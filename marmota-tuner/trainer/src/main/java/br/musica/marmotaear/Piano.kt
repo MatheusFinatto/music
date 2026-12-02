@@ -30,7 +30,8 @@ object Piano {
     private const val RATE = 48000
     private const val BLOCK = 256
     /** A short gap before the first note, so a note asked for "now" is never cut at the start. */
-    private const val FOLGA_S = 0.06
+    /** Lead before the first note: whoever shows the notes in time (the cadence) waits this much too. */
+    const val FOLGA_S = 0.06
     private const val CORTE_S = 0.05
 
     private class Amostra(val dados: FloatArray, val taxa: Int)
