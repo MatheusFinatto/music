@@ -19,7 +19,7 @@
 }
 .tuner-screen.offline { cursor: pointer; }
 
-/* O microfone, no topo ao lado de "Baixar app": ligado = ícone cheio; desligado = riscado; bloqueado = riscado em vermelho. */
+/* O microfone, no topo da página: ligado = ícone cheio; desligado = riscado; bloqueado = riscado em vermelho. */
 .tuner-mic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
 .tuner-mic:hover { background: var(--soft); border-color: var(--muted); color: var(--ink); }
 .tuner-mic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

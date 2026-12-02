@@ -31,7 +31,6 @@ export function Metronomo() {
   const engine = useRef<MetronomeEngine | null>(null);
   const tap = useRef<TapTempo | null>(null);
   const subDialog = useRef<HTMLDialogElement>(null);
-  const beatsDialog = useRef<HTMLDialogElement>(null);
   const timerDialog = useRef<HTMLDialogElement>(null);
   /** As setas no seletor de divisão também disparam click (radioGroup); só Enter, Espaço ou o mouse fecham o modal. */
   const arrowing = useRef(false);
@@ -178,13 +177,10 @@ export function Metronomo() {
 
   return (
     <div className="metro">
-      {/* No celular, a linha de cima do app: a figura (divisão), os tempos e os favoritos. */}
+      {/* No celular, a linha de cima do app: a figura (divisão e tempos por compasso) e os favoritos. */}
       <div className="metro-top only-mob">
         <button type="button" className="metro-pill metro-pill-figure" onClick={openSub} aria-haspopup="dialog" aria-label={t("subdivisionNow", { name: t(`sub.${sub.id}`) })}>
           <Figure subdivision={sub} className="metro-figure" />
-        </button>
-        <button type="button" className="metro-pill" onClick={() => beatsDialog.current?.showModal()} aria-haspopup="dialog" aria-label={t("beatsNow", { n: s.beatsPerBar })}>
-          {t("beatsCount", { n: s.beatsPerBar })}
         </button>
         <MetroFavorites variant="pill" />
       </div>
@@ -291,17 +287,11 @@ export function Metronomo() {
       <p className="sr-only" role="status">{finished ? t("finished") : paused ? t("paused") : ""}</p>
 
       <div className="metro-options only-desk">
-        <label className="metro-field">
-          <span>{t("beats")}</span>
-          <select value={s.beatsPerBar} onChange={(e) => set({ beatsPerBar: Number(e.target.value) })}>
-            {Array.from({ length: MAX_BEATS }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
-        </label>
         <div className="metro-field">
           <span id="metro-sub-label">{t("subdivision")}</span>
           <button type="button" className="metro-sub-open" onClick={openSub} aria-haspopup="dialog" aria-labelledby="metro-sub-label metro-sub-name">
             <Figure subdivision={sub} className="metro-figure" />
-            <span id="metro-sub-name" className="sr-only">{t(`sub.${sub.id}`)}</span>
+            <span id="metro-sub-name" className="sr-only">{t(`sub.${sub.id}`)}, {t("beatsCount", { n: s.beatsPerBar })}</span>
           </button>
         </div>
         <div className="metro-field">
@@ -333,21 +323,16 @@ export function Metronomo() {
             </button>
           ))}
         </div>
-      </dialog>
-
-      {/* As folhas do celular, como no app: tempos por compasso (− e +) e timer. */}
-      <dialog ref={beatsDialog} className="metro-dialog" aria-labelledby="metro-beats-title" onClick={closeOnBackdrop}>
-        <div className="metro-dialog-head">
-          <h2 id="metro-beats-title">{t("beatsTitle")}</h2>
-          {closeButton(beatsDialog)}
-        </div>
-        <p className="metro-beats-count" aria-live="polite">{s.beatsPerBar}</p>
-        <div className="metro-beats-step">
+        {/* Tempos por compasso: muda pouco, então mora aqui, depois da divisão (− número +). */}
+        <h3 id="metro-beats-title" className="metro-timer-custom-title">{t("beatsTitle")}</h3>
+        <div className="metro-beats-step" role="group" aria-labelledby="metro-beats-title">
           <button type="button" className="metro-pill" onClick={() => set({ beatsPerBar: Math.max(1, store.get().beatsPerBar - 1) })} disabled={s.beatsPerBar <= 1} aria-label={t("fewerBeats")}>−</button>
+          <output className="metro-beats-count" aria-live="polite">{s.beatsPerBar}</output>
           <button type="button" className="metro-pill" onClick={() => set({ beatsPerBar: Math.min(MAX_BEATS, store.get().beatsPerBar + 1) })} disabled={s.beatsPerBar >= MAX_BEATS} aria-label={t("moreBeats")}>+</button>
         </div>
       </dialog>
 
+      {/* O timer: atalhos e tempo personalizado. */}
       <dialog ref={timerDialog} className="metro-dialog" aria-labelledby="metro-timer-title" onClick={closeOnBackdrop}>
         <div className="metro-dialog-head">
           <h2 id="metro-timer-title">{t("timer")}</h2>

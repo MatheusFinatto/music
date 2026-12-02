@@ -263,7 +263,7 @@ Pixel art (marmota 52×42, cabeça 32×32, ícones 16×16, colcheia 6×9) aparec
 ### Buttons
 - **Primária, a placa "Abrir":** bloco marfim com texto no tom do fundo, 600 a 0.95rem, cantos em degrau de 4px, sem seta. No hover do card a placa clareia.
 - **Botões das ferramentas:** superfície com contorno de 1px na cor de linha, `--radius-pill` (4px), 44px de altura mínima. Hover troca o fundo para sombra suave e o contorno para cinza quente.
-- **"Baixar app":** botão fantasma com contorno de 2px, `--radius-pill`, ícone de traço e texto 600.
+- **Baixar o app:** só no celular, o ícone de download na barra do app (AppNav). No computador não aparece: não há o que instalar.
 - **Foco:** anel azul de 3px, afastado 3px, sempre visível.
 
 ### Chips

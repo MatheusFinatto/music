@@ -6,7 +6,7 @@ import { WebTuner } from "./WebTuner";
 import "./afinador.css";
 
 // Dois afinadores com a mesma lógica (marmota-tuner/core, em Kotlin): o do navegador, logo aqui, e o app
-// Android Marmota Tuner, que "Baixar app" baixa direto. Ver marmota-tuner/README.md.
+// Android Marmota Tuner, que a barra do app baixa no celular. Ver marmota-tuner/README.md.
 export async function Afinador() {
   const t = await getTranslations("afinador");
   return (

@@ -114,7 +114,10 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
           aria-label={t("saveEditsIn", { name: label(current) })}
           title={t("saveEditsIn", { name: label(current) })}
         >
-          {variant === "pill" ? t("save") : t("saveEdits")}
+          {/* No celular, o disquete no mesmo botão quadrado da estrela: a linha de cima não se mexe quando ele aparece. */}
+          {variant === "pill"
+            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8 4v5h7V4 M8 20v-6h8v6" /></svg>
+            : t("saveEdits")}
         </button>
       )}
       <button
