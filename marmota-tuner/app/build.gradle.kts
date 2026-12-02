@@ -10,8 +10,8 @@ android {
         applicationId = "br.musica.marmotatuner"
         minSdk = 26
         targetSdk = 35
-        versionCode = 15
-        versionName = "1.14"
+        versionCode = 16
+        versionName = "1.15"
     }
 
     // The release key lives outside the repo. Its path and password come from

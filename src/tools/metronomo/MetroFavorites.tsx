@@ -5,10 +5,14 @@ import { MAX_BEATS, MAX_BPM, MIN_BPM, SUBDIVISIONS } from "@/core/rhythm";
 import { BpmWheel } from "./BpmWheel";
 import {
   NONE, deleteFavorite, favoriteOf, favorites, leaveFavorite, loadFavorite, loaded, loadedIndex, moveFavorite, sameSettings,
-  saveEdits, saveFromEditor, store, type Favorite,
+  saveEdits, saveFromEditor, store, type Favorite, type Favorites, type Loaded, type Saved,
 } from "./store";
 
-const STAR = "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z";
+/** "Favorito editado": fecha sozinho em DONE_MS; segurado (mouse ou toque no cartão), a barra volta em REWIND_MS. */
+const DONE_MS = 5000;
+const REWIND_MS = 1000;
+
+const STAR ="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z";
 
 /** Chave estável por favorito (o objeto), para o React não perder o foco nem a linha arrastada ao reordenar. */
 const ids = new WeakMap<Favorite, number>();
@@ -43,6 +47,11 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
   const dialog = useRef<HTMLDialogElement>(null);
   const editor = useRef<HTMLDialogElement>(null);
   const ajuda = useRef<HTMLDialogElement>(null);
+  const done = useRef<HTMLDialogElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const doneId = useId();
+  /** Como estava antes da última edição salva, para o Desfazer. */
+  const [undo, setUndo] = useState<{ favs: Favorites; inUse: Loaded; settings: Saved } | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [reordering, setReordering] = useState(false);
   /** O arrasto em curso: o favorito (índice atual), onde o dedo estava no último passo e a altura de uma linha. */
@@ -64,14 +73,47 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
     setDraft({ i, name: f.name, bpm: f.bpm, beats: f.beatsPerBar, sub: subIndex(f.subdivision), accents: [...f.accents] });
     editor.current?.showModal();
   };
+  /**
+   * Editou um favorito (disquete ou lápis): grava, guardando como tudo estava antes, e abre o "editado com sucesso" com
+   * OK e Desfazer. Desfazer volta a lista, o favorito em uso e o metrônomo ao que eram.
+   */
+  const edited = (write: () => void) => {
+    setUndo({ favs: favorites.get(), inUse: loaded.get(), settings: store.get() });
+    write();
+    done.current?.showModal();
+    done.current?.querySelector<HTMLElement>(".primary")?.focus({ focusVisible: false } as FocusOptions);
+    // A barra do topo enche em DONE_MS e, cheia, fecha como o OK (a mesma barra de carga do balão do "?").
+    held.current = false;
+    bar.current?.getAnimations().forEach((a) => a.cancel());
+    const fill = bar.current?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DONE_MS, fill: "forwards" });
+    if (fill) fill.onfinish = () => done.current?.close();
+  };
+  /** Mouse em cima ou toque no cartão (fora dos botões): não fecha mais sozinho; a barra volta ao começo em REWIND_MS. */
+  // Uma vez por aviso: um toque dispara "entrou" e "apertou" seguidos, e a segunda chamada cortaria a volta da barra.
+  const held = useRef(false);
+  const holdDone = (e: PointerEvent<HTMLDivElement>) => {
+    const el = bar.current;
+    if (!el || held.current) return;
+    if (e.type === "pointerdown" && (e.target as Element).closest("button")) return;
+    held.current = true;
+    // A largura que a barra tem agora (a escala da matriz), para voltar dali sem pulo.
+    const p = new DOMMatrix(getComputedStyle(el).transform).a;
+    el.getAnimations().forEach((a) => { a.onfinish = null; a.cancel(); });
+    el.animate([{ transform: `scaleX(${p})` }, { transform: "scaleX(0)" }], { duration: REWIND_MS, easing: "ease-out", fill: "forwards" });
+  };
+  const undoEdit = () => {
+    if (undo) { favorites.set(undo.favs); loaded.set(undo.inUse); store.set(undo.settings); }
+    done.current?.close();
+  };
   const save = () => {
     if (!draft) return;
     const fav = favoriteOf(
       { bpm: draft.bpm, beatsPerBar: draft.beats, subdivision: SUBDIVISIONS[draft.sub]!.id, accents: draft.accents },
       draft.name,
     );
-    saveFromEditor(draft.i, fav);
     editor.current?.close();
+    if (draft.i === null) saveFromEditor(null, fav);
+    else { const i = draft.i; edited(() => saveFromEditor(i, fav)); }
   };
   const move = (from: number, to: number) => favorites.set(moveFavorite(favorites.get(), from, to));
 
@@ -110,13 +152,20 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
         <button
           type="button"
           className={variant === "pill" ? "metro-pill metro-fav-edits" : "metro-fav-edits"}
-          onClick={saveEdits}
+          onClick={() => edited(saveEdits)}
           aria-label={t("saveEditsIn", { name: label(current) })}
           title={t("saveEditsIn", { name: label(current) })}
         >
-          {/* No celular, o disquete no mesmo botão quadrado da estrela: a linha de cima não se mexe quando ele aparece. */}
+          {/* No celular, o disquete no mesmo quadrado da estrela (a linha de cima não se mexe quando ele aparece), cheio em
+              marfim: é a única ação pendente da tela. Geometria do "save" do Lucide (ISC). */}
           {variant === "pill"
-            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8 4v5h7V4 M8 20v-6h8v6" /></svg>
+            ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+              </svg>
+            )
             : t("saveEdits")}
         </button>
       )}
@@ -252,6 +301,25 @@ export function MetroFavorites({ variant = "icon" }: { variant?: "icon" | "pill"
             </div>
           </form>
         )}
+      </dialog>
+
+      {/* Depois de editar um favorito: o aviso, Desfazer e OK (o foco vai no OK; fora do cartão também fecha). A barra do
+          topo enche e fecha sozinho; o cartão (não o fundo escuro, que também é o dialog) segura. */}
+      <dialog
+        ref={done}
+        className="metro-dialog metro-fav-done"
+        aria-labelledby={doneId}
+        onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+        onClose={() => { setUndo(null); bar.current?.getAnimations().forEach((a) => a.cancel()); }}
+      >
+        <span ref={bar} className="metro-fav-done-bar" aria-hidden="true" />
+        <div className="metro-fav-done-card" onPointerEnter={holdDone} onPointerDown={holdDone}>
+          <h2 id={doneId}>{t("favoriteEdited")}</h2>
+          <div className="metro-fav-actions">
+            <button type="button" onClick={undoEdit}>{t("undo")}</button>
+            <button type="button" className="primary" onClick={() => done.current?.close()}>{t("ok")}</button>
+          </div>
+        </div>
       </dialog>
 
       {/* Como funcionam os favoritos: um diálogo como os outros do metrônomo (mesmo cartão e mesmo ×), por cima do de favoritos. */}

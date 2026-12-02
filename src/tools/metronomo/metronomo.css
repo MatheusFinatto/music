@@ -136,6 +136,14 @@
 .metro-fav-actions button:not(.primary):hover { border-color: var(--muted); }
 .metro-fav-actions .primary { border: 0; background: var(--ink); color: var(--bg); }
 .metro-fav-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+/* "Favorito editado com sucesso!": cartão estreito, a frase e Desfazer | OK. */
+/* O cartão ocupa o dialog inteiro (o padding é dele), para o mouse em qualquer ponto do cartão segurar a barra. */
+.metro-dialog.metro-fav-done { width: min(360px, calc(100vw - 32px)); padding: 0; overflow: hidden; }
+.metro-fav-done-card { padding: 22px; }
+.metro-fav-done h2 { margin: 4px 0 0; text-align: center; }
+/* A barra de carga do balão do "?" (.info-tip-barra): um pixel da grade, marfim, enchendo da esquerda. */
+.metro-fav-done-bar { position: absolute; left: 0; right: 0; top: 0; height: var(--px, 4px); background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.metro-fav-done .metro-fav-actions { margin-top: 20px; }
 
 /* O modal de editar: nome, depois as três rodas (tempos, andamento, divisão). */
 .metro-fav-name-input { width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
@@ -216,9 +224,12 @@
   .metro-pill-figure .metro-figure { height: 37px; width: auto; }
   .metro-pill-star { flex: none; width: 52px; padding: 0; margin-left: auto; }
   /* "Salvar edições": o disquete, no mesmo quadrado da estrela, logo antes dela. */
-  .metro-fav-edits.metro-pill { flex: none; width: 52px; padding: 0; margin-left: auto; }
+  .metro-fav-edits.metro-pill { flex: none; width: 52px; padding: 0; margin-left: auto; border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .metro-fav-edits.metro-pill:active { background: var(--plate-hover, var(--ink)); }
   .metro-fav-edits + .metro-pill-star { margin-left: 0; }
-  .metro .metro-pill:is(.metro-pill-star, .metro-fav-edits) svg { width: 31px; height: 31px; stroke-width: 1.4; }
+  .metro .metro-pill-star svg { width: 31px; height: 31px; stroke-width: 1.4; }
+  /* O disquete é um quadrado cheio: a 24px pesa o mesmo que a estrela a 31px. */
+  .metro .metro-fav-edits.metro-pill svg { width: 24px; height: 24px; stroke-width: 2; }
 
   /* Bolinhas do app: 26px normal, 34px forte, 20px mudo; a que soa fica azul, sem halo. */
   .metro-beats { gap: 0; min-height: 0; padding-top: 20px; }
