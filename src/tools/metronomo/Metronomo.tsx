@@ -9,7 +9,20 @@ import { Figure } from "./Figure";
 import { BpmWheel } from "./BpmWheel";
 import { MetroFavorites } from "./MetroFavorites";
 import { MetroInfo } from "./MetroInfo";
+import { anotarTempo } from "@/core/treino/diario";
 import "./metronomo.css";
+
+/** De quanto em quanto tempo o tempo tocando vai para o registro diário (fechar a aba no meio perde no máximo isso). */
+const ANOTAR_MS = 30_000;
+
+/** Anota o tempo tocando desde [desde] e segue contando se [segue]. Relógio monotônico: mudar a hora do aparelho não infla. */
+function anotarDesde(desde: { current: number | null }, segue: boolean) {
+  const d = desde.current;
+  if (d === null) return;
+  const agora = performance.now();
+  anotarTempo("metronomo", agora - d);
+  desde.current = segue ? agora : null;
+}
 
 const STEPS = [-10, -5, -1, 1, 5, 10] as const; // os negativos à esquerda do número, os positivos à direita
 /** Clicar num tempo: normal → forte → mudo → normal (a mesma ordem do núcleo, Metronome.cycleAccent). */
@@ -51,8 +64,12 @@ export function Metronomo() {
   const [paused, setPaused] = useState(false);
   const [finished, setFinished] = useState(false);
   const deadline = useRef<number | null>(null);
-  const halt = () => { engine.current?.stop(); deadline.current = null; setRunning(false); setNow(null); setLeft(null); setPaused(false); };
+  /** Desde quando (performance.now) o tempo tocando ainda não foi para o registro diário; null = parado. */
+  const desde = useRef<number | null>(null);
+  const anotar = (segue: boolean) => anotarDesde(desde, segue);
+  const halt = () => { anotar(false); engine.current?.stop(); deadline.current = null; setRunning(false); setNow(null); setLeft(null); setPaused(false); };
   const pause = (at: number) => {
+    anotar(false);
     engine.current?.stop();
     setLeft(deadline.current !== null ? Math.max(0, deadline.current - at) : null);
     deadline.current = null;
@@ -63,6 +80,7 @@ export function Metronomo() {
     engine.current ??= new MetronomeEngine((tick: Tick) => setNow({ beat: tick.beat, sub: tick.sub }));
     if (!engine.current.start(store.get())) { setAudioError(true); return; }
     setRunning(true); setAudioError(false); setPaused(false);
+    desde.current = at;
     const sec = store.get().seconds;
     const ms = sec > 0 ? (paused && left !== null ? left : sec * 1000) : null;
     deadline.current = ms !== null ? at + ms : null;
@@ -143,7 +161,16 @@ export function Metronomo() {
   useEffect(() => { engine.current?.apply(s); }, [s]);
 
   // Para ao sair da página; mantém a tela acesa enquanto toca.
-  useEffect(() => () => engine.current?.stop(), []);
+  useEffect(() => () => { anotarDesde(desde, false); engine.current?.stop(); }, []);
+  // Enquanto toca, o tempo vai para o registro diário aos poucos e quando a aba some (fechar a aba não chama o desmontar).
+  // Depois de sumir, para de contar: se a página voltar do cache do navegador, o tempo fora dela não vira treino.
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => anotarDesde(desde, true), ANOTAR_MS);
+    const sumiu = () => anotarDesde(desde, false);
+    window.addEventListener("pagehide", sumiu);
+    return () => { clearInterval(id); window.removeEventListener("pagehide", sumiu); };
+  }, [running]);
   useEffect(() => {
     if (!running || !("wakeLock" in navigator)) return;
     let lock: WakeLockSentinel | null = null;

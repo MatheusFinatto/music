@@ -37,14 +37,14 @@ if (typeof Array.prototype.fill === 'undefined') {
     Object.defineProperty(TypedArray.prototype, 'fill', {value: Array.prototype.fill});
   }
 });
-if (typeof Math.log10 === 'undefined') {
-  Math.log10 = function (x) {
-    return Math.log(x) * Math.LOG10E;
-  };
-}
 if (typeof Math.log2 === 'undefined') {
   Math.log2 = function (x) {
     return Math.log(x) * Math.LOG2E;
+  };
+}
+if (typeof Math.log10 === 'undefined') {
+  Math.log10 = function (x) {
+    return Math.log(x) * Math.LOG10E;
   };
 }
 if (typeof Math.clz32 === 'undefined') {
@@ -763,6 +763,9 @@ function coerceIn_1(_this__u8e3s4, minimumValue, maximumValue) {
   return _this__u8e3s4;
 }
 function coerceAtLeast(_this__u8e3s4, minimumValue) {
+  return _this__u8e3s4 < minimumValue ? minimumValue : _this__u8e3s4;
+}
+function coerceAtLeast_0(_this__u8e3s4, minimumValue) {
   return _this__u8e3s4 < minimumValue ? minimumValue : _this__u8e3s4;
 }
 function downTo(_this__u8e3s4, to) {
@@ -5952,6 +5955,7 @@ export {
   abs as abs1kdzbjes1idip,
   roundToInt as roundToInt1ue8x8yshtznx,
   round as round2mrvepag8eey0,
+  coerceAtLeast_0 as coerceAtLeastklytehohcpeq,
   coerceAtLeast as coerceAtLeast2bkz8m9ik7hep,
   coerceIn_0 as coerceIn1xblvmyr0tby6,
   coerceIn_1 as coerceInlzh524ulyz3c,

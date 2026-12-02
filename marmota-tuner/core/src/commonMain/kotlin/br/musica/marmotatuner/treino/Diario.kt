@@ -7,12 +7,16 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-// The practice log: one entry per day and section (ouvido, voz) with answers, right answers and seconds practiced. It feeds the
-// "Hoje" card (today, the last 7 days and the streak of days in a row). Kept on the device; the website and the app share it.
+// The practice log: one entry per day and section (metronomo, ouvido, voz) with answers, right answers and seconds practiced. It
+// feeds the "Hoje" card (today, the last 7 days and the streak of days in a row) and the statistics. Kept on the device; the
+// website and the apps share it. The metronome has no answers: only the time it played.
 // Dates are local calendar days as "YYYY-MM-DD" (the caller knows the time zone).
 
 /** One day of one section. */
 class Dia(val data: String, val secao: String, val respostas: Int, val acertos: Int, val segundos: Double)
+
+/** The sections of the log, in the order the statistics show them. */
+val SECOES_DO_DIARIO: Array<String> = arrayOf("metronomo", "ouvido", "voz")
 
 /** How many days the log keeps. */
 const val DIAS_GUARDADOS = 120
@@ -30,6 +34,27 @@ fun registrarDia(dias: Array<Dia>, data: String, secao: String, certo: Boolean, 
     val limite = numeroDoDia(data) - DIAS_GUARDADOS
     return junto.filter { numeroDoDia(it.data) > limite }.toTypedArray()
 }
+
+/**
+ * The log with [segundos] more of [secao] on [data], without answers and without a ceiling (the metronome: left playing, it is
+ * heard, unlike a silent question left open). Drops days older than [DIAS_GUARDADOS].
+ */
+fun registrarTempo(dias: Array<Dia>, data: String, secao: String, segundos: Double): Array<Dia> {
+    val s = if (segundos.isFinite()) segundos.coerceAtLeast(0.0) else 0.0
+    if (s == 0.0) return dias
+    val i = dias.indexOfFirst { it.data == data && it.secao == secao }
+    val antes = if (i >= 0) dias[i] else Dia(data, secao, 0, 0, 0.0)
+    val novo = Dia(data, secao, antes.respostas, antes.acertos, antes.segundos + s)
+    val junto = if (i >= 0) dias.copyOf().also { it[i] = novo } else dias + novo
+    val limite = numeroDoDia(data) - DIAS_GUARDADOS
+    return junto.filter { numeroDoDia(it.data) > limite }.toTypedArray()
+}
+
+/** Without answers, a day counts as practice from this many seconds on (starting the metronome to check a tempo is not). */
+const val MINIMO_SEM_RESPOSTAS_S = 60.0
+
+/** Whether a log entry counts as a day of practice. */
+fun contaComoTreino(d: Dia): Boolean = d.respostas > 0 || d.segundos >= MINIMO_SEM_RESPOSTAS_S
 
 /** What the "Hoje" card shows for [secao]: today, the minutes of the last 7 days (oldest first, today last) and the streak. */
 class ResumoDiario(val respostasHoje: Int, val acertosHoje: Int, val minutosHoje: Int, val semana: IntArray, val sequencia: Int)
@@ -63,20 +88,19 @@ fun numeroDoDia(data: String): Int {
     return era * 146097 + doe - 719468
 }
 
-/** One section's totals over the kept days. */
-class TotalDaSecao(val secao: String, val minutos: Int, val respostas: Int, val acertos: Int, val dias: Int)
-
 /**
- * The statistics screen: totals of every kept day ([DIAS_GUARDADOS]), the current and best streak, and a grid of weeks for the
- * calendar. [grade] holds the minutes of each day from [inicioGrade] (a Monday, as a day number) up to today, both sections
- * together; the calendar draws it in columns of 7 (Monday at the top), today being the last cell.
+ * The statistics screen for one section ([secao]) or all of them ([secao] empty): totals of every kept day ([DIAS_GUARDADOS]),
+ * the current and best streak, the answers and right answers (none for the metronome), and a grid of weeks for the calendar.
+ * [grade] holds the minutes of each day from [inicioGrade] (a Monday, as a day number) up to today; the calendar draws it in
+ * columns of 7 (Monday at the top), today being the last cell.
  */
 class Estatisticas(
     val minutos: Int,
     val diasPraticados: Int,
     val sequencia: Int,
     val melhorSequencia: Int,
-    val secoes: Array<TotalDaSecao>,
+    val respostas: Int,
+    val acertos: Int,
     val inicioGrade: Int,
     val grade: IntArray,
 )
@@ -87,16 +111,12 @@ const val SEMANAS_DA_GRADE = 17
 /** Day of the week of a day number, Monday = 0 (1970-01-01 was a Thursday). */
 fun diaDaSemana(n: Int): Int = ((n + 3) % 7 + 7) % 7
 
-fun estatisticas(dias: Array<Dia>, hoje: String): Estatisticas {
+fun estatisticas(dias: Array<Dia>, hoje: String, secao: String): Estatisticas {
     val n = numeroDoDia(hoje)
     val limite = n - DIAS_GUARDADOS
-    val validos = dias.filter { numeroDoDia(it.data) in (limite + 1)..n && it.respostas > 0 }
+    val validos = dias.filter { numeroDoDia(it.data) in (limite + 1)..n && (secao.isEmpty() || it.secao == secao) && contaComoTreino(it) }
     val porDia = validos.groupBy { numeroDoDia(it.data) }.mapValues { (_, l) -> l.sumOf { it.segundos } }
     val minutosDe = { s: Double -> (s / 60).roundToInt() }
-    val secoes = listOf("ouvido", "voz").map { sec ->
-        val l = validos.filter { it.secao == sec }
-        TotalDaSecao(sec, minutosDe(l.sumOf { it.segundos }).coerceAtLeast(if (l.isNotEmpty()) 1 else 0), l.sumOf { it.respostas }, l.sumOf { it.acertos }, l.size)
-    }.filter { it.respostas > 0 }
     // Streaks: days in a row with practice. The current one may end yesterday (today may not have started yet).
     var k = if (porDia.containsKey(n)) n else n - 1
     var seq = 0
@@ -108,6 +128,6 @@ fun estatisticas(dias: Array<Dia>, hoje: String): Estatisticas {
     val grade = IntArray(n - inicio + 1) { i -> porDia[inicio + i]?.let { s -> minutosDe(s).coerceAtLeast(1) } ?: 0 }
     return Estatisticas(
         minutosDe(porDia.values.sum()).coerceAtLeast(if (porDia.isNotEmpty()) 1 else 0), porDia.size, seq, melhor,
-        secoes.toTypedArray(), inicio, grade,
+        validos.sumOf { it.respostas }, validos.sumOf { it.acertos }, inicio, grade,
     )
 }

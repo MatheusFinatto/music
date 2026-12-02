@@ -21,7 +21,7 @@ export function Hoje({ secao }: { secao: Secao }) {
   const r = resumoDiario(dias, hojeLocal(), secao);
   const maior = Math.max(1, ...r.semana);
   return (
-    <Link className="treino-hoje" href="/estatisticas" title={t("verEstatisticas")}>
+    <Link className="treino-hoje" href={{ pathname: "/estatisticas", query: { aba: secao } }} title={t("verEstatisticas")}>
       <div className="treino-hoje-texto">
         <p className="treino-hoje-titulo">{t("titulo")}</p>
         <p className="treino-hoje-num">

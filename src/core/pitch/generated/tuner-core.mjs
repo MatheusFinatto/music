@@ -44,14 +44,15 @@ import {
   getOrNull1d60i0672n7ns as getOrNull,
   toLongw1zpgk99d84b as toLong,
   Long2qws0ah9gnpki as Long,
+  coerceAtLeastklytehohcpeq as coerceAtLeast_0,
   collectionSizeOrDefault36dulx8yinfqm as collectionSizeOrDefault,
   mapCapacity1h45rc3eh9p2l as mapCapacity,
   LinkedHashMap_init_$Create$23uxki4opd0pn as LinkedHashMap_init_$Create$_0,
   split2bvyvnrlcifjv as split,
   getOrNull1go7ef9ldk0df as getOrNull_0,
   toIntOrNull3w2d066r9pvwm as toIntOrNull,
-  sum2ku6kbgxq0lee as sum,
   charSequenceLength3278n89t01tmv as charSequenceLength,
+  sum2ku6kbgxq0lee as sum,
   charSequenceGet1vxk1y5n17t1z as charSequenceGet,
   _Char___init__impl__6a9atx2js6krycynjoo as _Char___init__impl__6a9atx,
   takeLast2r8kr8e6g6hi7 as takeLast,
@@ -140,7 +141,6 @@ initMetadataForClass(Musica, 'Musica');
 initMetadataForClass(PianoNote, 'PianoNote');
 initMetadataForClass(Dia, 'Dia');
 initMetadataForClass(ResumoDiario, 'ResumoDiario');
-initMetadataForClass(TotalDaSecao, 'TotalDaSecao');
 initMetadataForClass(Estatisticas, 'Estatisticas');
 initMetadataForClass(ConfigClassica, 'ConfigClassica');
 initMetadataForClass(ConfigFuncional, 'ConfigFuncional');
@@ -2846,6 +2846,11 @@ function mulberry32$lambda($s) {
     return toLong(t ^ (t >>> 14 | 0)).t1(new Long(-1, 0)).v1() / 4.294967296E9;
   };
 }
+function get_SECOES_DO_DIARIO() {
+  _init_properties_Diario_kt__gqt66c();
+  return SECOES_DO_DIARIO_0;
+}
+var SECOES_DO_DIARIO_0;
 function Dia(data, secao, respostas, acertos, segundos) {
   this.data = data;
   this.secao = secao;
@@ -2877,6 +2882,7 @@ function get_TETO_RESPOSTA_S() {
 }
 var TETO_RESPOSTA_S_0;
 function registrarDia(dias, data, secao, certo, segundos) {
+  _init_properties_Diario_kt__gqt66c();
   var s = coerceIn(segundos, 0.0, 90.0);
   var tmp$ret$1;
   $l$block: {
@@ -2933,6 +2939,74 @@ function registrarDia(dias, data, secao, certo, segundos) {
   // Inline function 'kotlin.collections.toTypedArray' call
   return copyToArray(destination);
 }
+function registrarTempo(dias, data, secao, segundos) {
+  _init_properties_Diario_kt__gqt66c();
+  var s = isFinite(segundos) ? coerceAtLeast_0(segundos, 0.0) : 0.0;
+  if (s === 0.0)
+    return dias;
+  var tmp$ret$1;
+  $l$block: {
+    // Inline function 'kotlin.collections.indexOfFirst' call
+    var inductionVariable = 0;
+    var last = dias.length - 1 | 0;
+    if (inductionVariable <= last)
+      do {
+        var index = inductionVariable;
+        inductionVariable = inductionVariable + 1 | 0;
+        var it = dias[index];
+        if (it.data === data && it.secao === secao) {
+          tmp$ret$1 = index;
+          break $l$block;
+        }
+      }
+       while (inductionVariable <= last);
+    tmp$ret$1 = -1;
+  }
+  var i = tmp$ret$1;
+  var antes = i >= 0 ? dias[i] : new Dia(data, secao, 0, 0, 0.0);
+  var novo = new Dia(data, secao, antes.respostas, antes.acertos, antes.segundos + s);
+  var tmp;
+  if (i >= 0) {
+    // Inline function 'kotlin.collections.copyOf' call
+    // Inline function 'kotlin.js.asDynamic' call
+    // Inline function 'kotlin.also' call
+    var this_0 = dias.slice();
+    this_0[i] = novo;
+    tmp = this_0;
+  } else {
+    // Inline function 'kotlin.collections.plus' call
+    // Inline function 'kotlin.js.asDynamic' call
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    var tmp$ret$9 = [novo];
+    tmp = dias.concat(tmp$ret$9);
+  }
+  var junto = tmp;
+  var limite = numeroDoDia(data) - 120 | 0;
+  // Inline function 'kotlin.collections.filter' call
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList_init_$Create$();
+  var inductionVariable_0 = 0;
+  var last_0 = junto.length;
+  while (inductionVariable_0 < last_0) {
+    var element = junto[inductionVariable_0];
+    inductionVariable_0 = inductionVariable_0 + 1 | 0;
+    if (numeroDoDia(element.data) > limite) {
+      destination.h(element);
+    }
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination);
+}
+function get_MINIMO_SEM_RESPOSTAS_S() {
+  return MINIMO_SEM_RESPOSTAS_S_0;
+}
+var MINIMO_SEM_RESPOSTAS_S_0;
+function contaComoTreino(d) {
+  _init_properties_Diario_kt__gqt66c();
+  return d.respostas > 0 || d.segundos >= 60.0;
+}
 function ResumoDiario(respostasHoje, acertosHoje, minutosHoje, semana, sequencia) {
   this.respostasHoje = respostasHoje;
   this.acertosHoje = acertosHoje;
@@ -2956,6 +3030,7 @@ protoOf(ResumoDiario).cf = function () {
   return this.sequencia;
 };
 function resumoDiario(dias, hoje, secao) {
+  _init_properties_Diario_kt__gqt66c();
   // Inline function 'kotlin.collections.filter' call
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList_init_$Create$();
@@ -3002,6 +3077,7 @@ function resumoDiario(dias, hoje, secao) {
   return new ResumoDiario(tmp_2, tmp3_elvis_lhs == null ? 0 : tmp3_elvis_lhs, minutos(d), semana, seq);
 }
 function numeroDoDia(data) {
+  _init_properties_Diario_kt__gqt66c();
   var p = split(data, ['-']);
   var tmp0_safe_receiver = getOrNull_0(p, 0);
   var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : toIntOrNull(tmp0_safe_receiver);
@@ -3041,56 +3117,38 @@ function numeroDoDia(data) {
   var doe = ((imul(yoe, 365) + (yoe / 4 | 0) | 0) - (yoe / 100 | 0) | 0) + doy | 0;
   return (imul(era, 146097) + doe | 0) - 719468 | 0;
 }
-function TotalDaSecao(secao, minutos, respostas, acertos, dias) {
-  this.secao = secao;
-  this.minutos = minutos;
-  this.respostas = respostas;
-  this.acertos = acertos;
-  this.dias = dias;
-}
-protoOf(TotalDaSecao).ue = function () {
-  return this.secao;
-};
-protoOf(TotalDaSecao).df = function () {
-  return this.minutos;
-};
-protoOf(TotalDaSecao).ve = function () {
-  return this.respostas;
-};
-protoOf(TotalDaSecao).we = function () {
-  return this.acertos;
-};
-protoOf(TotalDaSecao).ef = function () {
-  return this.dias;
-};
-function Estatisticas(minutos, diasPraticados, sequencia, melhorSequencia, secoes, inicioGrade, grade) {
+function Estatisticas(minutos, diasPraticados, sequencia, melhorSequencia, respostas, acertos, inicioGrade, grade) {
   this.minutos = minutos;
   this.diasPraticados = diasPraticados;
   this.sequencia = sequencia;
   this.melhorSequencia = melhorSequencia;
-  this.secoes = secoes;
+  this.respostas = respostas;
+  this.acertos = acertos;
   this.inicioGrade = inicioGrade;
   this.grade = grade;
 }
 protoOf(Estatisticas).df = function () {
   return this.minutos;
 };
-protoOf(Estatisticas).ff = function () {
+protoOf(Estatisticas).ef = function () {
   return this.diasPraticados;
 };
 protoOf(Estatisticas).cf = function () {
   return this.sequencia;
 };
-protoOf(Estatisticas).gf = function () {
+protoOf(Estatisticas).ff = function () {
   return this.melhorSequencia;
 };
-protoOf(Estatisticas).hf = function () {
-  return this.secoes;
+protoOf(Estatisticas).ve = function () {
+  return this.respostas;
 };
-protoOf(Estatisticas).if = function () {
+protoOf(Estatisticas).we = function () {
+  return this.acertos;
+};
+protoOf(Estatisticas).gf = function () {
   return this.inicioGrade;
 };
-protoOf(Estatisticas).jf = function () {
+protoOf(Estatisticas).hf = function () {
   return this.grade;
 };
 function get_SEMANAS_DA_GRADE() {
@@ -3098,9 +3156,11 @@ function get_SEMANAS_DA_GRADE() {
 }
 var SEMANAS_DA_GRADE_0;
 function diaDaSemana(n) {
+  _init_properties_Diario_kt__gqt66c();
   return (((n + 3 | 0) % 7 | 0) + 7 | 0) % 7 | 0;
 }
-function estatisticas(dias, hoje) {
+function estatisticas(dias, hoje, secao) {
+  _init_properties_Diario_kt__gqt66c();
   var n = numeroDoDia(hoje);
   var limite = n - 120 | 0;
   // Inline function 'kotlin.collections.filter' call
@@ -3112,10 +3172,23 @@ function estatisticas(dias, hoje) {
     var element = dias[inductionVariable];
     inductionVariable = inductionVariable + 1 | 0;
     var tmp;
+    var tmp_0;
     var containsLower = limite + 1 | 0;
     var containsArg = numeroDoDia(element.data);
     if (containsLower <= containsArg ? containsArg <= n : false) {
-      tmp = element.respostas > 0;
+      var tmp_1;
+      // Inline function 'kotlin.text.isEmpty' call
+      if (charSequenceLength(secao) === 0) {
+        tmp_1 = true;
+      } else {
+        tmp_1 = element.secao === secao;
+      }
+      tmp_0 = tmp_1;
+    } else {
+      tmp_0 = false;
+    }
+    if (tmp_0) {
+      tmp = contaComoTreino(element);
     } else {
       tmp = false;
     }
@@ -3133,15 +3206,15 @@ function estatisticas(dias, hoje) {
     var key = numeroDoDia(element_0.data);
     // Inline function 'kotlin.collections.getOrPut' call
     var value = destination_0.e1(key);
-    var tmp_0;
+    var tmp_2;
     if (value == null) {
       var answer = ArrayList_init_$Create$();
       destination_0.f3(key, answer);
-      tmp_0 = answer;
+      tmp_2 = answer;
     } else {
-      tmp_0 = value;
+      tmp_2 = value;
     }
-    var list = tmp_0;
+    var list = tmp_2;
     list.h(element_0);
   }
   // Inline function 'kotlin.collections.mapValues' call
@@ -3151,7 +3224,7 @@ function estatisticas(dias, hoje) {
   var _iterator__ex2g4s_0 = destination_0.h1().j();
   while (_iterator__ex2g4s_0.k()) {
     var element_1 = _iterator__ex2g4s_0.l();
-    var tmp_1 = element_1.a1();
+    var tmp_3 = element_1.a1();
     // Inline function 'kotlin.collections.component2' call
     var l = element_1.b1();
     // Inline function 'kotlin.collections.sumOf' call
@@ -3159,81 +3232,14 @@ function estatisticas(dias, hoje) {
     var _iterator__ex2g4s_1 = l.j();
     while (_iterator__ex2g4s_1.k()) {
       var element_2 = _iterator__ex2g4s_1.l();
-      var tmp_2 = sum_0;
-      sum_0 = tmp_2 + element_2.segundos;
+      var tmp_4 = sum_0;
+      sum_0 = tmp_4 + element_2.segundos;
     }
-    var tmp$ret$12 = sum_0;
-    destination_1.f3(tmp_1, tmp$ret$12);
+    var tmp$ret$13 = sum_0;
+    destination_1.f3(tmp_3, tmp$ret$13);
   }
   var porDia = destination_1;
   var minutosDe = estatisticas$lambda;
-  // Inline function 'kotlin.collections.map' call
-  var this_0 = listOf(['ouvido', 'voz']);
-  // Inline function 'kotlin.collections.mapTo' call
-  var destination_2 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
-  var _iterator__ex2g4s_2 = this_0.j();
-  while (_iterator__ex2g4s_2.k()) {
-    var item = _iterator__ex2g4s_2.l();
-    // Inline function 'kotlin.collections.filter' call
-    // Inline function 'kotlin.collections.filterTo' call
-    var destination_3 = ArrayList_init_$Create$();
-    var _iterator__ex2g4s_3 = validos.j();
-    while (_iterator__ex2g4s_3.k()) {
-      var element_3 = _iterator__ex2g4s_3.l();
-      if (element_3.secao === item) {
-        destination_3.h(element_3);
-      }
-    }
-    var l_0 = destination_3;
-    // Inline function 'kotlin.collections.sumOf' call
-    var sum_1 = 0;
-    var _iterator__ex2g4s_4 = l_0.j();
-    while (_iterator__ex2g4s_4.k()) {
-      var element_4 = _iterator__ex2g4s_4.l();
-      var tmp_3 = sum_1;
-      sum_1 = tmp_3 + element_4.segundos;
-    }
-    var tmp_4 = minutosDe(sum_1);
-    var tmp_5;
-    // Inline function 'kotlin.collections.isNotEmpty' call
-    if (!l_0.m()) {
-      tmp_5 = 1;
-    } else {
-      tmp_5 = 0;
-    }
-    var tmp_6 = coerceAtLeast(tmp_4, tmp_5);
-    // Inline function 'kotlin.collections.sumOf' call
-    var sum_2 = 0;
-    var _iterator__ex2g4s_5 = l_0.j();
-    while (_iterator__ex2g4s_5.k()) {
-      var element_5 = _iterator__ex2g4s_5.l();
-      var tmp_7 = sum_2;
-      sum_2 = tmp_7 + element_5.respostas | 0;
-    }
-    var tmp_8 = sum_2;
-    // Inline function 'kotlin.collections.sumOf' call
-    var sum_3 = 0;
-    var _iterator__ex2g4s_6 = l_0.j();
-    while (_iterator__ex2g4s_6.k()) {
-      var element_6 = _iterator__ex2g4s_6.l();
-      var tmp_9 = sum_3;
-      sum_3 = tmp_9 + element_6.acertos | 0;
-    }
-    var tmp$ret$25 = sum_3;
-    var tmp$ret$26 = new TotalDaSecao(item, tmp_6, tmp_8, tmp$ret$25, l_0.o());
-    destination_2.h(tmp$ret$26);
-  }
-  // Inline function 'kotlin.collections.filter' call
-  // Inline function 'kotlin.collections.filterTo' call
-  var destination_4 = ArrayList_init_$Create$();
-  var _iterator__ex2g4s_7 = destination_2.j();
-  while (_iterator__ex2g4s_7.k()) {
-    var element_7 = _iterator__ex2g4s_7.l();
-    if (element_7.respostas > 0) {
-      destination_4.h(element_7);
-    }
-  }
-  var secoes = destination_4;
   var k = porDia.c1(n) ? n : n - 1 | 0;
   var seq = 0;
   while (porDia.c1(k)) {
@@ -3258,45 +3264,73 @@ function estatisticas(dias, hoje) {
     }
      while (!(d === n));
   var inicio = (n - diaDaSemana(n) | 0) - 112 | 0;
-  var tmp_10 = 0;
-  var tmp_11 = (n - inicio | 0) + 1 | 0;
-  var tmp_12 = new Int32Array(tmp_11);
-  while (tmp_10 < tmp_11) {
-    var tmp_13 = tmp_10;
-    var tmp0_safe_receiver = porDia.e1(inicio + tmp_13 | 0);
-    var tmp_14;
+  var tmp_5 = 0;
+  var tmp_6 = (n - inicio | 0) + 1 | 0;
+  var tmp_7 = new Int32Array(tmp_6);
+  while (tmp_5 < tmp_6) {
+    var tmp_8 = tmp_5;
+    var tmp0_safe_receiver = porDia.e1(inicio + tmp_8 | 0);
+    var tmp_9;
     if (tmp0_safe_receiver == null) {
-      tmp_14 = null;
+      tmp_9 = null;
     } else {
       // Inline function 'kotlin.let' call
-      tmp_14 = coerceAtLeast(minutosDe(tmp0_safe_receiver), 1);
+      tmp_9 = coerceAtLeast(minutosDe(tmp0_safe_receiver), 1);
     }
-    var tmp1_elvis_lhs = tmp_14;
-    tmp_12[tmp_13] = tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
-    tmp_10 = tmp_10 + 1 | 0;
+    var tmp1_elvis_lhs = tmp_9;
+    tmp_7[tmp_8] = tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
+    tmp_5 = tmp_5 + 1 | 0;
   }
-  var grade = tmp_12;
-  var tmp_15 = minutosDe(sum(porDia.g1()));
-  var tmp_16;
+  var grade = tmp_7;
+  var tmp_10 = minutosDe(sum(porDia.g1()));
+  var tmp_11;
   // Inline function 'kotlin.collections.isNotEmpty' call
   if (!porDia.m()) {
-    tmp_16 = 1;
+    tmp_11 = 1;
   } else {
-    tmp_16 = 0;
+    tmp_11 = 0;
   }
-  var tmp_17 = coerceAtLeast(tmp_15, tmp_16);
-  var tmp_18 = porDia.o();
-  var tmp_19 = seq;
-  var tmp_20 = melhor;
-  // Inline function 'kotlin.collections.toTypedArray' call
-  var tmp$ret$37 = copyToArray(secoes);
-  return new Estatisticas(tmp_17, tmp_18, tmp_19, tmp_20, tmp$ret$37, inicio, grade);
+  var tmp_12 = coerceAtLeast(tmp_10, tmp_11);
+  var tmp_13 = porDia.o();
+  var tmp_14 = seq;
+  var tmp_15 = melhor;
+  // Inline function 'kotlin.collections.sumOf' call
+  var sum_1 = 0;
+  var _iterator__ex2g4s_2 = validos.j();
+  while (_iterator__ex2g4s_2.k()) {
+    var element_3 = _iterator__ex2g4s_2.l();
+    var tmp_16 = sum_1;
+    sum_1 = tmp_16 + element_3.respostas | 0;
+  }
+  var tmp_17 = sum_1;
+  // Inline function 'kotlin.collections.sumOf' call
+  var sum_2 = 0;
+  var _iterator__ex2g4s_3 = validos.j();
+  while (_iterator__ex2g4s_3.k()) {
+    var element_4 = _iterator__ex2g4s_3.l();
+    var tmp_18 = sum_2;
+    sum_2 = tmp_18 + element_4.acertos | 0;
+  }
+  var tmp$ret$25 = sum_2;
+  return new Estatisticas(tmp_12, tmp_13, tmp_14, tmp_15, tmp_17, tmp$ret$25, inicio, grade);
 }
 function resumoDiario$lambda(x) {
+  _init_properties_Diario_kt__gqt66c();
   return x == null ? 0 : coerceAtLeast(roundToInt(x.segundos / 60), x.respostas > 0 ? 1 : 0);
 }
 function estatisticas$lambda(s) {
+  _init_properties_Diario_kt__gqt66c();
   return roundToInt(s / 60);
+}
+var properties_initialized_Diario_kt_9yczdq;
+function _init_properties_Diario_kt__gqt66c() {
+  if (!properties_initialized_Diario_kt_9yczdq) {
+    properties_initialized_Diario_kt_9yczdq = true;
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    SECOES_DO_DIARIO_0 = ['metronomo', 'ouvido', 'voz'];
+  }
 }
 function get_EXERCICIOS() {
   _init_properties_Engine_kt__fnrbfm();
@@ -3365,29 +3399,29 @@ function ConfigClassica(exercicio, itens, direcao, margem, tonica) {
   this.margem = margem;
   this.tonica = tonica;
 }
-protoOf(ConfigClassica).kf = function () {
+protoOf(ConfigClassica).if = function () {
   return this.exercicio;
 };
-protoOf(ConfigClassica).lf = function () {
+protoOf(ConfigClassica).jf = function () {
   return this.itens;
 };
-protoOf(ConfigClassica).mf = function () {
+protoOf(ConfigClassica).kf = function () {
   return this.direcao;
 };
-protoOf(ConfigClassica).nf = function () {
+protoOf(ConfigClassica).lf = function () {
   return this.margem;
 };
-protoOf(ConfigClassica).of = function () {
+protoOf(ConfigClassica).mf = function () {
   return this.tonica;
 };
 function ConfigFuncional(tonica, graus) {
   this.tonica = tonica;
   this.graus = graus;
 }
-protoOf(ConfigFuncional).of = function () {
+protoOf(ConfigFuncional).mf = function () {
   return this.tonica;
 };
-protoOf(ConfigFuncional).pf = function () {
+protoOf(ConfigFuncional).nf = function () {
   return this.graus;
 };
 function PerguntaClassica(chave, resposta, notas, cents, tonica, acordes, reveal, dada, alvo, intervalo) {
@@ -3409,10 +3443,10 @@ function PerguntaClassica(chave, resposta, notas, cents, tonica, acordes, reveal
   this.alvo = alvo;
   this.intervalo = intervalo;
 }
-protoOf(PerguntaClassica).qf = function () {
+protoOf(PerguntaClassica).of = function () {
   return this.chave;
 };
-protoOf(PerguntaClassica).rf = function () {
+protoOf(PerguntaClassica).pf = function () {
   return this.resposta;
 };
 protoOf(PerguntaClassica).ne = function () {
@@ -3421,22 +3455,22 @@ protoOf(PerguntaClassica).ne = function () {
 protoOf(PerguntaClassica).cb = function () {
   return this.cents;
 };
-protoOf(PerguntaClassica).of = function () {
+protoOf(PerguntaClassica).mf = function () {
   return this.tonica;
 };
 protoOf(PerguntaClassica).ke = function () {
   return this.acordes;
 };
-protoOf(PerguntaClassica).sf = function () {
+protoOf(PerguntaClassica).qf = function () {
   return this.reveal;
 };
-protoOf(PerguntaClassica).tf = function () {
+protoOf(PerguntaClassica).rf = function () {
   return this.dada;
 };
-protoOf(PerguntaClassica).uf = function () {
+protoOf(PerguntaClassica).sf = function () {
   return this.alvo;
 };
-protoOf(PerguntaClassica).vf = function () {
+protoOf(PerguntaClassica).tf = function () {
   return this.intervalo;
 };
 function PerguntaFuncional(chave, resposta, tonica, cadencia, nota, tudo) {
@@ -3447,22 +3481,22 @@ function PerguntaFuncional(chave, resposta, tonica, cadencia, nota, tudo) {
   this.nota = nota;
   this.tudo = tudo;
 }
-protoOf(PerguntaFuncional).qf = function () {
+protoOf(PerguntaFuncional).of = function () {
   return this.chave;
 };
-protoOf(PerguntaFuncional).rf = function () {
+protoOf(PerguntaFuncional).pf = function () {
   return this.resposta;
 };
-protoOf(PerguntaFuncional).of = function () {
+protoOf(PerguntaFuncional).mf = function () {
   return this.tonica;
 };
-protoOf(PerguntaFuncional).wf = function () {
+protoOf(PerguntaFuncional).uf = function () {
   return this.cadencia;
 };
-protoOf(PerguntaFuncional).xf = function () {
+protoOf(PerguntaFuncional).vf = function () {
   return this.nota;
 };
-protoOf(PerguntaFuncional).yf = function () {
+protoOf(PerguntaFuncional).wf = function () {
   return this.tudo;
 };
 function HistoricoItem(chave, certo, total, recentes) {
@@ -3472,16 +3506,16 @@ function HistoricoItem(chave, certo, total, recentes) {
   this.total = total;
   this.recentes = recentes;
 }
-protoOf(HistoricoItem).qf = function () {
+protoOf(HistoricoItem).of = function () {
   return this.chave;
 };
-protoOf(HistoricoItem).zf = function () {
+protoOf(HistoricoItem).xf = function () {
   return this.certo;
 };
 protoOf(HistoricoItem).fe = function () {
   return this.total;
 };
-protoOf(HistoricoItem).ag = function () {
+protoOf(HistoricoItem).yf = function () {
   return this.recentes;
 };
 function get_JANELA() {
@@ -3947,7 +3981,7 @@ function PadraoRitmo(id, inicios) {
 protoOf(PadraoRitmo).m9 = function () {
   return this.id;
 };
-protoOf(PadraoRitmo).bg = function () {
+protoOf(PadraoRitmo).zf = function () {
   return this.inicios;
 };
 function get_COLCHEIA_RITMO_S() {
@@ -4184,7 +4218,7 @@ protoOf(Placar).fe = function () {
 protoOf(Placar).cf = function () {
   return this.sequencia;
 };
-protoOf(Placar).cg = function () {
+protoOf(Placar).ag = function () {
   return this.melhor;
 };
 function somar(p, certo) {
@@ -4502,7 +4536,7 @@ function Bloco(exercicio, segundos) {
   this.exercicio = exercicio;
   this.segundos = segundos;
 }
-protoOf(Bloco).kf = function () {
+protoOf(Bloco).if = function () {
   return this.exercicio;
 };
 protoOf(Bloco).xe = function () {
@@ -4512,10 +4546,10 @@ function BlocoPlano(exercicio, perguntas) {
   this.exercicio = exercicio;
   this.perguntas = perguntas;
 }
-protoOf(BlocoPlano).kf = function () {
+protoOf(BlocoPlano).if = function () {
   return this.exercicio;
 };
-protoOf(BlocoPlano).dg = function () {
+protoOf(BlocoPlano).bg = function () {
   return this.perguntas;
 };
 function tabela(linhas) {
@@ -4597,10 +4631,10 @@ function Duracao(exercicio, valores) {
   this.exercicio = exercicio;
   this.valores = valores;
 }
-protoOf(Duracao).kf = function () {
+protoOf(Duracao).if = function () {
   return this.exercicio;
 };
-protoOf(Duracao).eg = function () {
+protoOf(Duracao).cg = function () {
   return this.valores;
 };
 function mediana(valores) {
@@ -4785,10 +4819,10 @@ function Pos(corda, casa, midi, raiz) {
   this.midi = midi;
   this.raiz = raiz;
 }
-protoOf(Pos).fg = function () {
+protoOf(Pos).dg = function () {
   return this.corda;
 };
-protoOf(Pos).gg = function () {
+protoOf(Pos).eg = function () {
   return this.casa;
 };
 protoOf(Pos).lb = function () {
@@ -4922,13 +4956,13 @@ function Forma(posicoes, de, ate) {
   this.de = de;
   this.ate = ate;
 }
-protoOf(Forma).hg = function () {
+protoOf(Forma).fg = function () {
   return this.posicoes;
 };
-protoOf(Forma).ig = function () {
+protoOf(Forma).gg = function () {
   return this.de;
 };
-protoOf(Forma).jg = function () {
+protoOf(Forma).hg = function () {
   return this.ate;
 };
 function formaDoArpejo(midis) {
@@ -5036,16 +5070,16 @@ function formaDoArpejo(midis) {
   return null;
 }
 function sam$kotlin_Comparator$0(function_0) {
-  this.kg_1 = function_0;
+  this.ig_1 = function_0;
 }
 protoOf(sam$kotlin_Comparator$0).s6 = function (a, b) {
-  return this.kg_1(a, b);
+  return this.ig_1(a, b);
 };
 protoOf(sam$kotlin_Comparator$0).compare = function (a, b) {
   return this.s6(a, b);
 };
 protoOf(sam$kotlin_Comparator$0).w1 = function () {
-  return this.kg_1;
+  return this.ig_1;
 };
 protoOf(sam$kotlin_Comparator$0).equals = function (other) {
   var tmp;
@@ -5175,10 +5209,10 @@ function Faixa(min, max) {
   this.min = min;
   this.max = max;
 }
-protoOf(Faixa).lg = function () {
+protoOf(Faixa).jg = function () {
   return this.min;
 };
-protoOf(Faixa).mg = function () {
+protoOf(Faixa).kg = function () {
   return this.max;
 };
 function TipoDeVoz(id, min, max) {
@@ -5189,10 +5223,10 @@ function TipoDeVoz(id, min, max) {
 protoOf(TipoDeVoz).m9 = function () {
   return this.id;
 };
-protoOf(TipoDeVoz).lg = function () {
+protoOf(TipoDeVoz).jg = function () {
   return this.min;
 };
-protoOf(TipoDeVoz).mg = function () {
+protoOf(TipoDeVoz).kg = function () {
   return this.max;
 };
 function sortearAlvoDeVoz(rng, faixa) {
@@ -5250,19 +5284,19 @@ function Segurando(desde, visto, soma, soma2, n) {
   this.soma2 = soma2;
   this.n = n;
 }
-protoOf(Segurando).ng = function () {
+protoOf(Segurando).lg = function () {
   return this.desde;
 };
-protoOf(Segurando).og = function () {
+protoOf(Segurando).mg = function () {
   return this.visto;
 };
-protoOf(Segurando).pg = function () {
+protoOf(Segurando).ng = function () {
   return this.soma;
 };
-protoOf(Segurando).qg = function () {
+protoOf(Segurando).og = function () {
   return this.soma2;
 };
-protoOf(Segurando).rg = function () {
+protoOf(Segurando).pg = function () {
   return this.n;
 };
 function Passo(estado, cents, ok, media, oscilacao) {
@@ -5272,7 +5306,7 @@ function Passo(estado, cents, ok, media, oscilacao) {
   this.media = media;
   this.oscilacao = oscilacao;
 }
-protoOf(Passo).sg = function () {
+protoOf(Passo).qg = function () {
   return this.estado;
 };
 protoOf(Passo).cb = function () {
@@ -5281,10 +5315,10 @@ protoOf(Passo).cb = function () {
 protoOf(Passo).ce = function () {
   return this.ok;
 };
-protoOf(Passo).tg = function () {
+protoOf(Passo).rg = function () {
   return this.media;
 };
-protoOf(Passo).ug = function () {
+protoOf(Passo).sg = function () {
   return this.oscilacao;
 };
 function atualizar(s, midi, t, alvo, tolerancia, qualquerOitava, segurarMs) {
@@ -5330,19 +5364,19 @@ function Alcance(min, max, candidato, desde, visto) {
   this.desde = desde;
   this.visto = visto;
 }
-protoOf(Alcance).lg = function () {
+protoOf(Alcance).jg = function () {
   return this.min;
 };
-protoOf(Alcance).mg = function () {
+protoOf(Alcance).kg = function () {
   return this.max;
 };
-protoOf(Alcance).vg = function () {
+protoOf(Alcance).tg = function () {
   return this.candidato;
 };
-protoOf(Alcance).ng = function () {
+protoOf(Alcance).lg = function () {
   return this.desde;
 };
-protoOf(Alcance).og = function () {
+protoOf(Alcance).mg = function () {
   return this.visto;
 };
 function get_PARADO_MS() {
@@ -5401,7 +5435,7 @@ function Extensao(oitavas, semitons) {
   this.oitavas = oitavas;
   this.semitons = semitons;
 }
-protoOf(Extensao).wg = function () {
+protoOf(Extensao).ug = function () {
   return this.oitavas;
 };
 protoOf(Extensao).ge = function () {
@@ -5519,6 +5553,7 @@ LIMIAR_0 = 0.45;
 LATENCIA_S_0 = 0.15;
 DIAS_GUARDADOS_0 = 120;
 TETO_RESPOSTA_S_0 = 90.0;
+MINIMO_SEM_RESPOSTAS_S_0 = 60.0;
 SEMANAS_DA_GRADE_0 = 17;
 JANELA_0 = 20;
 COLCHEIA_RITMO_S_0 = 0.3333333333333333;
@@ -5569,8 +5604,10 @@ var GRACA_S = {get: get_GRACA_S};
 var GRACA_MAX = {get: get_GRACA_MAX};
 var LIMIAR = {get: get_LIMIAR};
 var LATENCIA_S = {get: get_LATENCIA_S};
+var SECOES_DO_DIARIO = {get: get_SECOES_DO_DIARIO};
 var DIAS_GUARDADOS = {get: get_DIAS_GUARDADOS};
 var TETO_RESPOSTA_S = {get: get_TETO_RESPOSTA_S};
+var MINIMO_SEM_RESPOSTAS_S = {get: get_MINIMO_SEM_RESPOSTAS_S};
 var SEMANAS_DA_GRADE = {get: get_SEMANAS_DA_GRADE};
 var EXERCICIOS = {get: get_EXERCICIOS};
 var TAMANHOS_ECO = {get: get_TAMANHOS_ECO};
@@ -5678,14 +5715,17 @@ export {
   Musica as Musica,
   PianoNote as PianoNote,
   mulberry32 as mulberry32,
+  SECOES_DO_DIARIO as SECOES_DO_DIARIO,
   Dia as Dia,
   DIAS_GUARDADOS as DIAS_GUARDADOS,
   TETO_RESPOSTA_S as TETO_RESPOSTA_S,
   registrarDia as registrarDia,
+  registrarTempo as registrarTempo,
+  MINIMO_SEM_RESPOSTAS_S as MINIMO_SEM_RESPOSTAS_S,
+  contaComoTreino as contaComoTreino,
   ResumoDiario as ResumoDiario,
   resumoDiario as resumoDiario,
   numeroDoDia as numeroDoDia,
-  TotalDaSecao as TotalDaSecao,
   Estatisticas as Estatisticas,
   SEMANAS_DA_GRADE as SEMANAS_DA_GRADE,
   diaDaSemana as diaDaSemana,
