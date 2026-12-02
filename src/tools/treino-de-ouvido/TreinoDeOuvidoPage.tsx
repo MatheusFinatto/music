@@ -8,7 +8,7 @@ export async function TreinoDeOuvidoPage() {
   return (
     <main className="wrap" id="conteudo">
       <section className="section mx-auto max-w-[640px]">
-        <ToolHeader title={t("title")} app="ear" />
+        <ToolHeader title={t("title")} />
         <TreinoDeOuvido />
       </section>
       <AppNav current="treino-de-ouvido" />

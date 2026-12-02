@@ -8,7 +8,7 @@ export async function TreinoDeVozPage() {
   return (
     <main className="wrap" id="conteudo">
       <section className="section mx-auto max-w-[640px]">
-        <ToolHeader title={t("tituloVoz")} app="ear" />
+        <ToolHeader title={t("tituloVoz")} />
         <TreinoDeVoz />
       </section>
       <AppNav current="treino-de-voz" />
