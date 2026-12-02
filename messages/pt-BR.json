@@ -185,7 +185,10 @@
     "favoritesEmpty": "Nenhum favorito ainda. Salve o que está tocando para voltar a ele com um toque.",
     "favoritesIn": "Favoritos (em {name})",
     "saveEdits": "Salvar edições",
-    "saveEditsIn": "Salvar edições em {name}"
+    "saveEditsIn": "Salvar edições em {name}",
+    "favoriteEdited": "Favorito editado com sucesso!",
+    "undo": "Desfazer",
+    "ok": "OK"
   },
   "afinador": {
     "title": "Afinador",

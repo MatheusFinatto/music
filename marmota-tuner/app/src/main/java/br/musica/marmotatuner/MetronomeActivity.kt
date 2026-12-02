@@ -44,7 +44,7 @@ import br.musica.marmota.common.Paleta
  * code the website runs. Here the clicks are mixed into an AudioTrack sample by sample, so they land exactly
  * on time no matter how busy the main thread is. Plain views, no AndroidX, like the tuner.
  *
- * One simple screen: the figure, beats and favorites on top, the beats as dots (tap one: normal → strong →
+ * One simple screen: the figure (subdivision and beats per bar) and favorites on top, the beats as dots (tap one: normal → strong →
  * muted), the tempo wheel in the middle, Tap and Timer, and Play.
  */
 class MetronomeActivity : Activity() {
@@ -69,14 +69,13 @@ class MetronomeActivity : Activity() {
     private lateinit var timerText: TextView
     private lateinit var timerNote: TextView
     private lateinit var figureButton: FrameLayout
-    private lateinit var beatsButton: Button
     private lateinit var dotsRow: LinearLayout
     private lateinit var dotsHint: TextView
     private val dots = ArrayList<View>()
     private var lit = -1
     private lateinit var starButton: ImageView
-    /** "Salvar" beside the star: shown while the metronome differs from the favorite in use. */
-    private lateinit var saveEditsButton: Button
+    /** The floppy beside the star: shown while the metronome differs from the favorite in use. */
+    private lateinit var saveEditsButton: ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -168,7 +167,7 @@ class MetronomeActivity : Activity() {
             setPadding(dp(20), dp(16), dp(20), dp(12))
         }
 
-        // Top: the figure (opens the subdivision picker), the beats per bar, and favorites.
+        // Top: the figure (opens the subdivision and beats-per-bar picker) and favorites.
         val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         figureButton = FrameLayout(this).apply {
             background = pillBackground(false)
@@ -177,19 +176,18 @@ class MetronomeActivity : Activity() {
             setOnClickListener { pickSubdivision() }
         }
         top.addView(figureButton, LinearLayout.LayoutParams(dp(84), dp(52)))
-        beatsButton = pill("").apply { setOnClickListener { pickBeats() } }
-        top.addView(beatsButton, LinearLayout.LayoutParams(-2, dp(52)).apply { marginStart = dp(8) })
         top.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-        saveEditsButton = pill(getString(R.string.save), filled = true).apply {
-            textSize = 15f
-            minWidth = 0
-            minimumWidth = 0
-            maxLines = 1
-            setPadding(dp(12), 0, dp(12), 0)
+        // The floppy in the star's square (the row doesn't move when it shows), filled ivory: the one pending action.
+        saveEditsButton = ImageView(this).apply {
+            setImageDrawable(FloppyDrawable(Paleta.ground, dpf(2f), dpf(24f)))
+            scaleType = ImageView.ScaleType.CENTER
+            background = pillBackground(true)
+            foreground = ripple()
+            isClickable = true
             visibility = View.GONE
             setOnClickListener { saveEdits() }
         }
-        top.addView(saveEditsButton, LinearLayout.LayoutParams(-2, dp(52)).apply { marginEnd = dp(8) })
+        top.addView(saveEditsButton, LinearLayout.LayoutParams(dp(52), dp(52)).apply { marginEnd = dp(8) })
         starButton = ImageView(this).apply {
             scaleType = ImageView.ScaleType.CENTER
             background = pillBackground(false)
@@ -292,8 +290,6 @@ class MetronomeActivity : Activity() {
     // ---- Beats: the dots, one per beat; tapping one cycles its accent.
 
     private fun refreshBeats() {
-        beatsButton.text = resources.getQuantityString(R.plurals.beats_short, metronome.beatsPerBar, metronome.beatsPerBar)
-        beatsButton.contentDescription = resources.getQuantityString(R.plurals.beats_per_bar, metronome.beatsPerBar, metronome.beatsPerBar)
         dotsRow.removeAllViews()
         dots.clear()
         // More than 6 beats go on two lines, so each dot keeps a touch target close to 48dp.
@@ -353,32 +349,7 @@ class MetronomeActivity : Activity() {
         if (beat >= 0) paintDot(beat)
     }
 
-    private fun pickBeats() {
-        val count = TextView(this).apply {
-            textSize = 56f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Paleta.ink)
-            gravity = Gravity.CENTER
-            text = metronome.beatsPerBar.toString()
-        }
-        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        body.addView(count)
-        val buttons = LinearLayout(this).apply { setPadding(0, dp(12), 0, 0) }
-        fun change(d: Int) {
-            metronome.beatsPerBar += d
-            refreshStar()
-            count.text = metronome.beatsPerBar.toString()
-            refreshBeats()
-        }
-        buttons.addView(pill("−").apply { textSize = 24f; contentDescription = getString(R.string.fewer_beats); setOnClickListener { change(-1) } },
-            LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginEnd = dp(10) })
-        buttons.addView(pill("+").apply { textSize = 24f; contentDescription = getString(R.string.more_beats); setOnClickListener { change(1) } },
-            LinearLayout.LayoutParams(0, dp(56), 1f))
-        body.addView(buttons)
-        sheet(getString(R.string.beats_title), body)
-    }
-
-    // ---- Subdivision: a grid of rhythm figures.
+    // ---- Subdivision: a grid of rhythm figures, and the beats per bar below it.
 
     private fun refreshFigure() {
         val sub = Subdivisions.byId(metronome.subdivision)
@@ -387,7 +358,8 @@ class MetronomeActivity : Activity() {
             setImageDrawable(FigureDrawable(sub, Paleta.ink, dpf(0.85f)))
             scaleType = ImageView.ScaleType.CENTER
         }, FrameLayout.LayoutParams(-1, -1))
-        figureButton.contentDescription = getString(R.string.subdivision_desc, subdivisionName(sub.id))
+        val beats = resources.getQuantityString(R.plurals.beats_per_bar, metronome.beatsPerBar, metronome.beatsPerBar)
+        figureButton.contentDescription = "${getString(R.string.subdivision_desc, subdivisionName(sub.id))}, $beats"
     }
 
     private fun subdivisionName(id: Int): String {
@@ -435,7 +407,45 @@ class MetronomeActivity : Activity() {
                 setMargins(dp(4), dp(4), dp(4), dp(4))
             })
         }
-        dialog = sheet(getString(R.string.subdivision_title), ScrollView(this).apply { addView(grid) })
+        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        body.addView(grid)
+        // Beats per bar: changes rarely, so it lives here, after the subdivision (− number +).
+        body.addView(TextView(this).apply {
+            text = getString(R.string.beats_title)
+            textSize = 14f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Paleta.muted)
+            isFocusable = true
+        }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20); leftMargin = dp(8); bottomMargin = dp(8) })
+        val count = TextView(this).apply {
+            textSize = 40f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Paleta.ink)
+            gravity = Gravity.CENTER
+            fontFeatureSettings = "tnum"
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            text = metronome.beatsPerBar.toString()
+        }
+        val step = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(4), 0, dp(4), 0) }
+        lateinit var fewer: Button
+        lateinit var more: Button
+        fun change(d: Int) {
+            metronome.beatsPerBar = (metronome.beatsPerBar + d).coerceIn(1, Metronome.MAX_BEATS)
+            count.text = metronome.beatsPerBar.toString()
+            fewer.isEnabled = metronome.beatsPerBar > 1
+            more.isEnabled = metronome.beatsPerBar < Metronome.MAX_BEATS
+            fewer.alpha = if (fewer.isEnabled) 1f else 0.35f
+            more.alpha = if (more.isEnabled) 1f else 0.35f
+            refreshStar(); refreshBeats(); refreshFigure()
+        }
+        fewer = pill("−").apply { textSize = 24f; contentDescription = getString(R.string.fewer_beats); setOnClickListener { change(-1) } }
+        more = pill("+").apply { textSize = 24f; contentDescription = getString(R.string.more_beats); setOnClickListener { change(1) } }
+        step.addView(fewer, LinearLayout.LayoutParams(0, dp(56), 1f))
+        step.addView(count, LinearLayout.LayoutParams(dp(72), -2))
+        step.addView(more, LinearLayout.LayoutParams(0, dp(56), 1f))
+        body.addView(step, LinearLayout.LayoutParams(-1, -2))
+        change(0)
+        dialog = sheet(getString(R.string.subdivision_title), ScrollView(this).apply { addView(body) })
     }
 
     // ---- Timer: stops the metronome by itself, with a chime.
@@ -686,7 +696,7 @@ class MetronomeActivity : Activity() {
 
     private fun isDirty(f: Favorite) = f.settings() != current().settings()
 
-    /** The star: filled and green with a favorite in use; "Salvar" beside it while the metronome differs from it. */
+    /** The star: filled and green with a favorite in use; the floppy beside it while the metronome differs from it. */
     private fun refreshStar() {
         if (!::starButton.isInitialized) return
         val f = readFavorites().let { it.getOrNull(inUseIndex(it)) }
@@ -696,14 +706,6 @@ class MetronomeActivity : Activity() {
         val dirty = f != null && isDirty(f)
         saveEditsButton.visibility = if (dirty) View.VISIBLE else View.GONE
         if (label != null) saveEditsButton.contentDescription = getString(R.string.save_edits_in, label)
-        // Narrow phones: the other pills give "Salvar" room.
-        val tight = dirty && resources.configuration.screenWidthDp < 400
-        figureButton.layoutParams = figureButton.layoutParams.apply { width = dp(if (tight) 64 else 84) }
-        beatsButton.textSize = if (tight) 15f else 17f
-        beatsButton.minWidth = 0
-        beatsButton.minimumWidth = 0
-        beatsButton.maxLines = 1
-        dp(if (tight) 9 else 18).let { beatsButton.setPadding(it, 0, it, 0) }
     }
 
     /** The favorite in use takes what is in the metronome and keeps its name. */
@@ -711,9 +713,101 @@ class MetronomeActivity : Activity() {
         val list = readFavorites()
         val i = inUseIndex(list)
         if (i < 0) return refreshStar()
-        list[i] = current(list[i].name)
-        saveFavorites(list)
-        inUse = list[i]
+        edited {
+            list[i] = current(list[i].name)
+            saveFavorites(list)
+            inUse = list[i]
+        }
+    }
+
+    /** Puts [f]'s settings in the metronome, without touching the favorite in use. */
+    private fun applySettings(f: Favorite) {
+        metronome.beatsPerBar = f.beats
+        metronome.subdivision = f.sub
+        metronome.restoreAccents(f.accents)
+        setBpm(f.bpm)
+        refreshBeats(); refreshFigure()
+    }
+
+    /**
+     * A favorite was edited (floppy or pencil): [write] saves it, keeping how everything was before, and "Favorito editado
+     * com sucesso!" opens with Desfazer and OK. Desfazer puts the list, the favorite in use and the metronome back.
+     * [refresh] redraws whatever shows the list (the favorites sheet), after the edit and after undoing it. Same as the site.
+     */
+    private fun edited(refresh: () -> Unit = {}, write: () -> Unit) {
+        val favs = readFavorites()
+        val was = inUse
+        val settings = current()
+        write()
+        refresh()
+        showEdited {
+            saveFavorites(favs)
+            applySettings(settings)
+            inUse = was
+            refresh()
+        }
+    }
+
+    /**
+     * The "edited" notice: the bar on top fills in [DONE_MS] and, full, closes it like OK. A touch on the card (not on its
+     * buttons) holds it: the bar goes back to empty in [REWIND_MS] and it no longer closes by itself. Outside closes it.
+     */
+    private fun showEdited(undo: () -> Unit) {
+        val d = Dialog(this)
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        d.setCanceledOnTouchOutside(true)
+        val card = FrameLayout(this).apply {
+            background = GradientDrawable().apply { cornerRadius = dpf(22f); setColor(Paleta.soft) }
+            clipToOutline = true
+        }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(22), dp(26), dp(22), dp(22)) }
+        box.addView(TextView(this).apply {
+            text = getString(R.string.favorite_edited)
+            textSize = 19f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Paleta.ink)
+            gravity = Gravity.CENTER
+            isFocusable = true
+        }, LinearLayout.LayoutParams(-1, -2))
+        val actions = LinearLayout(this).apply { setPadding(0, dp(20), 0, 0) }
+        actions.addView(pill(getString(R.string.undo)).apply { setOnClickListener { undo(); d.dismiss() } },
+            LinearLayout.LayoutParams(0, dp(52), 1f).apply { marginEnd = dp(8) })
+        actions.addView(pill(getString(R.string.ok), filled = true).apply { setOnClickListener { d.dismiss() } },
+            LinearLayout.LayoutParams(0, dp(52), 1f))
+        box.addView(actions, LinearLayout.LayoutParams(-1, -2))
+        card.addView(box, FrameLayout.LayoutParams(-1, -2))
+        // The bar: one pixel of the grid, ivory, filling from the left (the site's, from the "?" tip).
+        val bar = View(this).apply { setBackgroundColor(Paleta.ink); pivotX = 0f; scaleX = 0f }
+        card.addView(bar, FrameLayout.LayoutParams(-1, dp(4), Gravity.TOP))
+        // Closing goes by the clock, not by the animation: with animations off, the bar jumps but the notice still waits.
+        val close = Runnable { if (d.isShowing) d.dismiss() }
+        val fill = android.animation.ObjectAnimator.ofFloat(bar, View.SCALE_X, 0f, 1f).apply {
+            duration = DONE_MS
+            interpolator = android.view.animation.LinearInterpolator()
+        }
+        var held = false
+        card.setOnTouchListener { _, e ->
+            if (e.actionMasked == android.view.MotionEvent.ACTION_DOWN && !held) {
+                held = true
+                main.removeCallbacks(close)
+                fill.cancel()
+                android.animation.ObjectAnimator.ofFloat(bar, View.SCALE_X, bar.scaleX, 0f).apply {
+                    duration = REWIND_MS
+                    interpolator = android.view.animation.DecelerateInterpolator()
+                    start()
+                }
+            }
+            false
+        }
+        d.setOnDismissListener { main.removeCallbacks(close); fill.cancel() }
+        d.setContentView(card)
+        d.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setLayout(min(resources.displayMetrics.widthPixels - dp(32), dp(360)), ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
+        d.show()
+        fill.start()
+        main.postDelayed(close, DONE_MS)
     }
 
     /** Loads favorite [f] into the metronome, now the one in use. Changing the metronome doesn't change it until [saveEdits]. */
@@ -930,12 +1024,14 @@ class MetronomeActivity : Activity() {
         actions.addView(pill(getString(R.string.save), filled = true).apply {
             setOnClickListener {
                 val fav = Favorite(bpm.value, beats.value, subs[sub.value].id, f.accents, name.text.toString().trim().take(40))
+                dialog.dismiss()
                 val list = readFavorites()
                 if (index == null) {
                     list.add(0, fav)
                     saveFavorites(list)
                     if (!isDirty(fav)) inUse = fav
-                } else if (index in list.indices) {
+                    done()
+                } else if (index in list.indices) edited(done) {
                     // Editing the one in use takes the metronome along, unless it has unsaved edits.
                     val using = index == inUseIndex(list)
                     val clean = !isDirty(list[index])
@@ -943,8 +1039,6 @@ class MetronomeActivity : Activity() {
                     saveFavorites(list)
                     if (using && clean) loadFavorite(fav) else if (using) inUse = fav
                 }
-                done()
-                dialog.dismiss()
             }
         }, LinearLayout.LayoutParams(0, dp(52), 1f))
         body.addView(actions, LinearLayout.LayoutParams(-1, -2))
@@ -1083,6 +1177,9 @@ class MetronomeActivity : Activity() {
         const val MAX_TIMER = 99 * 60 + 59
         const val MAX_FAVORITES = 30
         const val FAVORITES_KEY = "musica:metronomo-favoritos"
+        /** The "edited" notice closes by itself after DONE_MS; held, its bar goes back in REWIND_MS. Same as the site. */
+        const val DONE_MS = 5000L
+        const val REWIND_MS = 1000L
     }
 }
 
@@ -1111,6 +1208,41 @@ private class StarDrawable(color: Int, strokePx: Float, filled: Boolean = false)
         }
         path.close()
         canvas.drawPath(path, paint)
+    }
+
+    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
+    override fun setColorFilter(colorFilter: ColorFilter?) { paint.colorFilter = colorFilter }
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity() = PixelFormat.TRANSLUCENT
+}
+
+/** A floppy, for saving the edits to the favorite in use: the site's (Lucide "save", ISC), arcs as quads. */
+private class FloppyDrawable(color: Int, strokePx: Float, private val size: Float) : Drawable() {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color; style = Paint.Style.STROKE; strokeWidth = strokePx; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+    }
+
+    override fun getIntrinsicWidth() = size.toInt()
+    override fun getIntrinsicHeight() = size.toInt()
+
+    override fun draw(canvas: Canvas) {
+        val k = size / 24f
+        val x0 = bounds.exactCenterX() - size / 2
+        val y0 = bounds.exactCenterY() - size / 2
+        fun x(v: Float) = x0 + v * k
+        fun y(v: Float) = y0 + v * k
+        canvas.drawPath(Path().apply {
+            moveTo(x(5f), y(3f)); lineTo(x(15.2f), y(3f)); quadTo(x(16f), y(3f), x(16.6f), y(3.6f))
+            lineTo(x(20.4f), y(7.4f)); quadTo(x(21f), y(8f), x(21f), y(8.8f))
+            lineTo(x(21f), y(19f)); quadTo(x(21f), y(21f), x(19f), y(21f))
+            lineTo(x(5f), y(21f)); quadTo(x(3f), y(21f), x(3f), y(19f))
+            lineTo(x(3f), y(5f)); quadTo(x(3f), y(3f), x(5f), y(3f)); close()
+        }, paint)
+        canvas.drawPath(Path().apply {
+            moveTo(x(17f), y(21f)); lineTo(x(17f), y(14f)); quadTo(x(17f), y(13f), x(16f), y(13f))
+            lineTo(x(8f), y(13f)); quadTo(x(7f), y(13f), x(7f), y(14f)); lineTo(x(7f), y(21f))
+        }, paint)
+        canvas.drawPath(Path().apply { moveTo(x(7f), y(3f)); lineTo(x(7f), y(7f)); quadTo(x(7f), y(8f), x(8f), y(8f)); lineTo(x(15f), y(8f)) }, paint)
     }
 
     override fun setAlpha(alpha: Int) { paint.alpha = alpha }
