@@ -61,6 +61,8 @@ class Dados(ctx: Context) {
         var tonica: String = "do",
         var historico: Array<HistoricoItem> = emptyArray(),
         var reforco: Boolean = true,
+        /** Field degrees: show the cadence that sets the key (degrees and chord names), lighting each chord as it sounds. */
+        var cadencia: Boolean = true,
     ) {
         companion object {
             val INICIAIS = mapOf(
@@ -93,6 +95,7 @@ class Dados(ctx: Context) {
             tonica = if (c.optString("tonica") == "sorteada") "sorteada" else "do",
             historico = hist,
             reforco = s.optBoolean("reforco", true),
+            cadencia = s.optBoolean("cadencia", true),
         )
     }
 
@@ -106,7 +109,8 @@ class Dados(ctx: Context) {
             .put("classica", JSONObject().put("exercicio", o.exercicio).put("itens", itens).put("direcao", o.direcao).put("margem", o.margem).put("tonica", o.tonica))
             .put("funcional", JSONObject().put("tonica", "do").put("graus", JSONArray(listOf("1", "3", "5"))))
             .put("historico", h)
-            .put("reforco", o.reforco))
+            .put("reforco", o.reforco)
+            .put("cadencia", o.cadencia))
     }
 
     // ---------------------------------------------------------------- voice training (musica:treino-de-ouvido-voz)

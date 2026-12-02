@@ -2,7 +2,7 @@
 import { onRadioKeyDown } from "@/core/ui/radioGroup";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { getAudio, loadPiano, playPiano, preparePiano, readyAudio, resumeAudio, stopPiano, type PianoNote } from "@/core/audio";
+import { getAudio, loadPiano, PIANO_LEAD_S, playPiano, preparePiano, readyAudio, resumeAudio, stopPiano, type PianoNote } from "@/core/audio";
 import { createStore } from "@/core/storage";
 import { Info } from "@/components/Info";
 import {
@@ -20,14 +20,16 @@ import type { Marca } from "./Teclado";
 import { acordeNoBraco } from "./violao";
 import { Interruptor } from "./Interruptor";
 import { GradeRitmo } from "./GradeRitmo";
+import { CadenciaVisivel } from "./CadenciaVisivel";
 import "./treino.css";
 
 /** O relógio, fora dos componentes (a regra de pureza do React não aceita chamá-lo direto neles). */
 const agoraMs = () => performance.now();
 
 // O estilo "funcional" (graus numa tonalidade) saiu da tela: o dono ficou com o clássico. A lógica segue no núcleo (src/core/treino).
-type Saved = { version: 1; classica: ConfigClassica; historico: Historico; reforco: boolean };
-const DEFAULTS: Saved = { version: 1, classica: CLASSICA_INICIAL, historico: {}, reforco: true };
+/** `cadencia`: nos graus do campo, mostrar a cadência que fixa o tom (graus e cifras) acendendo cada acorde quando soa. */
+type Saved = { version: 1; classica: ConfigClassica; historico: Historico; reforco: boolean; cadencia: boolean };
+const DEFAULTS: Saved = { version: 1, classica: CLASSICA_INICIAL, historico: {}, reforco: true, cadencia: true };
 
 /** Só ids que existem; lista vazia volta ao padrão. */
 const ids = (v: unknown, validos: readonly string[], padrao: string[]): string[] => {
@@ -60,6 +62,7 @@ const store = createStore<Saved>("treino-de-ouvido", DEFAULTS, (saved) => {
     },
     historico: h as Historico,
     reforco: typeof s.reforco === "boolean" ? s.reforco : true,
+    cadencia: typeof s.cadencia === "boolean" ? s.cadencia : true,
   };
 });
 
@@ -80,6 +83,8 @@ function Ouvido({ programa }: { programa?: ProgramaProp }) {
   const [placar, setPlacar] = useState(PLACAR_ZERO);
   const [carregando, setCarregando] = useState(false);
   const [tocando, setTocando] = useState(false);
+  /** Quando começou o último "ouvir" da pergunta inteira (para acender a cadência no compasso do som). */
+  const [inicioToque, setInicioToque] = useState<number | null>(null);
   /** Achar: a tecla escolhida; e a tecla que está soando agora (azul). */
   const [selecionada, setSelecionada] = useState<number | null>(null);
   const [teclaTocando, setTeclaTocando] = useState<number | null>(null);
@@ -113,9 +118,11 @@ function Ouvido({ programa }: { programa?: ProgramaProp }) {
     if (!botao) return;
     const id = ++fim.current;
     setTocando(true);
-    setTimeout(() => { if (id === fim.current) setTocando(false); }, duracao * 1000);
+    // O som sai depois da folga do piano e da latência da saída: a cadência acende no mesmo instante.
+    setInicioToque(agoraMs() + (PIANO_LEAD_S + (g.ctx.outputLatency || 0)) * 1000);
+    setTimeout(() => { if (id === fim.current) { setTocando(false); setInicioToque(null); } }, duracao * 1000);
   };
-  const calar = () => { const g = getAudio(); if (g) stopPiano(g); fim.current++; setTocando(false); };
+  const calar = () => { const g = getAudio(); if (g) stopPiano(g); fim.current++; setTocando(false); setInicioToque(null); };
   const nova = (cfg: Saved = s) => {
     // Com o reforço ligado, o sorteio favorece o que a pessoa mais erra.
     const h = cfg.reforco ? cfg.historico : undefined;
@@ -354,6 +361,9 @@ function Ouvido({ programa }: { programa?: ProgramaProp }) {
           <Info label={t("info")} title={t("info")} close={t("fechar")} travado={t("infoTravado")} items={[dica, t("atalhos"), t("creditos")]} />
         </div>
 
+        {exercicio === "campo" && s.cadencia && q && tonicaQ !== undefined && (
+          <CadenciaVisivel tonica={tonicaQ} inicio={inicioToque} resposta={respondida ? q.p.resposta : null} />
+        )}
         {afinacao && (
           <div className="treino-respostas-grupo">
             <p className="treino-respostas-nome" id="treino-afinacao-intervalo">{t("afinacaoIntervalo")}</p>
@@ -453,6 +463,7 @@ function Ouvido({ programa }: { programa?: ProgramaProp }) {
               <button type="button" className="treino-chip" aria-pressed={instrumento === "violao"} onClick={() => setInstrumento("violao")}>{t("instrumentos.violao")}</button>
             </div>
           </div>
+          {exercicio === "campo" && <Interruptor rotulo={t("mostrarCadencia")} ligado={s.cadencia} aoMudar={(cadencia) => store.set((x) => ({ ...x, cadencia }))} />}
           <Interruptor rotulo={t("reforco")} ligado={s.reforco} aoMudar={(reforco) => store.set((x) => ({ ...x, reforco }))} />
           <div className="treino-field treino-itens" role="group" aria-label={t("itens")}>
             <span>{t("itens")}</span>

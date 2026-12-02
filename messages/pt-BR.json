@@ -88,7 +88,8 @@
     "cancelar": "Cancelar",
     "erroEntrar": "Não deu pra entrar. Tenta de novo.",
     "erroApagar": "Não deu pra apagar. Tenta de novo.",
-    "fechar": "Fechar"
+    "fechar": "Fechar",
+    "estatisticas": "Ver estatísticas"
   },
   "metronomo": {
     "title": "Metrônomo",
@@ -128,7 +129,6 @@
       "mute": "mudo"
     },
     "beatLabel": "Tempo {n}: {accent}",
-    "beatHint": "Toque numa bolinha para mudar o tempo: normal, forte ou mudo.",
     "close": "Fechar",
     "infoTravado": "Clique fora para fechar",
     "infoOpen": "Como usar",
@@ -384,6 +384,8 @@
     "exatamenteAfinado": "Exatamente afinado",
     "regua": "Desvio da segunda nota, em cents",
     "reforco": "Reforçar o que eu erro",
+    "mostrarCadencia": "Mostrar a cadência",
+    "cadenciaRotulo": "Cadência que fixa o tom",
     "fracos": "Seus pontos fracos",
     "fracosVazio": "Responda algumas perguntas e os itens com mais erros aparecem aqui.",
     "apagar": "Apagar histórico",
@@ -643,7 +645,8 @@
       "vazio": "Nada ainda",
       "resumo": "{minutos} min · {acertos} de {respostas}",
       "sequencia": "{n} dias seguidos",
-      "semana": "Minutos por dia nos últimos 7 dias, de hoje para trás no fim: {lista}"
+      "semana": "Minutos por dia nos últimos 7 dias, de hoje para trás no fim: {lista}",
+      "verEstatisticas": "Ver estatísticas"
     },
     "comoTreinar": {
       "rotulo": "Como treinar",
@@ -652,5 +655,35 @@
     },
     "tituloVoz": "Treino de voz",
     "descricaoVoz": "Treine a voz no navegador: igualar a nota, arpejos, cantar sobre a tônica e o intervalo, com o microfone e programas por tempo. Gratuito, sem anúncios e sem conta."
+  },
+  "estatisticas": {
+    "title": "Estatísticas",
+    "description": "Quanto você treinou o ouvido e a voz: os dias num calendário, o tempo, as sequências e o acerto de cada treino.",
+    "info": "Sobre as estatísticas",
+    "infoTravado": "Clique fora para fechar",
+    "fechar": "Fechar",
+    "infoO": "Entram o treino de ouvido e o de voz dos últimos 120 dias. Afinador e metrônomo não contam tempo.",
+    "infoConta": "Com a conta, soma o que você treinou em todos os aparelhos (site e apps). Sem ela, só o deste aparelho.",
+    "infoTempo": "Cada resposta conta no máximo 90 segundos, para a tela esquecida aberta não virar treino.",
+    "vazio": "Nenhum treino registrado ainda.",
+    "irOuvido": "Treinar o ouvido",
+    "irVoz": "Treinar a voz",
+    "calendario": "Últimas {semanas} semanas",
+    "calendarioRotulo": "Calendário: {dias, plural, one {# dia} other {# dias}} com treino nas últimas {semanas} semanas",
+    "semTreino": "sem treino",
+    "minutos": "{n, plural, one {# min} other {# min}}",
+    "dias": "{n, plural, one {# dia} other {# dias}}",
+    "tempo": "Tempo",
+    "diasPraticados": "Dias com treino",
+    "sequencia": "Sequência atual",
+    "melhor": "Melhor sequência",
+    "porTreino": "Por treino",
+    "treino": "Treino",
+    "respostas": "Respostas",
+    "acerto": "Acerto",
+    "secoes": {
+      "ouvido": "Ouvido",
+      "voz": "Voz"
+    }
   }
 }

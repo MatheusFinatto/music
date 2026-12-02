@@ -8,6 +8,7 @@ import { MetronomeEngine, chime, type MetronomeSettings } from "./engine";
 import { Figure } from "./Figure";
 import { BpmWheel } from "./BpmWheel";
 import { MetroFavorites } from "./MetroFavorites";
+import { MetroInfo } from "./MetroInfo";
 import "./metronomo.css";
 
 const STEPS = [-10, -5, -1, 1, 5, 10] as const; // os negativos à esquerda do número, os positivos à direita
@@ -99,7 +100,6 @@ export function Metronomo() {
     const accents = [...store.get().accents];
     accents[beat] = nextAccent(accents[beat] ?? BEAT);
     set({ accents });
-    if (!store.get().hintSeen) store.set({ ...store.get(), hintSeen: true });
   };
   const accentName = (a: number) => t(a === ACCENT ? "accent.strong" : a === MUTE ? "accent.mute" : "accent.normal");
 
@@ -177,11 +177,12 @@ export function Metronomo() {
 
   return (
     <div className="metro">
-      {/* No celular, a linha de cima do app: a figura (divisão e tempos por compasso) e os favoritos. */}
+      {/* No celular, a linha de cima do app: a figura (divisão e tempos por compasso), o "?" e os favoritos. */}
       <div className="metro-top only-mob">
         <button type="button" className="metro-pill metro-pill-figure" onClick={openSub} aria-haspopup="dialog" aria-label={t("subdivisionNow", { name: t(`sub.${sub.id}`) })}>
           <Figure subdivision={sub} className="metro-figure" />
         </button>
+        <MetroInfo className="metro-info-mob" />
         <MetroFavorites variant="pill" />
       </div>
 
@@ -201,8 +202,6 @@ export function Metronomo() {
           );
         })}
       </ol>
-      {/* No computador a explicação está no "?" do título; no celular (como no app) não há "?", e a dica fica até o primeiro toque. */}
-      {!s.hintSeen && <p className="metro-hint only-mob">{t("beatHint")}</p>}
 
       <div className="metro-tempo only-desk">
         <div className="metro-steps down" role="group" aria-label={t("slowerGroup")}>

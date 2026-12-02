@@ -17,6 +17,23 @@
     <string name="conta_erroEntrar">Não deu pra entrar. Tenta de novo.</string>
     <string name="conta_erroApagar">Não deu pra apagar. Tenta de novo.</string>
     <string name="conta_fechar">Fechar</string>
+    <string name="conta_estatisticas">Ver estatísticas</string>
+    <!-- Statistics (messages/pt-BR.json, "estatisticas"). -->
+    <string name="stats_titulo">Estatísticas</string>
+    <string name="stats_vazio">Nenhum treino registrado ainda.</string>
+    <string name="stats_calendario">Últimas %1$d semanas</string>
+    <string name="stats_minutos">%1$d min</string>
+    <string name="stats_dia">%1$d dia</string>
+    <string name="stats_dias">%1$d dias</string>
+    <string name="stats_tempo">Tempo</string>
+    <string name="stats_diasPraticados">Dias com treino</string>
+    <string name="stats_sequencia">Sequência atual</string>
+    <string name="stats_melhor">Melhor sequência</string>
+    <string name="stats_porTreino">Por treino</string>
+    <string name="stats_ouvido">Ouvido</string>
+    <string name="stats_voz">Voz</string>
+    <string name="stats_acerto">%1$d%% de acerto</string>
+    <string name="stats_info">Entram o treino de ouvido e o de voz dos últimos 120 dias. Afinador e metrônomo não contam tempo. Com a conta, soma o que você treinou em todos os aparelhos (site e apps).</string>
     <string-array name="conta_itens">
         <item>Seu e-mail e uma cópia do que você salva aqui: os favoritos do metrônomo e o progresso do treino de ouvido e de voz.</item>
         <item>Sair só para de sincronizar; o que está no aparelho continua aqui. \"Apagar meus dados\" apaga a cópia e a conta.</item>

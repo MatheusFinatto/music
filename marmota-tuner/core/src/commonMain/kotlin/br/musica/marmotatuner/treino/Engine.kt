@@ -299,13 +299,25 @@ fun perguntaClassica(cfg: ConfigClassica, rng: Rng, historico: Array<HistoricoIt
     return PerguntaClassica("intervalos:${i.id}", i.id, notas)
 }
 
-/** I-IV-V-I cadence with the bass an octave below each chord's root; 0.95 s per chord. */
+/** Seconds between the chords of the cadence that sets the key. */
+const val PASSO_DA_CADENCIA = 0.95
+
+/** I-IV-V-I cadence with the bass an octave below each chord's root; [PASSO_DA_CADENCIA] s per chord. */
 fun cadencia(tonica: Int): Array<PianoNote> =
     CADENCIA.withIndex().flatMap { (k, c) ->
-        listOf(PianoNote(tonica + c.grau - 12, k * 0.95, 0.85)) + c.semitons.map { PianoNote(tonica + it, k * 0.95, 0.85) }
+        val at = k * PASSO_DA_CADENCIA
+        listOf(PianoNote(tonica + c.grau - 12, at, 0.85)) + c.semitons.map { PianoNote(tonica + it, at, 0.85) }
     }.toTypedArray()
 
-private const val INICIO_DA_NOTA = 4.5
+/** One chord of the cadence, to show while it plays: its field degree ("IV") and when it starts, in seconds. */
+class PassoDaCadencia(val grau: String, val at: Double)
+
+/** The cadence as degrees and start times, in the order it plays. The question's chord or note comes at [INICIO_DA_NOTA]. */
+fun passosDaCadencia(): Array<PassoDaCadencia> =
+    CADENCIA.withIndex().map { (k, c) -> PassoDaCadencia(CAMPO.first { it.raiz == c.grau }.id, k * PASSO_DA_CADENCIA) }.toTypedArray()
+
+/** When the question's chord (field degrees) or note (functional) starts, after the cadence. */
+const val INICIO_DA_NOTA = 4.5
 
 fun perguntaFuncional(cfg: ConfigFuncional, rng: Rng, historico: Array<HistoricoItem>?): PerguntaFuncional {
     val g = sortearComPeso(piscina(GRAUS, cfg.graus) { it.id }, { "graus:${it.id}" }, historico, rng)

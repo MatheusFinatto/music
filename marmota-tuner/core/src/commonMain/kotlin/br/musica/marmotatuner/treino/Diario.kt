@@ -4,6 +4,7 @@
 package br.musica.marmotatuner.treino
 
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.roundToInt
 
 // The practice log: one entry per day and section (ouvido, voz) with answers, right answers and seconds practiced. It feeds the
@@ -60,4 +61,53 @@ fun numeroDoDia(data: String): Int {
     val doy = (153 * mp + 2) / 5 + d - 1
     val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
     return era * 146097 + doe - 719468
+}
+
+/** One section's totals over the kept days. */
+class TotalDaSecao(val secao: String, val minutos: Int, val respostas: Int, val acertos: Int, val dias: Int)
+
+/**
+ * The statistics screen: totals of every kept day ([DIAS_GUARDADOS]), the current and best streak, and a grid of weeks for the
+ * calendar. [grade] holds the minutes of each day from [inicioGrade] (a Monday, as a day number) up to today, both sections
+ * together; the calendar draws it in columns of 7 (Monday at the top), today being the last cell.
+ */
+class Estatisticas(
+    val minutos: Int,
+    val diasPraticados: Int,
+    val sequencia: Int,
+    val melhorSequencia: Int,
+    val secoes: Array<TotalDaSecao>,
+    val inicioGrade: Int,
+    val grade: IntArray,
+)
+
+/** Weeks in the calendar: 17 weeks fit in the [DIAS_GUARDADOS] days kept. */
+const val SEMANAS_DA_GRADE = 17
+
+/** Day of the week of a day number, Monday = 0 (1970-01-01 was a Thursday). */
+fun diaDaSemana(n: Int): Int = ((n + 3) % 7 + 7) % 7
+
+fun estatisticas(dias: Array<Dia>, hoje: String): Estatisticas {
+    val n = numeroDoDia(hoje)
+    val limite = n - DIAS_GUARDADOS
+    val validos = dias.filter { numeroDoDia(it.data) in (limite + 1)..n && it.respostas > 0 }
+    val porDia = validos.groupBy { numeroDoDia(it.data) }.mapValues { (_, l) -> l.sumOf { it.segundos } }
+    val minutosDe = { s: Double -> (s / 60).roundToInt() }
+    val secoes = listOf("ouvido", "voz").map { sec ->
+        val l = validos.filter { it.secao == sec }
+        TotalDaSecao(sec, minutosDe(l.sumOf { it.segundos }).coerceAtLeast(if (l.isNotEmpty()) 1 else 0), l.sumOf { it.respostas }, l.sumOf { it.acertos }, l.size)
+    }.filter { it.respostas > 0 }
+    // Streaks: days in a row with practice. The current one may end yesterday (today may not have started yet).
+    var k = if (porDia.containsKey(n)) n else n - 1
+    var seq = 0
+    while (porDia.containsKey(k)) { seq++; k-- }
+    var melhor = 0
+    var corrida = 0
+    for (d in (limite + 1)..n) { if (porDia.containsKey(d)) { corrida++; melhor = max(melhor, corrida) } else corrida = 0 }
+    val inicio = n - diaDaSemana(n) - (SEMANAS_DA_GRADE - 1) * 7
+    val grade = IntArray(n - inicio + 1) { i -> porDia[inicio + i]?.let { s -> minutosDe(s).coerceAtLeast(1) } ?: 0 }
+    return Estatisticas(
+        minutosDe(porDia.values.sum()).coerceAtLeast(if (porDia.isNotEmpty()) 1 else 0), porDia.size, seq, melhor,
+        secoes.toTypedArray(), inicio, grade,
+    )
 }

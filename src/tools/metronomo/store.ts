@@ -4,10 +4,9 @@ import { createStore } from "@/core/storage";
 import { ACCENT, BEAT, MAX_BEATS, MUTE, clampBpm, subdivisionById } from "@/core/rhythm";
 import type { MetronomeSettings } from "./engine";
 
-/** [hintSeen]: a dica das bolinhas some depois do primeiro clique numa delas. */
-export type Saved = MetronomeSettings & { version: 2; seconds: number; hintSeen: boolean };
+export type Saved = MetronomeSettings & { version: 2; seconds: number };
 const defaultAccents = () => Array.from({ length: MAX_BEATS }, (_, i) => (i === 0 ? ACCENT : BEAT));
-const DEFAULTS: Saved = { version: 2, bpm: 90, beatsPerBar: 4, subdivision: 1, accents: defaultAccents(), seconds: 0, hintSeen: false };
+const DEFAULTS: Saved = { version: 2, bpm: 90, beatsPerBar: 4, subdivision: 1, accents: defaultAccents(), seconds: 0 };
 /** Os atalhos do timer, em minutos; 0 = sem limite. Fora deles, a pessoa digita minutos e segundos. */
 export const MINUTES = [0, 1, 2, 3, 5, 10, 15, 20, 30] as const;
 /** O timer vai até 99:59 (dois dígitos de minutos). */
@@ -50,7 +49,6 @@ export function savedFrom(saved: unknown): Saved | null {
     seconds: s.seconds !== undefined
       ? int(s.seconds, 0, MAX_TIMER, 0)
       : (MINUTES as readonly unknown[]).includes(s.minutes) ? (s.minutes as number) * 60 : 0,
-    hintSeen: s.hintSeen === true,
   };
 }
 

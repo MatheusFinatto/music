@@ -26,7 +26,7 @@ const xml = Object.fromEntries(
 
 // Nome em Paleta.kt → variável do globals.css.
 const PARES: Record<string, string> = {
-  ground: "bg", surface: "surface", soft: "soft", line: "line", ink: "ink", muted: "muted",
+  ground: "bg", surface: "surface", soft: "soft", line: "line", ink: "ink", muted: "muted", fur: "fur", fur2: "fur-2",
   now: "accent", nowInk: "accent-ink", nowSoft: "accent-soft", target: "target", targetSoft: "target-soft",
   selected: "ok", bad: "bad", wood: "wood", fret: "fret", steel: "steel", bronze: "bronze", inlay: "inlay",
 };

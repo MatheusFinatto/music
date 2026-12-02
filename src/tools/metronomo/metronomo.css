@@ -22,7 +22,6 @@
 .metro-fav-edits:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* Os tempos: cada bolinha é um botão que troca normal → forte → mudo. */
-.metro-hint { margin: -14px 0 0; text-align: center; color: var(--muted); font-size: var(--text-sm); }
 .metro-beats { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 52px; }
 .metro-dot { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 50%; }
 .metro-dot::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); border: 2px solid var(--muted); transition: background-color 0.06s, border-color 0.2s, transform 0.12s var(--ease), width 0.2s var(--ease), height 0.2s var(--ease); }
@@ -222,6 +221,12 @@
   .metro-top { display: flex; align-items: center; gap: 8px; }
   .metro-pill-figure { width: 84px; padding: 0; }
   .metro-pill-figure .metro-figure { height: 37px; width: auto; }
+  /* O "?" do app: o mesmo quadrado de 52px das pílulas, logo depois da figura (a dica das bolinhas mora nele). */
+  .metro-info-mob .info-btn { width: 52px; height: 52px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent; color: var(--ink); }
+  /* O ? de pixel a 3× (15×24), do peso da estrela; escala inteira. */
+  .metro-info-mob .info-btn svg { width: 15px; height: 24px; }
+  /* Aqui o "?" fica à esquerda: o balão (mouse numa janela estreita) abre para a direita, dentro da tela. */
+  .metro-info-mob .info-tip { right: auto; left: 0; }
   .metro-pill-star { flex: none; width: 52px; padding: 0; margin-left: auto; }
   /* "Salvar edições": o disquete, no mesmo quadrado da estrela, logo antes dela. */
   .metro-fav-edits.metro-pill { flex: none; width: 52px; padding: 0; margin-left: auto; border-color: var(--ink); background: var(--ink); color: var(--bg); }
@@ -239,7 +244,6 @@
   /* O app acende o tempo e o mantém aceso até o próximo, inclusive nas subdivisões. */
   .metro-dot:is(.on, .sub)::before { background: var(--accent); border-color: var(--accent); transform: none; box-shadow: none; }
   .metro-dot.mute:is(.on, .sub)::before { background: transparent; border-color: var(--accent); }
-  .metro-hint { margin: 4px 0 0; font-size: 14px; }
 
   .metro-wheel { flex: 1; display: flex; flex-direction: column; min-height: 200px; }
   /* Base zero: o tamanho do canvas em pixels não pode empurrar a roda (o ResizeObserver o acompanha). */

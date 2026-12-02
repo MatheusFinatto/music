@@ -3,12 +3,13 @@ import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { hojeLocal, resumoDiario } from "@/core/treino";
 import { comOutros, diariosOutros } from "@/core/conta";
+import { Link } from "@/i18n/navigation";
 import { diario } from "./diario";
 import type { Secao } from "./programas";
 
 /**
  * O cartão "Hoje", no topo do programa: os minutos e os acertos de hoje, os últimos 7 dias em barras de pixel e os dias
- * seguidos. Só números; sem prática nenhuma ainda, não aparece.
+ * seguidos. Só números; sem prática nenhuma ainda, não aparece. O cartão inteiro leva às estatísticas (o resumo leva ao detalhe).
  */
 export function Hoje({ secao }: { secao: Secao }) {
   const t = useTranslations("treino-de-ouvido.hoje");
@@ -20,7 +21,7 @@ export function Hoje({ secao }: { secao: Secao }) {
   const r = resumoDiario(dias, hojeLocal(), secao);
   const maior = Math.max(1, ...r.semana);
   return (
-    <div className="treino-hoje">
+    <Link className="treino-hoje" href="/estatisticas" title={t("verEstatisticas")}>
       <div className="treino-hoje-texto">
         <p className="treino-hoje-titulo">{t("titulo")}</p>
         <p className="treino-hoje-num">
@@ -34,6 +35,7 @@ export function Hoje({ secao }: { secao: Secao }) {
           <li key={k} className={[k === 6 ? "hoje" : "", m === 0 ? "zero" : ""].join(" ").trim() || undefined} style={{ "--h": m === 0 ? 0 : Math.max(1, Math.round((m / maior) * 8)) } as React.CSSProperties} />
         ))}
       </ol>
-    </div>
+      <span className="sr-only">{t("verEstatisticas")}</span>
+    </Link>
   );
 }
